@@ -69,11 +69,11 @@ public class LanguageImpl implements Language{
 		case ENGLISH:
 			return "King";
 		case GERMAN:
-			return "";
+			return "König";
 		case SPANISH:
-			return "";
+			return "Rey";
 		case FRENCH:
-			return "";
+			return "Roi";
 		default:
 			throw new IllegalStateException();
 		}
@@ -87,11 +87,11 @@ public class LanguageImpl implements Language{
 		case ENGLISH:
 			return "Queen";
 		case GERMAN:
-			return "";
+			return "Dame";
 		case SPANISH:
-			return "";
+			return "Reina";
 		case FRENCH:
-			return "";
+			return "Dame";
 		default:
 			throw new IllegalStateException();
 		}
@@ -101,15 +101,15 @@ public class LanguageImpl implements Language{
 	public String textKnight() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Cavallo";
 		case ENGLISH:
-			return "";
+			return "Knight";
 		case GERMAN:
-			return "";
+			return "Läufer";
 		case SPANISH:
-			return "";
+			return "Alfil";
 		case FRENCH:
-			return "";
+			return "Fou";
 		default:
 			throw new IllegalStateException();
 		}
@@ -119,15 +119,15 @@ public class LanguageImpl implements Language{
 	public String textRook() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Torre";
 		case ENGLISH:
-			return "";
+			return "Rook";
 		case GERMAN:
-			return "";
+			return "Turm";
 		case SPANISH:
-			return "";
+			return "Torre";
 		case FRENCH:
-			return "";
+			return "Tour";
 		default:
 			throw new IllegalStateException();
 		}
@@ -137,15 +137,15 @@ public class LanguageImpl implements Language{
 	public String textPawn() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Pedone";
 		case ENGLISH:
-			return "";
+			return "Pawn";
 		case GERMAN:
-			return "";
+			return "Bauer";
 		case SPANISH:
-			return "";
+			return "Perón";
 		case FRENCH:
-			return "";
+			return "Pion";
 		default:
 			throw new IllegalStateException();
 		}
@@ -155,15 +155,15 @@ public class LanguageImpl implements Language{
 	public String textChess() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Scacchi";
 		case ENGLISH:
-			return "";
+			return "Chess";
 		case GERMAN:
-			return "";
+			return "Schach";
 		case SPANISH:
-			return "";
+			return "Ajedrez";
 		case FRENCH:
-			return "";
+			return "Èchecs";
 		default:
 			throw new IllegalStateException();
 		}
@@ -173,15 +173,15 @@ public class LanguageImpl implements Language{
 	public String textPlayer() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Giocatore";
 		case ENGLISH:
-			return "";
+			return "Player";
 		case GERMAN:
-			return "";
+			return "Spieler";
 		case SPANISH:
-			return "";
+			return "Jugador";
 		case FRENCH:
-			return "";
+			return "Joueur";
 		default:
 			throw new IllegalStateException();
 		}
@@ -191,15 +191,15 @@ public class LanguageImpl implements Language{
 	public String textHelp() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Aiuto";
 		case ENGLISH:
-			return "";
+			return "Help";
 		case GERMAN:
-			return "";
+			return "Hilfe";
 		case SPANISH:
-			return "";
+			return "Ayuda";
 		case FRENCH:
-			return "";
+			return "Aide";
 		default:
 			throw new IllegalStateException();
 		}
@@ -209,15 +209,15 @@ public class LanguageImpl implements Language{
 	public String textCustomize() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Personalizzazione";
 		case ENGLISH:
-			return "";
+			return "Customize";
 		case GERMAN:
-			return "";
+			return "Personalizieren";
 		case SPANISH:
-			return "";
+			return "Personalizar";
 		case FRENCH:
-			return "";
+			return "Personnaliser";
 		default:
 			throw new IllegalStateException();
 		}
@@ -227,15 +227,15 @@ public class LanguageImpl implements Language{
 	public String textHint() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Suggerimento";
 		case ENGLISH:
-			return "";
+			return "Hint";
 		case GERMAN:
-			return "";
+			return "Tipp";
 		case SPANISH:
-			return "";
+			return "Pista";
 		case FRENCH:
-			return "";
+			return "Conseil";
 		default:
 			throw new IllegalStateException();
 		}
@@ -245,15 +245,15 @@ public class LanguageImpl implements Language{
 	public String textDifficulty() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Difficoltà";
 		case ENGLISH:
-			return "";
+			return "Difficulty";
 		case GERMAN:
-			return "";
+			return "Schwierigkeit";
 		case SPANISH:
-			return "";
+			return "Difficultad";
 		case FRENCH:
-			return "";
+			return "Difficultté";
 		default:
 			throw new IllegalStateException();
 		}
@@ -263,69 +263,69 @@ public class LanguageImpl implements Language{
 	public String textRematch() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Rivincita";
 		case ENGLISH:
-			return "";
+			return "Rematch";
 		case GERMAN:
-			return "";
+			return "Revanche";
 		case SPANISH:
-			return "";
+			return "Revancha";
 		case FRENCH:
-			return "";
+			return "Rache";
 		default:
 			throw new IllegalStateException();
 		}
 	}
 
 	@Override
-	public String textPlayAgain() {
+	public String textNewGame() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Nuova partita";
 		case ENGLISH:
-			return "";
+			return "New game";
 		case GERMAN:
-			return "";
+			return "Neue Schachspiel";
 		case SPANISH:
-			return "";
+			return "Nueva partida";
 		case FRENCH:
-			return "";
+			return "Nouveau jeu";
 		default:
 			throw new IllegalStateException();
 		}
 	}
 
-	@Override
-	public String textStatistics() {
-		switch(currentLanguage) {
-		case ITALIAN:
-			return "";
-		case ENGLISH:
-			return "";
-		case GERMAN:
-			return "";
-		case SPANISH:
-			return "";
-		case FRENCH:
-			return "";
-		default:
-			throw new IllegalStateException();
-		}
-	}
+//	@Override
+//	public String textStatistics() {
+//		switch(currentLanguage) {
+//		case ITALIAN:
+//			return "Statistiche";
+//		case ENGLISH:
+//			return "";
+//		case GERMAN:
+//			return "";
+//		case SPANISH:
+//			return "";
+//		case FRENCH:
+//			return "";
+//		default:
+//			throw new IllegalStateException();
+//		}
+//	}
 
 	@Override
 	public String textHistory() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Storico partite";
 		case ENGLISH:
-			return "";
+			return "History";
 		case GERMAN:
-			return "";
+			return "Historiker-Spiele";
 		case SPANISH:
-			return "";
+			return "Históricos partidos";
 		case FRENCH:
-			return "";
+			return "Match historiques";
 		default:
 			throw new IllegalStateException();
 		}
@@ -335,15 +335,15 @@ public class LanguageImpl implements Language{
 	public String textPause() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Pausa";
 		case ENGLISH:
-			return "";
+			return "Pause";
 		case GERMAN:
-			return "";
+			return "Pause";
 		case SPANISH:
-			return "";
+			return "Pausa";
 		case FRENCH:
-			return "";
+			return "Pause";
 		default:
 			throw new IllegalStateException();
 		}
@@ -353,15 +353,15 @@ public class LanguageImpl implements Language{
 	public String textPlay() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Riprendi";
 		case ENGLISH:
-			return "";
+			return "Play";
 		case GERMAN:
-			return "";
+			return "Wiederaufnehmen";
 		case SPANISH:
-			return "";
+			return "Reprender";
 		case FRENCH:
-			return "";
+			return "Reprenez";
 		default:
 			throw new IllegalStateException();
 		}
@@ -371,15 +371,15 @@ public class LanguageImpl implements Language{
 	public String textRestart() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Ricomincia";
 		case ENGLISH:
-			return "";
+			return "Restart";
 		case GERMAN:
-			return "";
+			return "Wiederanfangen";
 		case SPANISH:
-			return "";
+			return "Reinicio";
 		case FRENCH:
-			return "";
+			return "Recomence";
 		default:
 			throw new IllegalStateException();
 		}
@@ -389,15 +389,15 @@ public class LanguageImpl implements Language{
 	public String textWin() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Hai vinto";
 		case ENGLISH:
-			return "";
+			return "You won";
 		case GERMAN:
-			return "";
+			return "Du hast gewonnen";
 		case SPANISH:
-			return "";
+			return "Tú has ganado";
 		case FRENCH:
-			return "";
+			return "Tu as gagné";
 		default:
 			throw new IllegalStateException();
 		}
@@ -407,15 +407,15 @@ public class LanguageImpl implements Language{
 	public String textLose() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Hai perso";
 		case ENGLISH:
-			return "";
+			return "You lost";
 		case GERMAN:
-			return "";
+			return "Du hast verloren";
 		case SPANISH:
-			return "";
+			return "Tú has perdido";
 		case FRENCH:
-			return "";
+			return "Tu as perdú";
 		default:
 			throw new IllegalStateException();
 		}
@@ -425,15 +425,15 @@ public class LanguageImpl implements Language{
 	public String textPoints() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Punti";
 		case ENGLISH:
-			return "";
+			return "Points";
 		case GERMAN:
-			return "";
+			return "Punkte";
 		case SPANISH:
-			return "";
+			return "Puntos";
 		case FRENCH:
-			return "";
+			return "Pois";
 		default:
 			throw new IllegalStateException();
 		}
@@ -443,15 +443,15 @@ public class LanguageImpl implements Language{
 	public String textScore() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Punteggio";
 		case ENGLISH:
-			return "";
+			return "Score";
 		case GERMAN:
-			return "";
+			return "Spielstände";
 		case SPANISH:
-			return "";
+			return "Marcador";
 		case FRENCH:
-			return "";
+			return "Score";
 		default:
 			throw new IllegalStateException();
 		}
@@ -461,15 +461,15 @@ public class LanguageImpl implements Language{
 	public String textRank() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Classifica";
 		case ENGLISH:
-			return "";
+			return "Ranking";
 		case GERMAN:
-			return "";
+			return "Rangliste";
 		case SPANISH:
-			return "";
+			return "Clasificación";
 		case FRENCH:
-			return "";
+			return "Classement";
 		default:
 			throw new IllegalStateException();
 		}
@@ -479,15 +479,33 @@ public class LanguageImpl implements Language{
 	public String textBoard() {
 		switch(currentLanguage) {
 		case ITALIAN:
-			return "";
+			return "Scacchiera";
 		case ENGLISH:
-			return "";
+			return "Board";
 		case GERMAN:
-			return "";
+			return "Schachbrett";
 		case SPANISH:
-			return "";
+			return "Tablero";
 		case FRENCH:
-			return "";
+			return "Échiquier";
+		default:
+			throw new IllegalStateException();
+		}
+	}
+
+	@Override
+	public String textInsertName() {
+		switch(currentLanguage) {
+		case ITALIAN:
+			return "Inserisci il tuo nome";
+		case ENGLISH:
+			return "Write your name";
+		case GERMAN:
+			return "Screib deinen Namen";
+		case SPANISH:
+			return "Escribe tu nombre";
+		case FRENCH:
+			return "Écrivez votre nom";
 		default:
 			throw new IllegalStateException();
 		}
