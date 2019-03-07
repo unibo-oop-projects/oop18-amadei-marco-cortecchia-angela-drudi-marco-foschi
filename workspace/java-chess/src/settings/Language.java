@@ -40,9 +40,9 @@ public interface Language {
 	
 	String textRematch();
 	
-	String textPlayAgain();
+	String textNewGame();
 	
-	String textStatistics();
+	//String textStatistics();
 	
 	String textHistory();
 	
@@ -63,4 +63,6 @@ public interface Language {
 	String textRank();
 	
 	String textBoard();
+	
+	String textInsertName();
 }
