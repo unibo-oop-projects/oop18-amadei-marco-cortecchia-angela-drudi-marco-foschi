@@ -1,2 +1,5 @@
 /.metadata/
-./.DS_STORE
+./.DS_Store
+./.classpath
+./.gitignore
+./.project
