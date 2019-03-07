@@ -1,0 +1,31 @@
+
+public class Language {
+	
+	public int italian = 1;
+	public int english = 2;
+	public int german = 3;
+	public int spanish = 4;
+	
+	public enum language{
+		ITALIAN,
+		ENGLISH,
+		GERMAN,
+		SPANISH;
+	}
+	
+	switch(language){
+		case ITALIAN:
+			
+			break;
+		case ENGLISH:
+			
+			break;
+		case GERMAN:
+			
+			break;
+		case SPANISH:
+			
+			break;
+	}
+}
+

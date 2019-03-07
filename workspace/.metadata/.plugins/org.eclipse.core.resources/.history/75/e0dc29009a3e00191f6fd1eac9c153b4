@@ -1,0 +1,16 @@
+
+public class Language {
+	
+	public int italian = 1;
+	public int english = 2;
+	public int german = 3;
+	public int spanish = 4;
+	
+	public int language;
+	
+	public int getLanguage() {
+		return language;
+	}
+	
+	switch(language)
+}

@@ -1,0 +1,30 @@
+package settings;
+
+public class Language {
+	
+	public String currentLanguage= null;
+	
+	public enum Languages{
+		ITALIAN,
+		ENGLISH,
+		GERMAN,
+		SPANISH,
+		FRENCH;
+	}
+	
+	public String getCurrentLanguage() {
+		return currentLanguage;
+	}
+	
+	public String textCheckMate() {
+		switch(currentLanguage) {
+		case Languages.ITALIAN:
+			return "Scacco matto!";
+		case Languages.ENGLISH:
+			return "Checkmate!";
+		case Languages.GERMAN:
+			return "Schachmatt!";
+		case 
+		}
+	}
+}

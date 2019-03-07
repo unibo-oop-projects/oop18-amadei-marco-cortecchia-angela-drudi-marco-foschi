@@ -1,0 +1,176 @@
+package settings;
+
+public class LanguageImpl implements Language{
+	
+	public Lang currentLanguage= null;
+	
+	
+	public void setCurrentLanguage(Lang lang) {
+		currentLanguage = lang;
+	}
+	
+	public String textCheckMate() {
+		switch(currentLanguage) {
+		case ITALIAN:
+			return "Scacco matto!";
+		case ENGLISH:
+			return "Checkmate!";
+		case GERMAN:
+			return "Schachmatt!";
+		case SPANISH:
+			return "Jaque mate!";
+		case FRENCH:
+			return "Éches et matt!";
+		}
+	}
+
+	@Override
+	public String textSettings() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textBishop() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textKing() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textQueen() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textKnight() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textRook() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textPawn() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textChess() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textPlayer() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textHelp() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textCustomize() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textHint() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textDifficulty() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textRematch() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textPlayAgain() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textStatistics() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textHistory() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textPause() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textPlay() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textRestart() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textWin() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textLose() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textPoints() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textScore() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public String textRank() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+}

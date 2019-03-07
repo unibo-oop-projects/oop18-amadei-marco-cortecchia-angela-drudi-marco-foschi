@@ -1,0 +1,29 @@
+package settings;
+
+public interface Language {
+
+	public enum Lang{
+		ITALIAN,
+		ENGLISH,
+		GERMAN,
+		SPANISH,
+		FRENCH;
+	}
+	
+	String textCheckMate();
+	
+	String textSettings();
+	
+	String textBishop();
+	
+	String textKing();
+	
+	String textQueen();
+	
+	String textKnight();
+	
+	String textPawn();
+	
+	
+	
+}

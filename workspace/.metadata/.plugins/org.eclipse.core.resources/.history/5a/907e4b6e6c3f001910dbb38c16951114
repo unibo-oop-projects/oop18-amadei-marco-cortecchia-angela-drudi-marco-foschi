@@ -1,0 +1,26 @@
+package settings;
+
+public class LanguageImpl implements Language{
+	
+	public Lang currentLanguage= null;
+	
+	
+	public void setCurrentLanguage(Lang lang) {
+		currentLanguage = lang;
+	}
+	
+	public String textCheckMate() {
+		switch(currentLanguage) {
+		case ITALIAN:
+			return "Scacco matto!";
+		case ENGLISH:
+			return "Checkmate!";
+		case GERMAN:
+			return "Schachmatt!";
+		case SPANISH:
+			return "Jaque mate!";
+		case FRENCH:
+			return " a";
+		}
+	}
+}
