@@ -1,6 +1,11 @@
 package gui;
 
-//classe da rifare bene
+/**
+ * Marco Amadei
+ * 10/03/2018
+ * 
+ * MenuGui: Classe per gestire tramite interfaccia GUI il menu principale di Java Chess
+ */
 
 import javax.swing.*;
 import java.util.*;
@@ -18,70 +23,79 @@ public class MenuGUI extends JFrame{
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	private JButton bl = new JButton("l");
-    private JButton br = new JButton("r");
-    private JComboBox<String> box;
+    private JButton newGame = new JButton("New Game");
+    private JButton settings = new JButton("Settings");
+    private JButton statistics = new JButton("Statistics");
+    private JLabel up_title = new JLabel("<html><font color='yellow'>Java Chess</font><font color='red'> - Development Build</font>");
+    private JComboBox<String> languageDropDown= new JComboBox<>();
     
-    String combo="";
-    
-    String []possibleCombos=new String[] {"l,l,l,l,l","r,r,r","l,r,l,r"};
+    String []languages=new String[] {"Italian","Mandarinian","Greek", "Lingua di ghini"};
     
     public MenuGUI(){
         super("Java Chess");
-    	
-        //scroll down select
-        box = new JComboBox<>();
-        for (String s:possibleCombos)
-        	box.addItem(s);
-
-        ActionListener al = new ActionListener(){
-
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                @SuppressWarnings("rawtypes")
-                String item = ((String)((JComboBox)e.getSource()).getSelectedItem());
-                reset();
-            }
-        };
+   
         
-        box.addActionListener(al);
-        
-        //buttons
-        bl.addActionListener(e -> {addClick(bl.getText());});
-        br.addActionListener(e -> {addClick(br.getText());});
-        
-        //label
-        JLabel label1 = new JLabel("<html><font color='yellow'>Java Chess</font><font color='red'> - Unibo edition</font>");
-        
-        //creazione panel
+        //SETUP MAIN PANEL
         JPanel MainPanel = new JPanel(new GridBagLayout());
         MainPanel.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(), "<html><font color='white'>Main Menu"));
         GridBagConstraints constraints = new GridBagConstraints();
         MainPanel.setOpaque(true);
         MainPanel.setBackground(Color.BLACK);
-        constraints.anchor = GridBagConstraints.WEST;
-        constraints.insets = new Insets(10, 10, 10, 10);
-        
-        //add robe
+        MainPanel.setForeground(Color.BLACK);
 
+        constraints.anchor = GridBagConstraints.CENTER;
+        constraints.insets = new Insets(10, 10, 10, 10);
+
+        //TITLE
         constraints.gridx = 1;
         constraints.gridy = 0;
-        MainPanel.add(label1,constraints);
+        MainPanel.add(up_title,constraints);
 
+        //new game button
+        newGame.addActionListener(e -> {StartNewGame();});
         constraints.gridx = 1;
         constraints.gridy = 1;
-        MainPanel.add(box,constraints);
-
-        constraints.gridx = 0;
+        newGame.setBackground(Color.WHITE);
+        newGame.setForeground(Color.BLACK);
+        MainPanel.add(newGame,constraints);
+        
+        //Statistics window button
+        statistics.setBackground(Color.WHITE);
+        statistics.setForeground(Color.BLACK);
+        constraints.gridx = 1;
         constraints.gridy = 2;
-        MainPanel.add(bl,constraints);
+        MainPanel.add(statistics,constraints);
+        
+        //Settings window button
+        settings.setBackground(Color.WHITE);
+        settings.setForeground(Color.BLACK);
+        constraints.gridx = 1;
+        constraints.gridy = 3;
+        MainPanel.add(settings,constraints);
 
-        constraints.gridx = 2;
-        constraints.gridy = 2;
-        MainPanel.add(br,constraints);
 
+        //SETUP LANGUAGE SCROLL DOWN
+        for (String s:languages)
+        	languageDropDown.addItem(s);
 
+        ActionListener al = new ActionListener(){
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                @SuppressWarnings("rawtypes")
+                String item = ((String)((JComboBox)e.getSource()).getSelectedItem());
+                OnLanguageChanged(item);
+            }
+        };
+        languageDropDown.addActionListener(al);
+
+        languageDropDown.setBackground(Color.WHITE);
+        languageDropDown.setForeground(Color.BLACK);
+        constraints.gridx = 1;
+        constraints.gridy = 5;
+        MainPanel.add(languageDropDown,constraints);
+        
+        
         //FRAME OPTIONS
         add(MainPanel);
         setSize(800, 600);
@@ -89,27 +103,14 @@ public class MenuGUI extends JFrame{
         setVisible(true);
     }
     
-    public void reset()
+	private void OnLanguageChanged(String newLanguage)
     {
-    	System.out.println("combo resetted!");
-    	combo="";
+    	System.out.println("language changed: "+newLanguage/*+languageDropDown.getSelectedItem().toString().contains(combo)*/);
     }
     
-    public void addClick(String value)
+    private void StartNewGame()
     {
-    	combo+=combo.length()==0?value: ","+value;
-    	if (box.getSelectedItem().toString().contains(combo))
-    	{
-        	System.out.println("Pressed "+value+"; new combo is: "+combo);
-    		if(box.getSelectedItem().toString().compareTo(combo)==0)
-    		{
-    	    	System.out.println("Valid combo!");
-    			System.exit(0);
-    		}
-    	}
-    	else
-    		reset();
-    	
+    	System.out.println("New game started!");
     }
 
 }
