@@ -2,7 +2,11 @@ package settings;
 
 public class LanguageImpl implements Language{
 	
-	public Lang currentLanguage= null;
+	public Lang currentLanguage;
+	
+	public Lang languageConstr(final Lang lang) {
+		return this.currentLanguage = lang;
+	}
 	
 	public void setCurrentLanguage(Lang lang) {
 		currentLanguage = lang;
