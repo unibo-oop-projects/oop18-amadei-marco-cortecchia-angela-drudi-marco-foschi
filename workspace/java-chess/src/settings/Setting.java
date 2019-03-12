@@ -53,6 +53,8 @@ public interface Setting {
 		PINK;
 	}
 	
+	Colors setColor();
+	
 	boolean timeEnabled(boolean enable);
 	
 	boolean showHistory(boolean enable);
