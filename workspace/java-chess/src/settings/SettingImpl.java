@@ -4,6 +4,8 @@ public class SettingImpl implements Setting {
 
 	public CurrentLanguage lang;
 	public Mode m;
+	public Difficulty diff;
+	public Colors color;
 	public String name;
 	public int width;
 	public int height;
@@ -20,14 +22,30 @@ public class SettingImpl implements Setting {
 		return this.m=m;
 	}
 	
+	public Difficulty currDifficulty(final Difficulty diff) {
+		return this.diff = diff;
+	}
+	
+	public Colors currColor(final Colors color) {
+		return this.color = color;
+	}
+	
 	@Override
-	public CurrentLanguage getLanguage() {
+	public CurrentLanguage setLanguage() {
 		return this.lang;
 	}
 	
 	@Override
 		public Mode setGameMode() {
 			return this.m;
+	}
+	
+	public Difficulty setDifficulty() {
+		return this.diff;
+	}
+	
+	public Colors setColor() {
+		return this.color;
 	}
 	
 	@Override
