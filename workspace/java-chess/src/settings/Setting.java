@@ -10,13 +10,15 @@ public interface Setting {
 		FRENCH;
 	}
 	
-	CurrentLanguage getLanguage();
+	CurrentLanguage setLanguage();
 	
 	enum Difficulty{
 		EASY,
 		MEDIUM,
 		HARD;
 	}
+	
+	Difficulty setDifficulty();
 	
 	boolean hintsEnabled(boolean enable);
 	
