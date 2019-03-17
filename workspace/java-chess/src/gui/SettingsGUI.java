@@ -28,8 +28,6 @@ public class SettingsGUI extends JFrame
     
     //variabili di supporto
     
-    LanguageImpl language = new LanguageImpl();
-    
     public SettingsGUI(){
         super("Java Chess");//chiama costruttore di base
    
@@ -61,7 +59,7 @@ public class SettingsGUI extends JFrame
 
 
         //SETUP LANGUAGE SCROLL DOWN
-        for (Language.Lang lang : Language.Lang.values()) 
+        for (settings.Translations.Language lang : Translations.Language.values()) 
         {
         	languageDropDown.addItem(lang.toString());
         }
@@ -92,8 +90,8 @@ public class SettingsGUI extends JFrame
     
 	private void OnLanguageChanged(String newLanguage)
     {
-    	language.setCurrentLanguage(Language.Lang.valueOf(newLanguage));
-    	System.out.println("language changed: "+language.currentLanguage);
+    	Translations.setlanguage(Translations.Language.valueOf(newLanguage));
+    	System.out.println("language changed: "+Translations.language);
     }
     
     private void SaveAndClose()
