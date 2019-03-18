@@ -6,17 +6,21 @@ public class PlayerLogic implements Runnable {
 	private boolean win=false;
 	private int nplayers;//numero giocatore (1/2)per chi parte prima
 	
-	//costruttore
+	
 	public PlayerLogic(int nplayer) {
 		this.nplayers=nplayer;
 	}
 
 	@Override
-	public void run() {
-		// TODO Auto-generated method stub
-		
-		
+	public void run() {				
+		try {
+			Move();
+		} catch (InterruptedException e) {
+			
+			e.printStackTrace();
+		}
 	}
+	
 	//mossa singola di ogni giocatore
 	public synchronized void Move() throws InterruptedException {
 		//finchè non è il mio turno rimango in attesa
@@ -37,15 +41,13 @@ public class PlayerLogic implements Runnable {
 		}
 		
 		//cambio il turno perchè ho gia fatto la mia mossa
-		if(LogicGame.player==1) {
-			LogicGame.player=2;
-		}
-		else {
-			LogicGame.player=1;
-		}
+		change();
+		System.out.println("ho fatto la mia mossa e sono il giocatore numero"+nplayers);
 		
-		//sveglio l'altro giocatore
-		notify();
+		
+		//sveglio tutti i giocatori
+		notifyAll();
+		
 		
 		//mi metto in pausa
 		wait();
@@ -53,5 +55,17 @@ public class PlayerLogic implements Runnable {
 		
 		
 	}
+	
+	//serve per  ambiare turno
+	private void change() {
+		if(LogicGame.player==LogicGame.copynumberPlayer) {
+			LogicGame.player=1;
+		}
+		
+		//giocatore successivo
+		LogicGame.player++;
+		
+	}
+	
 
 }
