@@ -27,11 +27,13 @@ import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
 
+import board.BoardPosition;
 import javafx.scene.layout.Border;
 import player.PlayerColor;
 
 public class BoardGUI extends JFrame
 {
+	//GameLogic gamelogic; 
     
     //bottoni
 	private static final long serialVersionUID = 1L;
@@ -56,8 +58,8 @@ public class BoardGUI extends JFrame
         constraints.insets = new Insets(10, 10, 10, 10);
 
        PlayerColor c=PlayerColor.BLACK;
-       int maxI=8;
-       int maxJ=8;
+       int maxI=8;//usare gamelogic.board.getX()
+       int maxJ=8;//usare gamelogic.board.getY()
        JPanel board= new JPanel(new GridLayout(maxI,maxJ));
        board.setBorder(new LineBorder(Color.BLACK));
        celle=new JButton[maxI][maxJ];
@@ -65,7 +67,7 @@ public class BoardGUI extends JFrame
         {
         	for (int j=0; j<maxJ; j++)//crea in base a comè la scacchiera e a quali pezzi ci sono
         	{
-        		celle[i][j]=new JButton("");
+        		celle[i][j]=new JButton("");//Creare cella in base a tipo di cella che sta effettivamente nella scacchiera
         		if (c==PlayerColor.BLACK)
         		{
         			celle[i][j].setBackground(Color.WHITE);
@@ -119,6 +121,11 @@ public class BoardGUI extends JFrame
         setSize(800, 600);
         pack();
         setVisible(true);
+    }
+    
+    public void MovePlayer(BoardPosition origin, BoardPosition destination)
+    {
+    	//gamelogic.Move(origin,destination);
     }
     
     public void Close()
