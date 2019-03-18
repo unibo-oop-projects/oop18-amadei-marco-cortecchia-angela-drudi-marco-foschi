@@ -65,4 +65,6 @@ public interface Language {
 	String textBoard();
 	
 	String textInsertName();
+	
+	String textLanguage();
 }

@@ -5,7 +5,7 @@ public class LanguageImpl implements Language{
 	public Lang currentLanguage;
 	
 	public Lang languageConstr(final Lang lang) {
-		return this.currentLanguage = lang;
+		return currentLanguage = lang;
 	}
 	
 	public void setCurrentLanguage(Lang lang) {
@@ -479,7 +479,6 @@ public class LanguageImpl implements Language{
 		}
 	}
 
-	@Override
 	public String textBoard() {
 		switch(currentLanguage) {
 		case ITALIAN:
@@ -513,5 +512,23 @@ public class LanguageImpl implements Language{
 		default:
 			throw new IllegalStateException();
 		}
+	}
+
+	@Override
+	public String textLanguage() {
+		switch(currentLanguage) {
+		case ITALIAN:
+			return "Scegli la lingua";
+		case ENGLISH:
+			return "Choose the language";
+		case GERMAN:
+			return "Wählen Sie die Sprache";
+		case SPANISH:
+			return "Elija el idioma";
+		case FRENCH:
+			return "Choix de la langue";
+		default:
+			throw new IllegalStateException();
+		} 
 	}
 }
