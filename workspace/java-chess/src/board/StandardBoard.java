@@ -22,7 +22,7 @@ public class StandardBoard extends PlayableBoard implements Board {
 		
 	}
 	
-	private Cell createCell(int letter, int num, PieceType pt ) {
+	private Cell createCell(char letter, int num, PieceType pt ) {
 		//deve giusto tornare una cella
 		//le creo nell oerine
 	}
