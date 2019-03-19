@@ -1,5 +1,8 @@
 package board;
 
+import java.util.ArrayList;
+
+import piece.Cell;
 import player.PlayerColor;
 
 /**
@@ -27,6 +30,12 @@ public interface Board {
 	 * controlla se lo scacco è anche matto
 	 */
 	boolean checkIsMate(PlayerColor p); /*il giocatore dovrebbe essere lo stesso*/
+	
+	/**
+	 * ritorna sostanzialmente lo stato della scacchiera
+	 * @return
+	 */
+	ArrayList<ArrayList<Cell>> getFullBoardState();
 	
 	
 	
