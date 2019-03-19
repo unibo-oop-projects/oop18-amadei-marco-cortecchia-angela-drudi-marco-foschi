@@ -3,7 +3,7 @@ package board;
 import java.util.Arrays;
 import java.util.List;
 
-public abstract class AbstractBoard {
+public abstract class PlayableBoard {
 	
 	//private List<Cell> board = FixedSizeList.decorate(Arrays.asList(new Cell[100]));
 	

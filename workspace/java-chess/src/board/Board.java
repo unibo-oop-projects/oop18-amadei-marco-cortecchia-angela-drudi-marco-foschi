@@ -12,7 +12,7 @@ import player.PlayerColor;
  * se poi comabiano mi adatto, nessun problem
  * 
  */
-public interface BoardInterface {
+public interface Board {
 	
 	/**
 	 * questo controlla se con lo stato attuale della scacchiera
