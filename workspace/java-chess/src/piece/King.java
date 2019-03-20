@@ -2,7 +2,7 @@ package piece;
 
 import java.util.List;
 
-import board.BoardInterface;
+import board.Board;
 import board.BoardPosition;
 import player.PlayerColor;
 
@@ -13,9 +13,8 @@ public class King extends AbstractPiece{
 	}
 
 	@Override
-	public List<BoardPosition> getPossibleMoves(BoardInterface board, BoardPosition position) {
+	public List<BoardPosition> getPossibleMoves(Board board, BoardPosition position) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
 }
