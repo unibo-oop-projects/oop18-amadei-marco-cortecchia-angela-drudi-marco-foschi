@@ -27,7 +27,7 @@ import javax.swing.JPanel;
 import javax.swing.border.LineBorder;
 
 import board.BoardPosition;
-import player.PlayerColor;
+//import player.PlayerColor;
 
 public class BoardGUI extends JFrame
 {
@@ -39,6 +39,8 @@ public class BoardGUI extends JFrame
     private JButton help=new JButton("Help");
     private JButton close=new JButton("Close");
     private JLabel turno = new JLabel("<html><font color='yellow'>Turno</font><font color='red'><br>Player 1");
+    
+    private BoardPosition lastSelectedCell=null;
     
     public BoardGUI(){
         super("Java Chess");//chiama costruttore di base
@@ -55,7 +57,7 @@ public class BoardGUI extends JFrame
         constraints.anchor = GridBagConstraints.CENTER;
         constraints.insets = new Insets(10, 10, 10, 10);
 
-       PlayerColor c=PlayerColor.BLACK;
+
        int maxI=8;//usare gamelogic.board.getX()
        int maxJ=8;//usare gamelogic.board.getY()
        JPanel board= new JPanel(new GridLayout(maxI,maxJ));
@@ -66,18 +68,8 @@ public class BoardGUI extends JFrame
         	for (int j=0; j<maxJ; j++)//crea in base a comè la scacchiera e a quali pezzi ci sono
         	{
         		celle[i][j]=new JButton("");//Creare cella in base a tipo di cella che sta effettivamente nella scacchiera
-        		if (c==PlayerColor.BLACK)
-        		{
-        			celle[i][j].setBackground(Color.WHITE);
-        			celle[i][j].setForeground(Color.BLACK);
-        			c=PlayerColor.WHITE;
-        		}
-        		else
-        		{
-        			celle[i][j].setBackground(Color.BLACK);
-        			celle[i][j].setForeground(Color.WHITE);
-        			c=PlayerColor.BLACK;
-        		}
+        		celle[i][j].addActionListener(e -> {onCellPressed(findButton( e.getSource() ));});
+        		setCellColor(i,j);
         		celle[i][j].setPreferredSize(new Dimension(40, 40));
         		celle[i][j].setSize(40, 40);
                 constraints.gridx = i;
@@ -85,7 +77,6 @@ public class BoardGUI extends JFrame
                 celle[i][j].setBorder(null);
                 board.add(celle[i][j],constraints);
         	}
-        	c=(c==PlayerColor.WHITE? PlayerColor.BLACK: PlayerColor.WHITE);
         }
         constraints.gridx = 1;
         constraints.gridy = 0;
@@ -94,7 +85,7 @@ public class BoardGUI extends JFrame
         //help button
         help.setBackground(Color.WHITE);
         help.setForeground(Color.BLACK);
-        help.addActionListener(e -> {OpenHelp();});
+        help.addActionListener(e -> {openHelp();});
         constraints.gridx = 0;
         constraints.gridy = maxJ/2;
         MainPanel.add(help,constraints);
@@ -102,7 +93,7 @@ public class BoardGUI extends JFrame
         //close button
         close.setBackground(Color.WHITE);
         close.setForeground(Color.BLACK);
-        close.addActionListener(e -> {Close();});
+        close.addActionListener(e -> {close();});
         constraints.gridx = maxI+1;
         constraints.gridy = maxJ/2;
         MainPanel.add(close,constraints);
@@ -121,20 +112,59 @@ public class BoardGUI extends JFrame
         setVisible(true);
     }
     
-    public void MovePlayer(BoardPosition origin, BoardPosition destination)
-    {
-    	//gamelogic.Move(origin,destination);
-    }
-    
-    public void Close()
+    private void close()
     {
     	setVisible(false);
     	System.out.println("Termina partita");
     	Thread.currentThread().interrupt();
     }
     
-    public void OpenHelp()
+    private void setCellColor(int x, int y)
+    {
+    	if (((x*8+y)+(x%2))%2==0)
+    	{
+			celle[x][y].setBackground(Color.WHITE);
+			celle[x][y].setForeground(Color.BLACK);
+    	}
+    	else
+    	{
+			celle[x][y].setBackground(Color.BLACK);
+			celle[x][y].setForeground(Color.WHITE);
+    	}
+    }
+    
+    private BoardPosition findButton(Object c) {
+        for (int x = 0; x < celle.length; x++) {
+            for (int y = 0; y < celle[0].length; y++) {
+                if (c.equals(celle[x][y])) {
+                    return new BoardPosition(x,y);
+                }
+            }
+        }
+		return null;
+    }
+    
+    private void openHelp()
     {
     	System.out.println("No");
+    }
+    
+    private void onCellPressed(BoardPosition bPosition)
+    {
+    	int x=bPosition.getX();
+    	int y=bPosition.getY();
+    	if (lastSelectedCell==null)
+    	{
+    		lastSelectedCell=new BoardPosition(x,y);
+    		celle[x][y].setBackground(Color.RED);
+    		celle[x][y].setForeground(Color.WHITE);
+        	//gamelogic.Move(origin,destination);
+    	}
+    	else
+    	{
+    		System.out.println("METTERE QUI CHE FA MOSSA CHIAMANDO GAME LOGIC");
+    		setCellColor(lastSelectedCell.getX(),lastSelectedCell.getY());
+    		lastSelectedCell=null;
+    	}
     }
 }

@@ -1,5 +1,6 @@
 package gui;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import settings.Translations;
@@ -24,6 +25,7 @@ public abstract class TextToTranslation
 	
 	public static void updateAllTranslations()
 	{
+		buttonTotranslate.removeAll(Collections.singleton(null));//remove all null (if buttton has been reoved)
 		for (int i=0; i<buttonTotranslate.size(); i++)
 			if (buttonTotranslate.get(i)!=null)
 				buttonTotranslate.get(i).updateTranslation();
