@@ -6,9 +6,13 @@ import board.Board;
 import board.BoardPosition;
 import player.PlayerColor;
 
-public class Rooks extends AbstractPiece{
+public class Rook extends AbstractPiece{
 
-	public Rooks(PlayerColor owner, BoardPosition position) {
+	public Rook() {
+		super();
+	}
+	
+	public Rook(PlayerColor owner, BoardPosition position) {
 		super(owner, position);
 	}
 
