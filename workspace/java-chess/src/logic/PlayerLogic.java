@@ -1,71 +1,61 @@
-package ciao;
+package logic;
 
-public class PlayerLogic implements Runnable {
+import java.awt.List;
+import java.util.ArrayList;
+
+import board.BoardPosition;
+
+public class PlayerLogic implements StrategyPlayerLogic{
 	
 	
-	private boolean win=false;
+	private int score;
 	private int nplayers;//numero giocatore (1/2)per chi parte prima
+	boolean personality;//variabile che mi dice se io sono un tuente vero o il pc
 	
+	//List<Piece>listPiece=new ArrayList<>(); lista di pezzi che ha ogi giocatore
 	
-	public PlayerLogic(int nplayer) {
+	//List<Piece>eatingPieces=new ArrayList<>();pezzi mangiati da questo giocatore
+	
+
+	
+	public PlayerLogic(int nplayer,boolean personality) {
 		this.nplayers=nplayer;
+		this.personality=personality;
+		//creo tutti i miei pezzi nella scacchiera
+		
 	}
 
 	@Override
-	public void run() {				
-		try {
-			Move();
-		} catch (InterruptedException e) {
-			
-			e.printStackTrace();
-		}
+	public boolean chess() {
+		// TODO Auto-generated method stub
+		return false;
 	}
-	
-	//mossa singola di ogni giocatore
-	public synchronized void Move() throws InterruptedException {
-		//finchè non è il mio turno rimango in attesa
-		if(nplayers==LogicGame.player) {
-			wait();
-		}
-		
-		//è il mio turno quindi faccio la mossa
-		System.out.println("faccio la mia mossa e non so come");
-		
-		
-		//controllo se ho vinto
-		if(win)
-		{
-			System.out.println("Io sono il giocatore:  "+nplayers+ " e ho vinto");
-			//faccio finire tutto
-			System.exit(0);
-		}
-		
-		//cambio il turno perchè ho gia fatto la mia mossa
-		change();
-		System.out.println("ho fatto la mia mossa e sono il giocatore numero"+nplayers);
-		
-		
-		//sveglio tutti i giocatori
-		notifyAll();
-		
-		
-		//mi metto in pausa
-		wait();
-		
-		
+
+
+	@Override
+	public boolean overBoard(BoardPosition nextPosition) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public boolean myTurn() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public void doMove(BoardPosition myPosition, BoardPosition nextPosition) {
+		// TODO Auto-generated method stub
 		
 	}
-	
-	//serve per  ambiare turno
-	private void change() {
-		if(LogicGame.player==LogicGame.copynumberPlayer) {
-			LogicGame.player=1;
-		}
-		
-		//giocatore successivo
-		LogicGame.player++;
-		
+
+	@Override
+	public boolean ifImoveIamInCheck(BoardPosition myPosition, BoardPosition previewNewPosition) {
+		// TODO Auto-generated method stub
+		return false;
 	}
-	
+
+
 
 }
