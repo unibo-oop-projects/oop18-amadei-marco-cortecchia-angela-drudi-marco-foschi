@@ -537,4 +537,21 @@ public class Translations {
 			throw new IllegalStateException();
 		} 
 	}
+	
+	public static String textStalemate() {
+		switch(language) {
+		case ITALIAN:
+			return "Sei arrivato ad un punto di stallo!";
+		case ENGLISH:
+			return "Stalemate!";
+		case GERMAN:
+			return "Patt!";
+		case SPANISH:
+			return "Tablas por ahogado!";
+		case FRENCH:
+			return "Position de pat!";
+		default:
+			throw new IllegalStateException();
+		} 
+	}
 }
