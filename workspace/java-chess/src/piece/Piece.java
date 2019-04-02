@@ -15,4 +15,6 @@ public interface Piece{
 	public void setPosition(final BoardPosition position);
 	
 	public abstract List<BoardPosition> getPossibleMoves(Board board, BoardPosition position);
+	
+	public String getIcon();
 }

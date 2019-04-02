@@ -21,4 +21,9 @@ public class King extends AbstractPiece{
 		// TODO Auto-generated method stub
 		return null;
 	}
+
+	@Override
+	public String getIcon() {
+		return "King.png";
+	}
 }
