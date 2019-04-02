@@ -6,9 +6,9 @@ import board.Board;
 import board.BoardPosition;
 import player.PlayerColor;
 
-public class Pawns extends AbstractPiece{
+public class Knight extends AbstractPiece{
 
-	public Pawns(PlayerColor owner, BoardPosition position) {
+	public Knight(PlayerColor owner, BoardPosition position) {
 		super(owner, position);
 	}
 
@@ -20,7 +20,6 @@ public class Pawns extends AbstractPiece{
 
 	@Override
 	public String getIcon() {
-		return "Pawn.png";
+		return "Knight.png";
 	}
-
 }

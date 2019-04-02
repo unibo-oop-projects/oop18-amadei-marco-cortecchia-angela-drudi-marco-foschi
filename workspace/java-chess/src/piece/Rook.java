@@ -6,9 +6,9 @@ import board.Board;
 import board.BoardPosition;
 import player.PlayerColor;
 
-public class Knights extends AbstractPiece{
+public class Rook extends AbstractPiece{
 
-	public Knights(PlayerColor owner, BoardPosition position) {
+	public Rook(PlayerColor owner, BoardPosition position) {
 		super(owner, position);
 	}
 
@@ -20,6 +20,6 @@ public class Knights extends AbstractPiece{
 
 	@Override
 	public String getIcon() {
-		return "Knight.png";
+		return "Rook.png";
 	}
 }

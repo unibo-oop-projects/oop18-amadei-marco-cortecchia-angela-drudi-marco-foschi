@@ -6,9 +6,9 @@ import board.Board;
 import board.BoardPosition;
 import player.PlayerColor;
 
-public class Bishops extends AbstractPiece{
+public class Bishop extends AbstractPiece{
 
-	public Bishops(PlayerColor owner, BoardPosition position) {
+	public Bishop(PlayerColor owner, BoardPosition position) {
 		super(owner, position);
 	}
 
