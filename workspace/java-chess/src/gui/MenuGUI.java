@@ -55,6 +55,7 @@ public class MenuGUI extends JFrame{
 
         //new game button
         newGame.addActionListener(e -> {StartNewGame();});
+        new TextToTranslationJButton(newGame,"newgame");
         constraints.gridx = 1;
         constraints.gridy = 1;
         newGame.setBackground(Color.WHITE);
@@ -64,6 +65,7 @@ public class MenuGUI extends JFrame{
         //Statistics window button
         statistics.setBackground(Color.WHITE);
         statistics.setForeground(Color.BLACK);
+        new TextToTranslationJButton(statistics,"statistics");
         constraints.gridx = 1;
         constraints.gridy = 2;
         MainPanel.add(statistics,constraints);
@@ -72,6 +74,7 @@ public class MenuGUI extends JFrame{
         settings.addActionListener(e -> {OpenSettingsGUI();});
         settings.setBackground(Color.WHITE);
         settings.setForeground(Color.BLACK);
+        new TextToTranslationJButton(settings,"settings");
         constraints.gridx = 1;
         constraints.gridy = 3;
         MainPanel.add(settings,constraints);
@@ -80,6 +83,7 @@ public class MenuGUI extends JFrame{
         closeAll.addActionListener(e -> {System.exit(0);});
         closeAll.setBackground(Color.WHITE);
         closeAll.setForeground(Color.BLACK);
+        new TextToTranslationJButton(closeAll,"close");
         constraints.gridx = 1;
         constraints.gridy = 4;
         MainPanel.add(closeAll,constraints);

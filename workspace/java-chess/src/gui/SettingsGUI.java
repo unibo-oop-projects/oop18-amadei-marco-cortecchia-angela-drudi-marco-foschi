@@ -47,10 +47,13 @@ public class SettingsGUI extends JFrame
         //TITLE
         constraints.gridx = 0;
         constraints.gridy = 0;
+        new TextToTranslationJLabel(up_title,"settings");
         MainPanel.add(up_title,constraints);
+        up_title.setForeground(Color.white);
 
         //new game button
         close.addActionListener(e -> {SaveAndClose();});
+        new TextToTranslationJButton(close,"close");
         constraints.gridx = 0;
         constraints.gridy = 2;
         close.setBackground(Color.WHITE);
@@ -91,7 +94,6 @@ public class SettingsGUI extends JFrame
 	private void OnLanguageChanged(String newLanguage)
     {
     	Translations.setlanguage(Translations.Language.valueOf(newLanguage));
-    	System.out.println("language changed: "+Translations.language);
     }
     
     private void SaveAndClose()
