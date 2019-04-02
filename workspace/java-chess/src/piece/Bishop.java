@@ -8,6 +8,10 @@ import player.PlayerColor;
 
 public class Bishop extends AbstractPiece{
 
+	public Bishop() {
+		super();
+	}
+	
 	public Bishop(PlayerColor owner, BoardPosition position) {
 		super(owner, position);
 	}
@@ -22,5 +26,4 @@ public class Bishop extends AbstractPiece{
 	public String getIcon() {
 		return "Bishop.png";
 	}
-
 }

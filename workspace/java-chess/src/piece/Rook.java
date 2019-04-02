@@ -8,6 +8,10 @@ import player.PlayerColor;
 
 public class Rook extends AbstractPiece{
 
+	public Rook() {
+		super();
+	}
+	
 	public Rook(PlayerColor owner, BoardPosition position) {
 		super(owner, position);
 	}

@@ -8,6 +8,10 @@ import player.PlayerColor;
 
 public class Queen extends AbstractPiece{
 
+	public Queen() {
+		super();
+	}
+	
 	public Queen(PlayerColor owner, BoardPosition position) {
 		super(owner, position);
 	}

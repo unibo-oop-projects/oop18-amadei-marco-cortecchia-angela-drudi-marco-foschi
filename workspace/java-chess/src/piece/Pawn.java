@@ -8,6 +8,10 @@ import player.PlayerColor;
 
 public class Pawn extends AbstractPiece{
 
+	public Pawn() {
+		super();
+	}
+	
 	public Pawn(PlayerColor owner, BoardPosition position) {
 		super(owner, position);
 	}
@@ -22,5 +26,4 @@ public class Pawn extends AbstractPiece{
 	public String getIcon() {
 		return "Pawn.png";
 	}
-
 }

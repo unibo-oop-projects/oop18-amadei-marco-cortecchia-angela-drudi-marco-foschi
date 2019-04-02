@@ -11,6 +11,8 @@ public class CellImpl implements Cell {
 	private final BoardPosition position;
 	
 	public CellImpl(final boolean state, final Piece piece, final BoardPosition position) {
+		if(piece.getOwner().equals(null) || piece.getPosition().equals(null))
+			throw new IllegalArgumentException();
 		this.state = state;
 		this.piece = Optional.of(piece);
 		this.position = position;
