@@ -11,4 +11,6 @@ public interface Piece{
 	public PlayerColor getOwner();
 	
 	public abstract List<BoardPosition> getPossibleMoves(Board board, BoardPosition position);
+	
+	public String getIcon();
 }

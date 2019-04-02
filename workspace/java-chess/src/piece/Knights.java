@@ -18,4 +18,8 @@ public class Knights extends AbstractPiece{
 		return null;
 	}
 
+	@Override
+	public String getIcon() {
+		return "Knight.png";
+	}
 }

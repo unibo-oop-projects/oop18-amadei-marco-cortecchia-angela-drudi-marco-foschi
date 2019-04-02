@@ -18,4 +18,9 @@ public class Queen extends AbstractPiece{
 		return null;
 	}
 
+	@Override
+	public String getIcon() {
+		return "Queen.png";
+	}
+
 }

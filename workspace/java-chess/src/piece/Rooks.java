@@ -18,4 +18,8 @@ public class Rooks extends AbstractPiece{
 		return null;
 	}
 
+	@Override
+	public String getIcon() {
+		return "Rook.png";
+	}
 }

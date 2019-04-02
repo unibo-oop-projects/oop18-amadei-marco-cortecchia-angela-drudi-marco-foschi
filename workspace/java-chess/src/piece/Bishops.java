@@ -18,4 +18,9 @@ public class Bishops extends AbstractPiece{
 		return null;
 	}
 
+	@Override
+	public String getIcon() {
+		return "Bishop.png";
+	}
+
 }

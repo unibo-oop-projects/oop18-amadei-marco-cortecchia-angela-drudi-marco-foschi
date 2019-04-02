@@ -18,4 +18,9 @@ public class Pawns extends AbstractPiece{
 		return null;
 	}
 
+	@Override
+	public String getIcon() {
+		return "Pawn.png";
+	}
+
 }
