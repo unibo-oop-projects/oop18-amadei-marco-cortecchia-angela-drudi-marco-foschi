@@ -1,5 +1,6 @@
 package board;
 
+
 public class BoardPosition {
 
 	private int x;
@@ -9,7 +10,12 @@ public class BoardPosition {
 		this.x = x;
 		this.y = y;
 	}
-
+	
+	public BoardPosition (Character column, Integer row) {
+		 this.x = row.intValue() - 1;
+		 this.y = column.charValue() - 'a';	
+	}
+	
 	public int getX() {
 		return x;
 	}
@@ -27,4 +33,6 @@ public class BoardPosition {
 	private boolean isValidPositions(int x, int y) {
 		return false;
 	}
+	
+
 }
