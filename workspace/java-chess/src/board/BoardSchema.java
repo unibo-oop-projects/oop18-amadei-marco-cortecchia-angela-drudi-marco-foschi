@@ -1,20 +1,23 @@
 package board;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
-import piece.Bishops;
+import piece.Bishop;
 import piece.Cell;
 import piece.CellImpl;
 import piece.King;
-import piece.Knights;
-import piece.Pawns;
+import piece.Knight;
+import piece.Pawn;
 import piece.Queen;
-import piece.Rooks;
+import piece.Rook;
 import player.PlayerColor;
 
 public class BoardSchema {
@@ -32,8 +35,11 @@ public class BoardSchema {
 	 * - = vuota utilizzabile
 	 * . = vuota NON utilizzabile
 	 * / = fine riga
+	 * 
+	 * per come è lavorata la stringa
+	 * torre bianca in 00 e torre nera in 88
 	 */
-	protected static String stdBoard = ""
+	private static String stdBoard = ""
 			+ "R0N0B0K0Q0B0N0R0/"
 			+ "P0P0P0P0P0P0P0P0/"
 			+ "----------------/"
@@ -44,35 +50,32 @@ public class BoardSchema {
 			+ "R1N1B1K1Q1B1N1R1";
 
 	
-	
-	
-	public static PlayableBoard buildBoard(String boardSchema) throws Exception {
-		
+	public static ArrayList<ArrayList<Cell>> buildBoardStandard() throws Exception {
+		return BoardSchema.buildBoard(BoardSchema.stdBoard);
+	}
+
+	public static ArrayList<ArrayList<Cell>> buildBoard(String boardSchema) throws Exception {
+		//qui gli metto tutte le righe
 		ArrayList<ArrayList<Cell>> wannaBeBoard = new ArrayList<>();
+		//divido tutta la stringa in righe della scacchiera
 		Iterator<String> rowIterator = Arrays.stream(boardSchema.split("/")).iterator();
 	    int i = 0;
+	    int j = 0;
 	    
-		while(rowIterator.hasNext()) {
-			i++;
+		while(rowIterator.hasNext()) {//scorro riga per riga
 			String row = rowIterator.next();
 			
-			ArrayList<Cell> wannaBeRow = new ArrayList<>();
-			int j =0;
+			ArrayList<Cell> wannaBeRow = new ArrayList<>();//creo un ph per la riga
 			Iterator<String> columnIterator = Arrays.stream(row.split("")).iterator();
 			
 			while(columnIterator.hasNext()) {
-				j++;
+				//prendu due caratteri: uno per il pezzo, uno per il giocatore
 				String pcsString = columnIterator.next() + columnIterator.next();
-				
+				BoardPosition bp = new BoardPosition(i, j);
+
 				//ora ho un pezzo e le sue coordinate
 				//devo creare la cella
-				
-				// per come è passata la stringa 
-				// il primo pezzo.. sara una torre bianca in 0 0 
-				// l ultimo pendone bainco sara in 1 8
-				// ecc ..
-				
-				BoardPosition bp = new BoardPosition(i, j);
+							
 				
 				switch (pcsString) {
 					case "..":{ // cella vuota non riempibile
@@ -88,11 +91,24 @@ public class BoardSchema {
 						break;
 					}
 				}
+				j++;
 			}
+			j=0;
 			wannaBeBoard.add(wannaBeRow);
+			i++;
 		}
-		return new StandardBoard(wannaBeBoard);
-	   
+
+		BoardSchema.checkDimensions(wannaBeBoard);
+		
+		return wannaBeBoard;
+	}
+	
+	private static void checkDimensions(ArrayList<ArrayList<Cell>> board) throws Exception{
+		//deve essere rettangolare.. il resto non mi frega
+		int numCols = board.get(0).size(); // prendo la prima riga, e guardo quanti posti ci sono
+		for(List<Cell> r : board) 
+			assertEquals(r.size() , numCols);
+		//poi del numero di righe non mi importa
 	}
 	
 	private static Cell buildCellWithPiece(String pcReppr, BoardPosition bp) throws Exception {
@@ -104,12 +120,12 @@ public class BoardSchema {
 		}
 		
 		switch (pcReppr.charAt(0)) {
-			case 'P': return new CellImpl(true, new Pawns(pc, bp), bp);  
-			case 'R': return new CellImpl(true, new Rooks(pc, bp), bp);  
-			case 'B': return new CellImpl(true, new Bishops(pc, bp), bp);  
+			case 'P': return new CellImpl(true, new Pawn(pc, bp), bp);  
+			case 'R': return new CellImpl(true, new Rook(pc, bp), bp);  
+			case 'B': return new CellImpl(true, new Bishop(pc, bp), bp);  
 			case 'Q': return new CellImpl(true, new Queen(pc, bp), bp);  
 			case 'K': return new CellImpl(true, new King(pc, bp), bp);  
-			case 'N': return new CellImpl(true, new Knights(pc, bp), bp);  
+			case 'N': return new CellImpl(true, new Knight(pc, bp), bp);  
 			default : throw new Exception("uops,la stringa che rappresenta la tastiera non è stata fatta benissimo (ed ha un pezzo che non esiste) ");
 		}
 	
