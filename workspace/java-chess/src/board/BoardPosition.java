@@ -7,13 +7,15 @@ public class BoardPosition {
 	private int y;
 	
 	public BoardPosition(final int x, final int y) {
+		isValidPositions(x,y);
 		this.x = x;
 		this.y = y;
+		
 	}
 	
-	public BoardPosition (Character column, Integer row) {
-		 this.x = row.intValue() - 1;
-		 this.y = column.charValue() - 'a';	
+	public BoardPosition (String column, Integer row) {
+
+		this(row.intValue() - 1, column.charAt(0) - 'a');
 	}
 	
 	public int getX() {
@@ -31,7 +33,8 @@ public class BoardPosition {
 	
 	//Da implementare
 	private boolean isValidPositions(int x, int y) {
-		return false;
+		//la scacchiera è al max un quadrato 26*26 (da 0 a 25)
+		return (x<=25 && y<=25) && (0<x && 0<y);
 	}
 	
 
