@@ -1,5 +1,6 @@
-package settings;
+package profile;
 
+import settings.Setting;
 import settings.Setting.Difficulty;
 
 public interface Player {

@@ -8,6 +8,10 @@ import player.PlayerColor;
 
 public class Queen extends AbstractPiece{
 
+	public Queen() {
+		super();
+	}
+	
 	public Queen(PlayerColor owner, BoardPosition position) {
 		super(owner, position);
 	}
@@ -16,6 +20,11 @@ public class Queen extends AbstractPiece{
 	public List<BoardPosition> getPossibleMoves(Board board, BoardPosition position) {
 		// TODO Auto-generated method stub
 		return null;
+	}
+
+	@Override
+	public String getIcon() {
+		return "Queen.png";
 	}
 
 }

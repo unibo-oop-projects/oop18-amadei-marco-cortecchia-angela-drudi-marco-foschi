@@ -6,9 +6,13 @@ import board.Board;
 import board.BoardPosition;
 import player.PlayerColor;
 
-public class Bishops extends AbstractPiece{
+public class Knight extends AbstractPiece{
 
-	public Bishops(PlayerColor owner, BoardPosition position) {
+	public Knight() {
+		super();
+	}
+	
+	public Knight(PlayerColor owner, BoardPosition position) {
 		super(owner, position);
 	}
 
@@ -18,4 +22,8 @@ public class Bishops extends AbstractPiece{
 		return null;
 	}
 
+	@Override
+	public String getIcon() {
+		return "Knight.png";
+	}
 }

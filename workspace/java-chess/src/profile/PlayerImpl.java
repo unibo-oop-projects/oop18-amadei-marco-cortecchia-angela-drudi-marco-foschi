@@ -1,6 +1,9 @@
-package settings;
+package profile;
 
+import settings.Setting;
 import settings.Setting.Difficulty;
+
+//TODO ADD A METHOD TO SUM THE GAMES WON AND THE GAMES LOST
 
 public class PlayerImpl implements Player {
 
@@ -44,13 +47,11 @@ public class PlayerImpl implements Player {
 		System.out.println("Points: " + this.points);
 		System.out.println("Number of moves: " + this.nMoves);
 		System.out.println("Did the player won? " + this.victory);
-		System.out.println("Difficulty: " + this.diff);
+		System.out.println("Difficulty: " + this.diff); //TODO SE E' CONTRO L'AI
 	}
 
 	@Override
 	public Difficulty getDIfDifficulty() {
 		return diff;
 	}
-	
-	
 }
