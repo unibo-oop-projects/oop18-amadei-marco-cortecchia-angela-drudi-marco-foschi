@@ -34,7 +34,7 @@ public abstract class AbstractPiece implements Piece{
 		this.position = position;
 	}
 	
-	public abstract List<BoardPosition> getPossibleMoves(GenericBoard board, BoardPosition position);
+	public abstract List<BoardPosition> getPossibleMoves(GenericBoard board, BoardPosition position, PlayerColor player);
 	
 	public abstract String getIcon();
 }

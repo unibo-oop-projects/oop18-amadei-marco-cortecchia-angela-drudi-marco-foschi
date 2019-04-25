@@ -16,7 +16,7 @@ public class Bishop extends AbstractPiece{
 	}
 
 	@Override
-	public List<BoardPosition> getPossibleMoves(GenericBoard board, BoardPosition position) {
+	public List<BoardPosition> getPossibleMoves(GenericBoard board, BoardPosition position, PlayerColor player) {
 		// TODO Auto-generated method stub
 		return null;
 	}

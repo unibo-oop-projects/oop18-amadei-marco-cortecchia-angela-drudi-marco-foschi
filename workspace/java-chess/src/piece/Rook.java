@@ -18,7 +18,7 @@ public class Rook extends AbstractPiece{
 	}
 
 	@Override
-	public List<BoardPosition> getPossibleMoves(GenericBoard board, BoardPosition position) {
+	public List<BoardPosition> getPossibleMoves(GenericBoard board, BoardPosition position, PlayerColor player) {
 		List<BoardPosition> possibleMoves = new ArrayList<>();
 		
 		int y = position.getY();
