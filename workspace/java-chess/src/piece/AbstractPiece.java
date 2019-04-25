@@ -4,6 +4,7 @@ import java.util.List;
 
 import board.Board;
 import board.BoardPosition;
+import board.GenericBoard;
 import player.PlayerColor;
 
 public abstract class AbstractPiece implements Piece{
@@ -33,7 +34,7 @@ public abstract class AbstractPiece implements Piece{
 		this.position = position;
 	}
 	
-	public abstract List<BoardPosition> getPossibleMoves(Board board, BoardPosition position);
+	public abstract List<BoardPosition> getPossibleMoves(GenericBoard board, BoardPosition position);
 	
 	public abstract String getIcon();
 }

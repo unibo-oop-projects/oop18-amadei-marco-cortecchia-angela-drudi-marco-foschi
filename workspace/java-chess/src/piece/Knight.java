@@ -4,6 +4,7 @@ import java.util.List;
 
 import board.Board;
 import board.BoardPosition;
+import board.GenericBoard;
 import player.PlayerColor;
 
 public class Knight extends AbstractPiece{
@@ -17,7 +18,7 @@ public class Knight extends AbstractPiece{
 	}
 
 	@Override
-	public List<BoardPosition> getPossibleMoves(Board board, BoardPosition position) {
+	public List<BoardPosition> getPossibleMoves(GenericBoard board, BoardPosition position) {
 		// TODO Auto-generated method stub
 		return null;
 	}
