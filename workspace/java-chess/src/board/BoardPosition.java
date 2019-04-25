@@ -12,8 +12,9 @@ public class BoardPosition {
 		
 	}
 	
-	public BoardPosition (String column, Integer row) {
-		this(row.intValue() - 1, column.charAt(0) - 'a');
+	public BoardPosition (Character column, Integer row) {
+		this.x = row.intValue() - 1;
+		 this.y = column.charValue() - 'a';	
 	}
 	
 	public int getX() {
