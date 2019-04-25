@@ -2,12 +2,7 @@ package piece;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
-
-import org.hamcrest.core.IsInstanceOf;
-
-import board.Board;
 import board.BoardPosition;
 import board.GenericBoard;
 import player.PlayerColor;

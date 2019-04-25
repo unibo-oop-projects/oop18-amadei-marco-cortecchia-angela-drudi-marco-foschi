@@ -1,8 +1,6 @@
 package piece;
 
 import java.util.List;
-
-import board.Board;
 import board.BoardPosition;
 import board.GenericBoard;
 import player.PlayerColor;
