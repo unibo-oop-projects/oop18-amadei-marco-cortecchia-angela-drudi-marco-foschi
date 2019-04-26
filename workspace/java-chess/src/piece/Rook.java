@@ -22,36 +22,68 @@ public class Rook extends AbstractPiece{
 		List<BoardPosition> possibleMoves = new ArrayList<>();
 		
 		int y = position.getY();
-		do {
-			possibleMoves.add(new BoardPosition(position.getX(), y));
-			y++;
-		}while(!board.getPieceColorAtPosition(new BoardPosition(position.getX(), y)).isPresent() 
-						&& new BoardPosition(position.getX(), y).isValidClassicBoardPositions());
-		possibleMoves.remove(position);
+		y++;
+		while(new BoardPosition(position.getX(), y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(position.getX(), y)).isPresent())
+				possibleMoves.add(new BoardPosition(position.getX(), y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(position.getX(), y)).get().equals(player))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(position.getX(), y));
+					break;
+				}
+			}
+			y++;	
+		}
 		
 		y = position.getY();
-		do {
-			possibleMoves.add(new BoardPosition(position.getX(), y));
+		y--;
+		while(new BoardPosition(position.getX(), y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(position.getX(), y)).isPresent())
+				possibleMoves.add(new BoardPosition(position.getX(), y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(position.getX(), y)).get().equals(player))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(position.getX(), y));
+					break;
+				}
+			}
 			y--;
-		}while(!board.getPieceColorAtPosition(new BoardPosition(position.getX(), y)).isPresent()
-						&& new BoardPosition(position.getX(), y).isValidClassicBoardPositions());
-		possibleMoves.remove(position);
+		}
 		
 		int x = position.getX();
-		do {
-			possibleMoves.add(new BoardPosition(x, position.getY()));
+		x++;
+		while(new BoardPosition(x, position.getY()).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, position.getY())).isPresent())
+				possibleMoves.add(new BoardPosition(x, position.getY()));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, position.getY())).get().equals(player))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, position.getY()));
+					break;
+				}
+			}
 			x++;
-		}while(!board.getPieceColorAtPosition(new BoardPosition(x, position.getY())).isPresent()
-						&& new BoardPosition(x, position.getY()).isValidClassicBoardPositions());
-		possibleMoves.remove(position);
+		}
 		
 		x = position.getX();
-		do {
-			possibleMoves.add(new BoardPosition(x, position.getY()));
+		x--;
+		while(new BoardPosition(x, position.getY()).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, position.getY())).isPresent())
+				possibleMoves.add(new BoardPosition(x, position.getY()));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, position.getY())).get().equals(player))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, position.getY()));
+					break;
+				}
+			}
 			x--;
-		}while(!board.getPieceColorAtPosition(new BoardPosition(x, position.getY())).isPresent()
-						&& new BoardPosition(x, position.getY()).isValidClassicBoardPositions());
-		possibleMoves.remove(position);
+		}
 		
 		return possibleMoves;
 	}
