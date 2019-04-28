@@ -25,6 +25,8 @@ public class SettingsGUI extends JFrame
     private JButton close = new JButton("Close");
     private JLabel up_title = new JLabel("<html><font color='yellow'>Settings</font><font color='red'></font>");
     private JComboBox<String> languageDropDown= new JComboBox<>();
+    JCheckBox hintsEnabled = new JCheckBox("Hints enabled");
+    JCheckBox soundsEnabled = new JCheckBox("Sounds enabled");
     
     //variabili di supporto
     
@@ -51,11 +53,11 @@ public class SettingsGUI extends JFrame
         MainPanel.add(up_title,constraints);
         up_title.setForeground(Color.white);
 
-        //new game button
+        //close button
         close.addActionListener(e -> {SaveAndClose();});
         new TextToTranslationJButton(close,"close");
         constraints.gridx = 0;
-        constraints.gridy = 2;
+        constraints.gridy = 5;
         close.setBackground(Color.WHITE);
         close.setForeground(Color.BLACK);
         MainPanel.add(close,constraints);
@@ -63,10 +65,7 @@ public class SettingsGUI extends JFrame
 
         //SETUP LANGUAGE SCROLL DOWN
         for (settings.Translations.Language lang : Translations.Language.values()) 
-        {
         	languageDropDown.addItem(lang.toString());
-        }
-
         ActionListener al = new ActionListener(){
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -80,9 +79,29 @@ public class SettingsGUI extends JFrame
         languageDropDown.setBackground(Color.WHITE);
         languageDropDown.setForeground(Color.BLACK);
         constraints.gridx = 0;
-        constraints.gridy = 1;
+        constraints.gridy = 2;
         MainPanel.add(languageDropDown,constraints);
         
+
+        //enable hints 
+        hintsEnabled.addActionListener(e -> {EnableHints(hintsEnabled.isSelected());});
+        //new TextTotranslationJCheckBox(hintsEnabled,"hintsEnabled");
+        constraints.gridx = 0;
+        constraints.gridy = 3;
+        hintsEnabled.setBackground(Color.WHITE);
+        hintsEnabled.setForeground(Color.BLACK);
+        MainPanel.add(hintsEnabled,constraints);
+        hintsEnabled.setSelected(true);//METTERE CHE INVECE GUARDA A COME SONO MESSE LE SETTINGS
+
+        //enable sounds 
+        soundsEnabled.addActionListener(e -> {EnableSounds(soundsEnabled.isSelected());});
+        //new TextTotranslationJCheckBox(soundsEnabled,"soundEnabled");
+        constraints.gridx = 0;
+        constraints.gridy = 4;
+        soundsEnabled.setBackground(Color.WHITE);
+        soundsEnabled.setForeground(Color.BLACK);
+        MainPanel.add(soundsEnabled,constraints);
+        soundsEnabled.setSelected(true);//METTERE CHE INVECE GUARDA A COME SONO MESSE LE SETTINGS
         
         //FRAME OPTIONS
         add(MainPanel);
@@ -95,6 +114,20 @@ public class SettingsGUI extends JFrame
     {
     	Translations.setlanguage(Translations.Language.valueOf(newLanguage));
     }
+	
+	private void EnableHints(boolean _enabled)
+	{
+		System.out.println("METTERE VERE SETTINGS QUI SOTTO - "+_enabled);
+		SettingImpl sett= new SettingImpl();
+		sett.hintsEnabled(_enabled);
+	}
+	
+	private void EnableSounds(boolean _enabled)
+	{
+		System.out.println("METTERE VERE SETTINGS QUI SOTTO + AGGIUNGERE SettingImpl.soundsEnabled(bool) - "+_enabled);
+		//SettingImpl sett= new SettingImpl();
+		//sett.soundsEnabled(_enabled);
+	}
     
     private void SaveAndClose()
     {
