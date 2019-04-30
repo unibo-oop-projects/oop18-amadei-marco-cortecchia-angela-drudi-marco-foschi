@@ -2,9 +2,17 @@ package profile;
 
 public interface Game {
 
-	void getNamePlayers(String pl1, String pl2);
+	String getNamePlayer1();
 	
-	void getDifficulty();
+	String getNamePlayer2();
+	
+	enum Diff{
+		EASY,
+		MEDIUM,
+		HARD
+	}
+	
+	Diff getDifficulty();
 	
 	void getTimePlayer1();
 	

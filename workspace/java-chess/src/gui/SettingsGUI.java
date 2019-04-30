@@ -118,7 +118,7 @@ public class SettingsGUI extends JFrame
 	private void EnableHints(boolean _enabled)
 	{
 		System.out.println("METTERE VERE SETTINGS QUI SOTTO - "+_enabled);
-		SettingImpl sett= new SettingImpl();
+		GlobalSettingsImpl sett= new GlobalSettingsImpl();
 		sett.hintsEnabled(_enabled);
 	}
 	

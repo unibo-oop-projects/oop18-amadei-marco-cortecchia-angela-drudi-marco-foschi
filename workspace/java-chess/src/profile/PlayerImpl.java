@@ -1,7 +1,7 @@
 package profile;
 
-import settings.Setting;
-import settings.Setting.Difficulty;
+import settings.GlobalSettings;
+import settings.GlobalSettings.Difficulty;
 
 //TODO ADD A METHOD TO SUM THE GAMES WON AND THE GAMES LOST
 
