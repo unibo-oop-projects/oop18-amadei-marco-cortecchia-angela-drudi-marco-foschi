@@ -12,16 +12,10 @@ import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.Insets;/*
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;*/
+import java.awt.Insets;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.net.URL;
 
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
@@ -50,7 +44,7 @@ public class BoardGUI extends JFrame
     
     public BoardGUI(){
         super("Java Chess");//chiama costruttore di base
-		        
+
         //SETUP MAIN PANEL
         JPanel MainPanel = new JPanel(new GridBagLayout());
         MainPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createEtchedBorder(), "<html><font color='white'>Singleplayer"));
@@ -81,7 +75,7 @@ public class BoardGUI extends JFrame
                 constraints.gridy = j;
                 celle[i][j].setBorder(null);
                 board.add(celle[i][j],constraints);
-                celle[i][j].setIcon(null);
+                //celle[i][j].setIcon(null);
                 
         	}
         }
@@ -176,7 +170,8 @@ public class BoardGUI extends JFrame
     }
     
     
-    private ImageIcon getSprite(String spritename)
+    @SuppressWarnings("unused")
+	private ImageIcon getSprite(String spritename)
     {
         ImageIcon image=new ImageIcon();
         try {
@@ -191,6 +186,6 @@ public class BoardGUI extends JFrame
     }
     private String getCurrentSpritePackPath(String spriteName)
     {
-    	return getClass().getResource("../resources/sprites/packs/"+"standard/"+spriteName).getFile();
+    	return getClass().getResource("/sprites/packs/"+"standard/"+spriteName).getFile();
     }
 }
