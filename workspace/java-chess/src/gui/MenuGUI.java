@@ -54,7 +54,7 @@ public class MenuGUI extends JFrame{
         MainPanel.add(up_title,constraints);
 
         //new game button
-        newGame.addActionListener(e -> {StartNewGame();});
+        newGame.addActionListener(e -> {CreateNewGame();});
         new TextToTranslationJButton(newGame,"newgame");
         constraints.gridx = 1;
         constraints.gridy = 1;
@@ -109,10 +109,9 @@ public class MenuGUI extends JFrame{
 		}
 	}
     
-    private void StartNewGame()
+    private void CreateNewGame()
     {
-    	System.out.println("New game started!");
-    	new BoardGUI();
+    	new NewGameConfigGUI();
     }
 
 }
