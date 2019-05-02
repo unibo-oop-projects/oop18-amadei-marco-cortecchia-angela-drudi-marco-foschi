@@ -36,4 +36,6 @@ public abstract class AbstractPiece implements Piece{
 	public abstract List<BoardPosition> getPossibleMoves(GenericBoard board, BoardPosition position, PlayerColor player);
 	
 	public abstract String getIcon();
+	
+	public abstract int getScore();
 }

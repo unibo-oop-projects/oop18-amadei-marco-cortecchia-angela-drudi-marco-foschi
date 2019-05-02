@@ -29,7 +29,7 @@ public class King extends AbstractPiece{
 		possibleMoves.add(new BoardPosition(position.getX()-1, position.getY()-1));
 		possibleMoves.add(new BoardPosition(position.getX()+1, position.getY()+1));
 		possibleMoves.stream().filter(x -> x.isValidClassicBoardPositions())
-							  .filter(x -> !board.getPieceColorAtPosition(x).isPresent() || !board.getPieceColorAtPosition(x).equals(player))
+							  .filter(x -> !board.getPieceColorAtPosition(x).isPresent() || !board.getPieceColorAtPosition(x).get().equals(player))
 							  .collect(Collectors.toList());
 		return possibleMoves;
 	}
@@ -37,5 +37,10 @@ public class King extends AbstractPiece{
 	@Override
 	public String getIcon() {
 		return "King.png";
+	}
+
+	@Override
+	public int getScore() {
+		return 10;
 	}
 }

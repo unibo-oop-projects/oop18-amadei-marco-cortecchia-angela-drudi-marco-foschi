@@ -169,4 +169,9 @@ public class Queen extends AbstractPiece{
 		return "Queen.png";
 	}
 
+	@Override
+	public int getScore() {
+		return 9;
+	}
+
 }

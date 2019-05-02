@@ -39,4 +39,9 @@ public class Knight extends AbstractPiece{
 	public String getIcon() {
 		return "Knight.png";
 	}
+
+	@Override
+	public int getScore() {
+		return 3;
+	}
 }

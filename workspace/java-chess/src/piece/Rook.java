@@ -92,4 +92,9 @@ public class Rook extends AbstractPiece{
 	public String getIcon() {
 		return "Rook.png";
 	}
+
+	@Override
+	public int getScore() {
+		return 5;
+	}
 }

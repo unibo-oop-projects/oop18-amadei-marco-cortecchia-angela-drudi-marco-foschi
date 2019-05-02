@@ -103,4 +103,9 @@ public class Bishop extends AbstractPiece{
 	public String getIcon() {
 		return "Bishop.png";
 	}
+
+	@Override
+	public int getScore() {
+		return 3;
+	}
 }
