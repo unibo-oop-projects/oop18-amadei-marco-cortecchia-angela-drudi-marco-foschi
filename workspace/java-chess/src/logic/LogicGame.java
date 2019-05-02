@@ -1,15 +1,42 @@
 package logic;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 
+import board.BoardPosition;
+import board.StandardBoard;
+import piece.Bishop;
+import piece.Cell;
+import piece.CellImpl;
+import piece.King;
+import piece.Knight;
+import piece.Pawn;
+import piece.Piece;
+import piece.Queen;
+import piece.Rook;
 import player.PlayerColor;
 
 public class LogicGame implements StrategyLogicGame{
 	
+	
+	
 	int numberplayer;//numero i giocatori con cui voglio fare la partita(2,3,4,5,6 ecc
-	public static PlayerColor currentPlayer;//a che giocatore tocca
-	public List<PlayerLogic>list=new ArrayList<>();//lista di giocatori
+	
+	public static PlayerColor currentPlayer;//giocatore che deve fare la mossa
+	
+	public static Set<Piece>eat=new HashSet<>();//sono i pezzi mangiati di tutti i giocatori
+	
+	public static List<Piece>pieceDoMove=new ArrayList<>();//pezzi che ogni giocatore può muovere
+	
+	public static StandardBoard chessBoard;//la mia scacchiera
+	
+	PlayerLogic logic;
+	
 	
 	public LogicGame(int numeroGiocatoriRichiesti) {
 		
@@ -20,61 +47,89 @@ public class LogicGame implements StrategyLogicGame{
 			throw new IllegalArgumentException();
 		}
 		this.numberplayer=numeroGiocatoriRichiesti;
+		logic=new PlayerLogic();
 		
-		
-		
-	}
-
-	@Override
-	public boolean chess() {
-		// TODO Auto-generated method stub
-		return false;
 	}
 
 	@Override
 	public void changeRounders() {
-		// TODO Auto-generated method stub
-		
+		currentPlayer=getOpponent();
 	}
 
-	
-
+	private PlayerColor getOpponent() {
+		if(currentPlayer.equals(PlayerColor.WHITE))
+			return PlayerColor.BLACK;
+		else
+			return PlayerColor.WHITE;
+					
+	}
+	//se non ci sono pezzi che posso muovere del mio colore vuol dire che ho perso
 	@Override
 	public boolean checkMate() {
-		// TODO Auto-generated method stub
-		return false;
+		
+		for(Piece a: pieceDoMove) {
+			if(a.getOwner()==currentPlayer)
+				return false;
+		}
+		return true;
 	}
 
 	@Override
-	public void getRounder() {
-		// TODO Auto-generated method stub
-		
+	public PlayerColor getRounder() {
+		return currentPlayer;
 	}
 
 	@Override
 	public PlayerColor win() {
 		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public void populationChessBoard() {
-		// TODO Auto-generated method stub
-		
-	}
-
-	@Override
-	public int getScore() {
-		// TODO Auto-generated method stub
-		return 0;
-	}
-
-	@Override
-	public void move() {
-		// TODO Auto-generated method stub
-		
+		 if(checkMate())
+			 return getOpponent();
+		 else return null;
 	}
 	
+	public StandardBoard getChessBoard() {
+		return chessBoard;
+	}
+	
+	public void setChessBoard(StandardBoard chessBoard) {
+		 this.chessBoard=chessBoard;
+	}
+	
+	//ritorna il punteggio del pezzo
+	private int point(Piece piece) {
+		
+		return 0;
+	}
+	@Override
+	public int getScore(PlayerColor color) {// non ho la classe pezzo
+		int score=0;
+		for(Piece a:eat) {
+			if(a.getOwner()==color)
+				//score=score+a.
+		}
+		
+		return score;
+		
+	}
+
+	@Override
+	public void DoMove(BoardPosition myPosition, BoardPosition nextPosition) {
+		
+		try {
+			if(checkMate()) {
+				System.out.println("ha vinto il giocatore "+win().toString());
+			}
+			else{
+				logic.move(myPosition, nextPosition);
+			}
+			
+			
+		} catch (Exception e) {
+			System.out.println("ERROR");
+			e.printStackTrace();
+		}
+		
+	}	
 	
 	
 	
