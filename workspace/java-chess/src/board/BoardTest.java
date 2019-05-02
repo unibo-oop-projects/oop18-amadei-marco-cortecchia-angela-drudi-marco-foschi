@@ -9,7 +9,9 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 import piece.Cell;
+import piece.King;
 import piece.Piece;
+import piece.Queen;
 import piece.Rook;
 import player.PlayerColor;
 
@@ -42,16 +44,34 @@ class BoardTest {
 	}
 	
 	@Test
-	void checkBoardPosition() throws Exception{
+	void checkBoardPositions() throws Exception{
 		GenericBoard b = new GenericBoard(BoardSchema.buildBoardStandard());
-		BoardPosition bp = new BoardPosition( "a", 1);
+		Optional<Piece> p;
+		BoardPosition bp;
 
-		Optional<Piece> p = b.getPieceAt(bp);
+		//pezzo qualsiasi
+		bp = new BoardPosition( "a", 1);
 		
+		p = b.getPieceAt(bp);
 		assertFalse(p.isEmpty());
 		assertTrue(p.get() instanceof Rook );
 		assertEquals(p.get().getOwner(), PlayerColor.WHITE );
-			
+		
+		//pezzo regine bianca
+		bp = new BoardPosition( "d", 1);
+		p = b.getPieceAt(bp);
+		assertFalse(p.isEmpty());
+		assertTrue(p.get() instanceof Queen );
+		assertEquals(p.get().getOwner(), PlayerColor.WHITE );
+	
+		//pezzo regine niera
+		bp = new BoardPosition( "d", 8);
+		p = b.getPieceAt(bp);
+		assertFalse(p.isEmpty());
+		assertTrue(p.get() instanceof Queen );
+		assertEquals(p.get().getOwner(), PlayerColor.BLACK );
+	
+	
 	}
 	
 	
