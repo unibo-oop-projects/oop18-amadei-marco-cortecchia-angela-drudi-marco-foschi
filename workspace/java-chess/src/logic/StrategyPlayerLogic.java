@@ -11,7 +11,7 @@ public interface StrategyPlayerLogic {
 	
 	boolean chess();//se sono sotto scacco
 	
-	boolean overBoard(BoardPosition nextPosition);/*se con la mossa che voglio fare vado fuori scacchiera*/
+	boolean overBoard(BoardPosition myPosition,BoardPosition nextPosition);/*se con la mossa che voglio fare vado fuori scacchiera*/
 	
 	boolean myTurn(Cell myCell);// controllo se è il mio turno
 	

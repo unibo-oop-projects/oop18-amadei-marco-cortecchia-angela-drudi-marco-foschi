@@ -31,11 +31,12 @@ public class LogicGame implements StrategyLogicGame{
 	
 	public static Set<Piece>eat=new HashSet<>();//sono i pezzi mangiati di tutti i giocatori
 	
-	public static List<Piece>pieceDoMove=new ArrayList<>();//pezzi che ogni giocatore può muovere
+	public static Map<Piece,List<BoardPosition>>pieceDoMove=new HashMap<>();
 	
 	public static StandardBoard chessBoard;//la mia scacchiera
 	
 	PlayerLogic logic;
+	
 	
 	
 	public LogicGame(int numeroGiocatoriRichiesti) {
@@ -67,7 +68,7 @@ public class LogicGame implements StrategyLogicGame{
 	@Override
 	public boolean checkMate() {
 		
-		for(Piece a: pieceDoMove) {
+		for(Piece a: pieceDoMove.keySet()) {
 			if(a.getOwner()==currentPlayer)
 				return false;
 		}
@@ -114,13 +115,18 @@ public class LogicGame implements StrategyLogicGame{
 
 	@Override
 	public void DoMove(BoardPosition myPosition, BoardPosition nextPosition) {
-		
+		boolean m=false;
 		try {
 			if(checkMate()) {
 				System.out.println("ha vinto il giocatore "+win().toString());
 			}
 			else{
-				logic.move(myPosition, nextPosition);
+				m=logic.move(myPosition, nextPosition);
+				//se è giusto mi cambia turno
+				if(m) {
+					changeRounders();
+					//dopo aver cambiato il turno aggiorno le possibili mosse di tutti i giocatori
+				}
 			}
 			
 			
@@ -131,6 +137,14 @@ public class LogicGame implements StrategyLogicGame{
 		
 	}	
 	
-	
+	private void updateListDoMove() {
+		for(ArrayList<Cell>a:chessBoard.getBoard()) {
+			for(Cell b:a) {
+				if(b.getPiece().isPresent())
+					pieceDoMove.put(b.getPiece().get(),b.getPiece().get().getPossibleMoves(chessBoard, b.getBoardPosition()));
+			}
+		}
+		
+	}
 	
 }

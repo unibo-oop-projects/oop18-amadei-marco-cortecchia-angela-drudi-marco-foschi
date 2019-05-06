@@ -6,19 +6,49 @@ import java.util.Optional;
 
 import board.BoardPosition;
 import piece.Cell;
+import piece.King;
 import piece.Piece;
 import player.PlayerColor;
 
 public class PlayerLogic implements StrategyPlayerLogic{
 	
-
 	
+	//controlla se i tasti premuti e mandati in input sono corretti
 	@Override
-	public boolean overBoard(BoardPosition nextPosition) {
-		// TODO Auto-generated method stub
-		if(nextPosition.getX()<7 && nextPosition.getY()<7)
-			return true;
-		return false;
+	public boolean overBoard(BoardPosition myPosition,BoardPosition nextPosition) {
+		if(nextPosition.getX()<7 || nextPosition.getY()<7||myPosition.getX()<7||myPosition.getY()>7)
+			return false;
+		return true;
+		
+	}
+	
+	//controlla se sono in scacco
+	public boolean check(PlayerColor myColor) {
+		BoardPosition king=isKing(myColor);//mi salvo la posizone del re del colore di cui voglio controllare se sono in scacco
+		
+		for(Piece piece:LogicGame.pieceDoMove.keySet()) {
+			if(LogicGame.pieceDoMove.get(piece).contains(king)) {
+				return true;//sotto scacco
+			}
+		}
+		return false;// non sono sotto scacco
+	}
+	
+	//mi ritorna la posizione del re del colore che voglio 
+	private BoardPosition isKing(PlayerColor myPlayerColor) {
+		for(ArrayList<Cell>a:LogicGame.chessBoard.getBoard()) {
+			
+			for(Cell b:a ) {
+				if(b.getPiece().get().getOwner()!=myPlayerColor){
+					if(b.getPiece().get() instanceof King) {
+						return b.getBoardPosition();
+					}
+				}
+
+			}
+		}
+		return null;//se mi ritorna null vuole dire è sbagliato perchè impossibile che non mi trovi il re.
+		
 		
 	}
 
@@ -34,7 +64,8 @@ public class PlayerLogic implements StrategyPlayerLogic{
 	//se muovo questo pezzo vado in scacco, quindi non posso muoverlo
 	@Override
 	public boolean ifImoveIamInCheck(BoardPosition myPosition, BoardPosition previewNewPosition) {
-		// TODO Auto-generated method stub
+		
+		
 		return false;
 	}
 	
@@ -59,12 +90,14 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 }
 		return null;//non ci arriva mai
 	 }
+	 
+	 
 	 //movimento
 	 public boolean move(BoardPosition myPosition, BoardPosition nextPosition) throws Exception {
 		 ArrayList<ArrayList<Cell>> newChessBoard=LogicGame.chessBoard.getBoard();//utilizzo una chessboard secondaria ogni volta come supporot
 		 
 		 //controllo se sono accettabili i valori presi
-		 if(!overBoard(myPosition)) {////////////////////////// da rivedere perchè scritto male e sbagliato
+		 if(!overBoard(myPosition,nextPosition)) {
 			 return false;
 		 }
 		 
@@ -77,22 +110,26 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 
 		 if(!myTurn(searchCell(myPosition))) {
 			  return false;
-		  }
-		 
-		 
-		 
+		  }		 
 		 for(ArrayList<Cell> a:newChessBoard) {
 			 for(Cell b:a) {
 				 if(b.getBoardPosition().equals(myPosition)) {
+					 
 					 //controllo se non è ccupato da un mio pezzo
 					 if(!occupation(b,searchCell(nextPosition))) {
+						 
 						 //se è presente un pezzo dell avversario lo mangio
 						 if(searchCell(nextPosition).getPiece().isPresent()) {
+							 
 							 //inserisco il pezzo mangiato nella mia lista di pezzi mangiati
 							 LogicGame.eat.add(searchCell(nextPosition).getPiece().get());
-							 //se voglio eliminare il pezzo
-							 searchCell(nextPosition).setPiece(null);		
 							 
+							 //se mangio il pezzo cancello il pezzo dalla lista dei movimenti
+							 LogicGame.pieceDoMove.remove(searchCell(nextPosition));
+							 
+							 //se voglio eliminare il pezzo
+							 searchCell(nextPosition).setPiece(null);
+							 							 							 
 						 }
 						 
 						 if(!b.getPiece().get().getPossibleMoves(LogicGame.chessBoard, myPosition).contains(nextPosition)) {
@@ -100,11 +137,16 @@ public class PlayerLogic implements StrategyPlayerLogic{
 							 return false;
 						 }
 						 
+						 
 						 //campio posizione del pezzo --> movimento effettivo
 						 b.getPiece().get().setPosition(nextPosition);
 						 
 						 System.out.println("Sono riuscito a fare lo spostamento");
-						 return true;//ho fatto lo spostamento
+						 
+						 //aggiorno la mia chessBoard
+						 LogicGame.chessBoard.setBoard(newChessBoard);
+
+						 return true; //ho fatto lo spostamento
 						 
 					 }
 					 return false;//non posso fare lo spostamento
