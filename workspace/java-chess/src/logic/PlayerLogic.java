@@ -23,7 +23,8 @@ public class PlayerLogic implements StrategyPlayerLogic{
 	}
 	
 	//controlla se sono in scacco
-	public boolean check(PlayerColor myColor) {
+	@Override
+	public boolean chess(PlayerColor myColor) {
 		BoardPosition king=isKing(myColor);//mi salvo la posizone del re del colore di cui voglio controllare se sono in scacco
 		
 		for(Piece piece:LogicGame.pieceDoMove.keySet()) {
@@ -32,7 +33,26 @@ public class PlayerLogic implements StrategyPlayerLogic{
 			}
 		}
 		return false;// non sono sotto scacco
+		
 	}
+	
+	
+	
+	//se muovo questo pezzo vado in scacco, quindi non posso muoverlo
+	@Override
+	public boolean ifImoveIamInCheck(BoardPosition myPosition) {
+		//la tengo  come salvataggio	
+		ArrayList<ArrayList<Cell>>secondBoard=LogicGame.chessBoard.getBoard();
+		//metto nella scacchiera il pezzo che vorrei muovere a null in modo tale da verificare se sarei in scacco in sua assenza. 
+		searchCell(myPosition).setPiece(null);
+		if(chess(LogicGame.currentPlayer)) {
+			LogicGame.chessBoard.setBoard(secondBoard);
+			return true;
+		}
+		LogicGame.chessBoard.setBoard(secondBoard);
+		return false;
+	}
+	
 	
 	//mi ritorna la posizione del re del colore che voglio 
 	private BoardPosition isKing(PlayerColor myPlayerColor) {
@@ -58,18 +78,6 @@ public class PlayerLogic implements StrategyPlayerLogic{
 			return true;
 		return false;
 	}
-
-
-	
-	//se muovo questo pezzo vado in scacco, quindi non posso muoverlo
-	@Override
-	public boolean ifImoveIamInCheck(BoardPosition myPosition, BoardPosition previewNewPosition) {
-		
-		
-		return false;
-	}
-	
-	
 	 
 	 	 
 	 //mi ritorna se è occupato da un mio pezzo
@@ -159,10 +167,9 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 
 	 }
 
-	@Override
-	public boolean chess() {
-		// TODO Auto-generated method stub
-		return false;
-	}
+	
+	
+	
+	
 
 }

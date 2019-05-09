@@ -31,6 +31,7 @@ public class LogicGame implements StrategyLogicGame{
 	
 	public static Set<Piece>eat=new HashSet<>();//sono i pezzi mangiati di tutti i giocatori
 	
+	//sono tutte le mosse possibili da ogni pezzo
 	public static Map<Piece,List<BoardPosition>>pieceDoMove=new HashMap<>();
 	
 	public static StandardBoard chessBoard;//la mia scacchiera
