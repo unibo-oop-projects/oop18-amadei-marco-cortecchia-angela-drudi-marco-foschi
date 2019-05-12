@@ -74,6 +74,24 @@ class BoardTest {
 	
 	}
 	
+	@Test
+	void checkCheckFirstRound() throws Exception{
+		StandardBoard b = new StandardBoard();
+		assertFalse(b.playersKingIsInCheck(PlayerColor.WHITE));
+		assertFalse(b.playersKingIsInCheck(PlayerColor.BLACK));
+		
+		String boardSchemaStr   = "--K0Q0--/"
+								+ "--------/"
+								+ "--------/"
+								+ "----K1--";
+		GenericBoard b2 = new GenericBoard(BoardSchema.buildBoard(boardSchemaStr));
+		assertTrue(b2.playersKingIsInCheck(PlayerColor.BLACK));
+		
+				
+	}
+	
+	
+	
 	
 
 }
