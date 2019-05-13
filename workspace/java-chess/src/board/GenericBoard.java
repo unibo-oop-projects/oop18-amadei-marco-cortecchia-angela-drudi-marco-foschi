@@ -2,18 +2,27 @@ package board;
 
 
 import java.lang.reflect.Array;
+
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import org.hamcrest.core.IsInstanceOf;
+
+import piece.AbstractPiece;
+import piece.Bishop;
 import piece.Cell;
+import piece.King;
 import piece.Knight;
 import piece.Piece;
+import piece.Queen;
+import piece.Rook;
 import player.PlayerColor;
 
-public class GenericBoard {
+public class GenericBoard implements Board{
 	
 	private Integer numColumns;
 	private Integer numRows;
@@ -24,29 +33,193 @@ public class GenericBoard {
 	// i bianche partono da a1
 	//con 1 .get(num) prendo la riga a quell indice
 	//costruttore per la classica 8x8
-	/**
-	 * 
-	 * @param columNumber "numero di lettere"
-	 */
+
 	public GenericBoard( ArrayList<ArrayList<Cell>> board ) {
 		this.boardState = board;
 		this.setColumnsAndRows();
 	}
 	
-	private void setColumnsAndRows() {
-		//so gia che è rettangolare.. quindi
-		// vado direttamente a prendere i valori
-		this.numRows = this.boardState.size();
-		this.numColumns = this.boardState.get(0).size();
-	}
 	
-	public Optional<PlayerColor> getPieceColorAtPosition(BoardPosition bp) {
+	/**
+	 * ritorna un pezzo alla posizione chiesta
+	 */
+	public Optional<Piece> getPieceAt(BoardPosition bp) {
 		ArrayList<Cell> row = this.boardState.get(bp.getX());
 		Optional<Piece> op = row.get(bp.getY()).getPiece();
+		return op;
+	}
+	
+	/**
+	 * ritorna il colore del pezzo 
+	 * che sta nella poszione passata
+	 */
+	public Optional<PlayerColor> getPieceColorAtPosition(BoardPosition bp) {
+		Optional<Piece> op = this.getPieceAt(bp);
 		if (op.isEmpty()) return Optional.empty();
 		else return Optional.of(op.get().getOwner());
 	}
 	
+		
+	/**
+	 * controlla semplicemente che il re di un colore si tranquillo e non sotto scacco
+	 */
+	public boolean playersKingIsInCheck(PlayerColor kingColor) {
+		ArrayList<BoardPosition> quadratiMinacciati = new ArrayList<>();
+		BoardPosition kingPosition = null;
+		//prendo dove si possono muovere tutti quelli del colore opposto
+		for(ArrayList<Cell> riga : this.boardState) {
+			for(Cell quadrato : riga) {
+				Optional<Piece> pezzo = quadrato.getPiece();
+				// se c'è il pezzo ed è nemico
+				if(pezzo.isPresent() && pezzo.get().getOwner() != kingColor) {
+					// questa non va bene
+					List<BoardPosition> possibleMoves = pezzo.get().getPossibleMoves(this, new BoardPosition(0, 0), kingColor);
+					quadratiMinacciati.addAll(possibleMoves);
+				}else if(pezzo.isPresent() && pezzo.get() instanceof King && pezzo.get().getOwner() == kingColor){
+					// gia che sto scorrendo la scacchiera
+					// quando trovo il re da controllare mi prendo su la posizione
+					kingPosition = pezzo.get().getPosition();
+				}
+			}
+		}
+		return quadratiMinacciati.contains(kingPosition);
+	}
+	
+	public boolean playersKingIsInCheckMate() {
+		return false;
+	}
+	
+	public boolean matchIsInStaleMate() {
+		
+		// se il re non è in scacco,
+		// e nessun pezzo si puo muovere (sia un pedone che non puo avanzare, sia un re che ha tuute le caselle vicine minacciate)
+		// oppure se non ci sono i pazzi siffucienti
+		return false;
+	}
+	
+	/**
+	 * sposta un pezzo da una posizione ad un altra
+	 * se nella origine non c'è nulla -> Eccezione
+	 * 
+	 * se nella destinazione  c'è qualcosa -> viene sovrascritta (come catturare un pezzo)
+	 */
+	public void movePiece(BoardPosition from, BoardPosition to) throws Exception {
+		//controllare che il pezzo ci sia
+		ArrayList<Cell> rowFrom = this.boardState.get(from.getX());
+		Cell opFrom = rowFrom.get(from.getY());
+		if (opFrom.getPiece().isEmpty()) throw new Exception("no piece in this position");
+		
+		//prendere il pezzo dalla cella
+		Piece p = opFrom.getPiece().get();
+		opFrom.setPiece(Optional.empty());
+		
+		//trapiantarlo nella nuova posizione
+		ArrayList<Cell> rowTo = this.boardState.get(to.getX());
+		Cell opTo = rowTo.get(to.getY());
+		opTo.setPiece(Optional.of(p));		
+	}
+	
+	/**
+	 * ritorna un intera colonna
+	 */
+	public ArrayList<Cell> getColumn(int col) {
+		ArrayList<Cell> colonna = new ArrayList<>();
+		for(List<Cell> riga : this.boardState) {
+			colonna.add(riga.get(col));
+		}
+		return colonna;
+	}
+	
+	/**
+	 * ritorna un intera riga
+	 * @return 
+	 */
+	public ArrayList<Cell> getRow(int row) {
+		return this.boardState.get(row);
+	}
+	
+	//#############
+	// private 
+	//#############
+	
+	
+	/**
+	 * ritorva vero se un giocatore ha abbastanza pezzi
+	 * per dare scacco matto a tutti gli altri
+	 * 
+	 * altrimenti (se tutti i giocatori non hanno sufficienti pezzi ) ritorna false
+	 */
+	private boolean checkPlayersHasMinimumPieces() {
+		Map<PlayerColor, ArrayList<Piece>> piecesSplitted = splitListOfPieces();
+		for(PlayerColor pc : PlayerColor.values()) {
+			// significa che un colore ha ancora abbastanza pezzi per  
+			// dare scacco a tutti gli altri quindi ritorno un vero
+			if (playersHasMinimumPiecesSet(piecesSplitted.get(pc))){
+				return true;
+			}
+		}
+		return false;
+	}
+	
+	// una volta che la scacchiera mi è passata (sapendo che è rettangolare) prendo b e h
+	private void setColumnsAndRows() {
+		this.numRows = this.boardState.size();
+		this.numColumns = this.boardState.get(0).size();
+	}
+	
+	//controlla che un giocaore abbia ancora abbastanza pezzi per dare scacco matto
+	private boolean playersHasMinimumPiecesSet(ArrayList<Piece> playerPieceList) {
+		// se c'è uno di questo set nei pezzi del user allora si puo andare avanti
+		ArrayList<Piece> minPieceList1 = new ArrayList<>() { {
+			add( new King());
+			add( new Knight());
+			add( new Bishop());
+		} };
+		
+		ArrayList<Piece> minPieceList2 = new ArrayList<>() { {
+			add( new King());
+			add( new Bishop());
+			add( new Bishop());
+		} };
+		
+		ArrayList<Piece> minPieceList3 = new ArrayList<>() { {
+			add( new King());
+			add( new Rook());
+		} };
+			
+		ArrayList<Piece> minPieceList4 = new ArrayList<>() { {
+			add( new King());
+			add( new Queen());
+		} };
+			
+		ArrayList<Piece> minPieceList5 = new ArrayList<>() { {
+			add( new King());
+			add( new Knight());
+			add( new Knight());
+			add( new Knight());
+		} };
+		
+		//la lista delle liste
+		ArrayList<ArrayList<Piece>> minPieceLists = new ArrayList<>() {
+			{
+				add(minPieceList1);
+				add(minPieceList2);
+				add(minPieceList3);
+				add(minPieceList4);
+				add(minPieceList5);
+			}
+		};
+		
+		for(ArrayList<Piece> minPieceList : minPieceLists)
+			if (playerPieceList.containsAll(minPieceLists))
+				// se ha anche solo uno dei set mi basta
+				return true;
+			
+
+		return false;
+	}
+	
+	//scorre tutta la scacchiera e se c'è un pezzo lo mette nella lista da tornare
 	private ArrayList<Piece> getListOfPieces(){
 		ArrayList<Piece> pieceList = new ArrayList<Piece>();
 		for(ArrayList<Cell> r : this.boardState) {
@@ -58,7 +231,8 @@ public class GenericBoard {
 		}
 		return pieceList;
 	}
-
+	
+	// divide i pezzi sulla scacchiera per colore
 	private Map<PlayerColor, ArrayList<Piece>> splitListOfPieces(){
 		//faccio una mappa con tutti i giocatori e una lista di pezzi per giocatore
 		Map<PlayerColor, ArrayList<Piece>> pieces = new HashMap<>();
@@ -75,43 +249,10 @@ public class GenericBoard {
 		return pieces;
 	}
 	
-	private boolean playersHasMinimumPiecesSet(ArrayList<Piece> pl) {
-		//ArrayList<Piece> minPiece1 = new ArrayList<>(Array.asList());
-		/*
-		 * re cavallo alfiere
-		 * re alfiere alfiere
-		 * re torre
-		 * re regina
-		 * re cavallo cavallo cavallo
-		 */
-		return true;
-	}
-	
-	private void checkPlayersHasMinimumPieces() {
-		
-		Map<PlayerColor, ArrayList<Piece>> piecesSplitted = splitListOfPieces();
 
-		for(PlayerColor pc : PlayerColor.values()) {
-			piecesSplitted.get(pc);
-		}
-	}
-	
-	public boolean playersKingIsInCheck() {
-		return false;
-	}
-	
-	public boolean playersKingIsInCheckMate() {
-		return false;
-	}
-	
-	public boolean matchIsInStaleMate() {
-		return false;
-	}
-	
-	public void movePiece(BoardPosition from, BoardPosition to) {
-		
-	}
-	
+	//#############
+	// getter, nessuno setta un cazzo senza il io permesso
+	//#############
 	public Integer getNumColumns() {
 		return numColumns;
 	}
@@ -123,5 +264,10 @@ public class GenericBoard {
 	public ArrayList<ArrayList<Cell>> getBoardState() {
 		return boardState;
 	}
+
+
+
+
+
 
 }

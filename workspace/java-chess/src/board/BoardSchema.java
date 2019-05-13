@@ -40,14 +40,14 @@ public class BoardSchema {
 	 * torre bianca in 00 e torre nera in 88
 	 */
 	private static String stdBoard = ""
-			+ "R0N0B0K0Q0B0N0R0/"
+			+ "R0N0B0Q0K0B0N0R0/"
 			+ "P0P0P0P0P0P0P0P0/"
 			+ "----------------/"
 			+ "----------------/"
 			+ "----------------/"
 			+ "----------------/"
 			+ "P1P1P1P1P1P1P1P1/"
-			+ "R1N1B1K1Q1B1N1R1";
+			+ "R1N1B1Q1K1B1N1R1";
 
 	
 	public static ArrayList<ArrayList<Cell>> buildBoardStandard() throws Exception {

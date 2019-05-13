@@ -9,11 +9,12 @@ public class BoardPosition {
 	public BoardPosition(final int x, final int y) {
 		this.x = x;
 		this.y = y;
+		
 	}
 	
-	public BoardPosition (Character column, Integer row) {
-		 this.x = row.intValue() - 1;
-		 this.y = column.charValue() - 'a';	
+	public BoardPosition (String column, Integer row) {
+		this.x = row.intValue() - 1;
+		 this.y = Character.valueOf(column.charAt(0)) - 'a';	
 	}
 	
 	public int getX() {
@@ -29,10 +30,14 @@ public class BoardPosition {
 		this.y = y;
 	}
 	
-	//Da implementare
-	private boolean isValidPositions(int x, int y) {
-		return false;
+	public boolean isValidClassicBoardPositions() {
+		if(this.x >= 0 && this.x <= 7) {
+			if(this.y >= 0 && this.y <= 7)
+				return true;
+			else
+				return false;
+		}
+		else
+			return false;
 	}
-	
-
 }
