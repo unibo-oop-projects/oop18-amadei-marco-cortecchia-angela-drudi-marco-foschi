@@ -14,7 +14,7 @@ public interface Piece{
 	
 	public void setPosition(final BoardPosition position);
 	
-	public abstract List<BoardPosition> getPossibleMoves(GenericBoard board, BoardPosition position, PlayerColor color);
+	public abstract List<BoardPosition> getPossibleMoves(GenericBoard board);
 	
 	public String getIcon();
 	

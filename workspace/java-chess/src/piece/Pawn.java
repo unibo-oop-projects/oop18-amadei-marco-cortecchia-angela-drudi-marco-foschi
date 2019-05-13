@@ -17,7 +17,7 @@ public class Pawn extends AbstractPiece{
 	}
 
 	@Override
-	public List<BoardPosition> getPossibleMoves(GenericBoard board, BoardPosition position, PlayerColor player) {
+	public List<BoardPosition> getPossibleMoves(GenericBoard board) {
 		// TODO Auto-generated method stub
 		return null;
 	}

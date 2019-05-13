@@ -9,10 +9,8 @@ import player.PlayerColor;
 public interface Board {
 	
 	public Optional<PlayerColor> getPieceColorAtPosition(BoardPosition bp);
-	
-	public boolean checkPlayersHasMinimumPieces();
-	
-	public boolean playersKingIsInCheck();
+		
+	public boolean playersKingIsInCheck(PlayerColor kingColor);
 	
 	public boolean playersKingIsInCheckMate(); 
 	

@@ -17,18 +17,18 @@ public class Bishop extends AbstractPiece{
 	}
 
 	@Override
-	public List<BoardPosition> getPossibleMoves(GenericBoard board, BoardPosition position, PlayerColor player) {
+	public List<BoardPosition> getPossibleMoves(GenericBoard board) {
 		List<BoardPosition> possibleMoves = new ArrayList<>();
 		
-		int x = position.getX();
-		int y = position.getY();
+		int x = this.position.getX();
+		int y = this.position.getY();
 		x++;
 		y++;
 		while(new BoardPosition(x, y).isValidClassicBoardPositions()) {
 			if(!board.getPieceColorAtPosition(new BoardPosition(x, y)).isPresent())
 				possibleMoves.add(new BoardPosition(x, y));
 			else {
-				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(player))
+				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(owner))
 					break;
 				else {
 					possibleMoves.add(new BoardPosition(x, y));
@@ -47,7 +47,7 @@ public class Bishop extends AbstractPiece{
 			if(!board.getPieceColorAtPosition(new BoardPosition(x, y)).isPresent())
 				possibleMoves.add(new BoardPosition(x, y));
 			else {
-				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(player))
+				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(owner))
 					break;
 				else {
 					possibleMoves.add(new BoardPosition(x, y));
@@ -66,7 +66,7 @@ public class Bishop extends AbstractPiece{
 			if(!board.getPieceColorAtPosition(new BoardPosition(x, y)).isPresent())
 				possibleMoves.add(new BoardPosition(x, y));
 			else {
-				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(player))
+				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(owner))
 					break;
 				else {
 					possibleMoves.add(new BoardPosition(x, y));
@@ -85,7 +85,7 @@ public class Bishop extends AbstractPiece{
 			if(!board.getPieceColorAtPosition(new BoardPosition(x, y)).isPresent())
 				possibleMoves.add(new BoardPosition(x, y));
 			else {
-				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(player))
+				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(owner))
 					break;
 				else {
 					possibleMoves.add(new BoardPosition(x, y));
