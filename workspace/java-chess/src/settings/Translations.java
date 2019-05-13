@@ -633,7 +633,55 @@ public class Translations {
 					return "Position de pat!";
 				default:
 					throw new IllegalStateException();
-				} 
+				}
+				
+			case "Time":
+				switch(language) {
+				case ITALIAN:
+					return "Tempo";
+				case ENGLISH:
+					return "Time";
+				case GERMAN:
+					return "Zeit";
+				case SPANISH:
+					return "Tiempo";
+				case FRENCH:
+					return "Temps";
+				default:
+					throw new IllegalStateException();
+				}
+				
+			case "Enable":
+				switch(language) {
+				case ITALIAN:
+					return "Attiva";
+				case ENGLISH:
+					return "Enable";
+				case GERMAN:
+					return "Aktivieren";
+				case SPANISH:
+					return "Activar";
+				case FRENCH:
+					return "Activer";
+				default:
+					throw new IllegalStateException();
+				}
+				
+			case "Dimension":
+				switch(language) {
+				case ITALIAN:
+					return "Dimensione";
+				case ENGLISH:
+					return "Dimension";
+				case GERMAN:
+					return "";
+				case SPANISH:
+					return "";
+				case FRENCH:
+					return "";
+				default:
+					throw new IllegalStateException();
+				}
 		}
 	}
 }
