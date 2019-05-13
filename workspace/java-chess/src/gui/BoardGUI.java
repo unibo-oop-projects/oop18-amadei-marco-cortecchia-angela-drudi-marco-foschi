@@ -31,7 +31,7 @@ import board.BoardPosition;
 
 public class BoardGUI extends JFrame
 {
-	//GameLogic gamelogic; 
+	MatchManager matchManager;
     
     //bottoni
 	private static final long serialVersionUID = 1L;
@@ -42,8 +42,10 @@ public class BoardGUI extends JFrame
     
     private BoardPosition lastSelectedCell=null;
     
-    public BoardGUI(){
+    public BoardGUI(MatchManager matchmanager){
         super("Java Chess");//chiama costruttore di base
+        
+        this.matchManager=matchManager;
 
         //SETUP MAIN PANEL
         JPanel MainPanel = new JPanel(new GridBagLayout());

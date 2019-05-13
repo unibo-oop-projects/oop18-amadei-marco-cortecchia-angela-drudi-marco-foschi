@@ -1,6 +1,7 @@
 package gui;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -9,12 +10,20 @@ import java.awt.event.ActionListener;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JSpinner;
+import javax.swing.JTextField;
+import javax.swing.SpinnerNumberModel;
 
+import logic.PlayerType;
 import settings.MatchSettings;
+import settings.MatchSettings.GameMode;
+import settings.MatchSettings.GameTime;
+import settings.Setting.Difficulty;
 
 public class NewGameConfigGUI extends JFrame
 {
@@ -27,6 +36,11 @@ public class NewGameConfigGUI extends JFrame
     private JComboBox<String> gameModeDD= new JComboBox<>();
     private JComboBox<String> skinsDD= new JComboBox<>();
     private JComboBox<String> timeDD= new JComboBox<>();
+    private JTextField playerName1=new JTextField();
+    private JTextField playerName2=new JTextField();
+    private JCheckBox isPlayer1AI=new JCheckBox();
+    private JCheckBox isPlayer2AI=new JCheckBox();
+    private JSpinner matchNumber = new JSpinner();
     
     public NewGameConfigGUI(){
         super("Java Chess");//chiama costruttore di base
@@ -120,7 +134,7 @@ public class NewGameConfigGUI extends JFrame
         MainPanel.add(skinsDD,constraints);
 
 
-        //SKINS
+        //TIME
         constraints.gridx = 0;
         constraints.gridy = 4;
         JLabel label4=new JLabel("Time settings");
@@ -142,12 +156,73 @@ public class NewGameConfigGUI extends JFrame
         constraints.gridy = 4;
         MainPanel.add(timeDD,constraints);
         
+        JLabel label;
+        Dimension dim=new Dimension(100,20);
+        
+        //>>>player 1
+        constraints.gridx = 0;
+        constraints.gridy = 5;
+        label=new JLabel("Player 1 Name");
+        label.setForeground(Color.white);
+        MainPanel.add(label,constraints);
+
+        constraints.gridx = 1;
+        constraints.gridy = 5;
+        playerName1=new JTextField();
+        playerName1.setText("Game Host");
+        playerName1.setSize(dim);
+        //playerName1.setForeground(Color.white);
+        MainPanel.add(playerName1,constraints);
+        
+        constraints.gridx = 2;
+        constraints.gridy = 5;
+        isPlayer1AI=new JCheckBox("Is AI");
+        isPlayer1AI.setSelected(false);
+        //isPlayer1AI.setForeground(Color.white);
+        MainPanel.add(isPlayer1AI,constraints);
+        
+        //>>>player 2
+        constraints.gridx = 0;
+        constraints.gridy = 6;
+        label=new JLabel("Player 2 Name");
+        label.setForeground(Color.white);
+        MainPanel.add(label,constraints);
+
+        constraints.gridx = 1;
+        constraints.gridy = 6;
+        playerName2=new JTextField();
+        playerName2.setSize(dim);
+        playerName2.setText("Opponent");
+        //playerName2.setForeground(Color.white);
+        MainPanel.add(playerName2,constraints);
+        
+        constraints.gridx = 2;
+        constraints.gridy = 6;
+        isPlayer2AI=new JCheckBox("Is AI");
+        isPlayer2AI.setSelected(true);
+        //isPlayer2AI.setForeground(Color.white);
+        MainPanel.add(isPlayer2AI,constraints);
+        
+        //matches
+        constraints.gridx = 0;
+        constraints.gridy = 7;
+        label=new JLabel("Matches");
+        label.setForeground(Color.white);
+        MainPanel.add(label,constraints);
+
+        constraints.gridx = 1;
+        constraints.gridy = 7;
+        matchNumber=new JSpinner(new SpinnerNumberModel(1, 1, 10, 1));
+        matchNumber.setForeground(Color.white);
+        MainPanel.add(matchNumber,constraints);
+        
+        
 
         //new game button
         newGame.addActionListener(e -> {StartNewGame();});
         new TextToTranslationJButton(newGame,"newgame");
         constraints.gridx = 1;
-        constraints.gridy = 5;
+        constraints.gridy = 8;
         newGame.setBackground(Color.WHITE);
         newGame.setForeground(Color.BLACK);
         MainPanel.add(newGame,constraints);
@@ -157,7 +232,7 @@ public class NewGameConfigGUI extends JFrame
         close.addActionListener(e -> {Back();});
         //new TextToTranslationJButton(close,"back");
         constraints.gridx = 0;
-        constraints.gridy = 5;
+        constraints.gridy = 8;
         close.setBackground(Color.WHITE);
         close.setForeground(Color.BLACK);
         MainPanel.add(close,constraints);
@@ -172,7 +247,8 @@ public class NewGameConfigGUI extends JFrame
     private void StartNewGame()
     {
     	System.out.println("New game started!");
-    	new BoardGUI();
+    	PlayerType players[]=new PlayerType[] {new PlayerType(false,"Bob"),new PlayerType(true,"Super AI")};
+    	new MatchManager(Difficulty.EASY,GameMode.standard,"standard", GameTime.disabled,players);
     	Close();
     }
     
