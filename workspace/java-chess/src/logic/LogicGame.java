@@ -127,6 +127,8 @@ public class LogicGame implements StrategyLogicGame{
 				if(m) {
 					changeRounders();
 					//dopo aver cambiato il turno aggiorno le possibili mosse di tutti i giocatori
+					pieceDoMove.clear();
+					updateListDoMove();
 				}
 			}
 			
@@ -149,3 +151,5 @@ public class LogicGame implements StrategyLogicGame{
 	}
 	
 }
+
+

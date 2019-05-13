@@ -35,24 +35,34 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		return false;// non sono sotto scacco
 		
 	}
-	
-	
-	
+
 	//se muovo questo pezzo vado in scacco, quindi non posso muoverlo
 	@Override
 	public boolean ifImoveIamInCheck(BoardPosition myPosition) {
 		//la tengo  come salvataggio	
 		ArrayList<ArrayList<Cell>>secondBoard=LogicGame.chessBoard.getBoard();
 		//metto nella scacchiera il pezzo che vorrei muovere a null in modo tale da verificare se sarei in scacco in sua assenza. 
-		searchCell(myPosition).setPiece(null);
+		searchCell(LogicGame.chessBoard.getBoard(),myPosition).setPiece(null);
 		if(chess(LogicGame.currentPlayer)) {
 			LogicGame.chessBoard.setBoard(secondBoard);
 			return true;
 		}
 		LogicGame.chessBoard.setBoard(secondBoard);
+		
 		return false;
 	}
 	
+	//se sono sotto scacco faccio un controllo se sposto il mio pezzo nella nuava posizione lo sono ancora
+	public boolean check(BoardPosition myPosition,BoardPosition nextPosition,PlayerColor myColor) {
+		
+		ArrayList<ArrayList<Cell>>secondBoard=LogicGame.chessBoard.getBoard();
+		//faccio lo spostamento senza guardare se ci possono essere errori
+		searchCell(LogicGame.chessBoard.getBoard(),nextPosition).setPiece(searchCell(LogicGame.chessBoard.getBoard(),myPosition).getPiece());
+		boolean a=chess(myColor);
+		
+		LogicGame.chessBoard.setBoard(secondBoard);
+		return a;
+	}
 	
 	//mi ritorna la posizione del re del colore che voglio 
 	private BoardPosition isKing(PlayerColor myPlayerColor) {
@@ -89,8 +99,8 @@ public class PlayerLogic implements StrategyPlayerLogic{
 					 
 	 }
 	 //mi ritorna la cella di quella determinata poosizione
-	 public Cell searchCell(BoardPosition position) {
-		 for(ArrayList<Cell>a:LogicGame.chessBoard.getBoard()) {
+	 public Cell searchCell(ArrayList<ArrayList<Cell>>myBoard,BoardPosition position) {
+		 for(ArrayList<Cell>a:myBoard) {
 			 for(Cell b:a) {
 				 if(b.getBoardPosition().equals(position))
 					 return b;
@@ -110,41 +120,48 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 }
 		 
 		 //non ha selezionato una pedina da spostare
-		 if(!searchCell(myPosition).getPiece().isPresent()) {
+		 if(!searchCell(newChessBoard,myPosition).getPiece().isPresent()) {
 			 System.out.println("non hai selezionato la pedina");
 			 return false;
 			 
 		 }
-		 
-		 if(!myTurn(searchCell(myPosition))) {
+		 //controllo se è il mio turno
+		 if(!myTurn(searchCell(newChessBoard,myPosition))) {
 			  return false;
 		  }		 
 		 for(ArrayList<Cell> a:newChessBoard) {
 			 for(Cell b:a) {
 				 if(b.getBoardPosition().equals(myPosition)) {
 					 
+					 //controlllo se posso fare questa mossa
+					 if(!b.getPiece().get().getPossibleMoves(LogicGame.chessBoard, myPosition).contains(nextPosition)) {
+						 System.out.println("non posso fare questa mossa con questo pezzo");
+						 return false;
+					 }
+					 
+					 //controllo se sono in scacco o se muovo quel pezzo sarei ancora in scacco 
+					 if(check(myPosition,nextPosition,searchCell(newChessBoard,myPosition).getPiece().get().getOwner())) {
+						 return false;
+					 }
 					 //controllo se non è ccupato da un mio pezzo
-					 if(!occupation(b,searchCell(nextPosition))) {
+					 if(!occupation(b,searchCell(newChessBoard,nextPosition))) {
+						 
 						 
 						 //se è presente un pezzo dell avversario lo mangio
-						 if(searchCell(nextPosition).getPiece().isPresent()) {
+						 if(searchCell(newChessBoard,nextPosition).getPiece().isPresent()) {
 							 
 							 //inserisco il pezzo mangiato nella mia lista di pezzi mangiati
-							 LogicGame.eat.add(searchCell(nextPosition).getPiece().get());
+							 LogicGame.eat.add(searchCell(newChessBoard,nextPosition).getPiece().get());
 							 
 							 //se mangio il pezzo cancello il pezzo dalla lista dei movimenti
-							 LogicGame.pieceDoMove.remove(searchCell(nextPosition));
+							 LogicGame.pieceDoMove.remove(searchCell(newChessBoard,nextPosition));
 							 
 							 //se voglio eliminare il pezzo
-							 searchCell(nextPosition).setPiece(null);
+							 searchCell(newChessBoard,nextPosition).setPiece(null);
 							 							 							 
 						 }
 						 
-						 if(!b.getPiece().get().getPossibleMoves(LogicGame.chessBoard, myPosition).contains(nextPosition)) {
-							 System.out.println("non posso fare questa mossa con questo pezzo");
-							 return false;
-						 }
-						 
+						 						 
 						 
 						 //campio posizione del pezzo --> movimento effettivo
 						 b.getPiece().get().setPosition(nextPosition);
