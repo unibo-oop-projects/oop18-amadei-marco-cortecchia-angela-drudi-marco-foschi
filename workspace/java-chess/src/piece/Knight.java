@@ -19,7 +19,7 @@ public class Knight extends AbstractPiece{
 	}
 
 	@Override
-	public List<BoardPosition> getPossibleMoves(GenericBoard board, BoardPosition position, PlayerColor player) {
+	public List<BoardPosition> getPossibleMoves(GenericBoard board) {
 		List<BoardPosition> possibleMoves = new ArrayList<>();
 		possibleMoves.add(new BoardPosition(position.getX()-2, position.getY()-1));
 		possibleMoves.add(new BoardPosition(position.getX()-2, position.getY()+1));
@@ -30,7 +30,7 @@ public class Knight extends AbstractPiece{
 		possibleMoves.add(new BoardPosition(position.getX()-1, position.getY()+2));
 		possibleMoves.add(new BoardPosition(position.getX()+1, position.getY()+2));
 		possibleMoves.stream().filter(x -> x.isValidClassicBoardPositions())
-							  .filter(x -> !board.getPieceColorAtPosition(x).isPresent() || !board.getPieceColorAtPosition(x).get().equals(player))
+							  .filter(x -> !board.getPieceColorAtPosition(x).isPresent() || !board.getPieceColorAtPosition(x).get().equals(this.owner))
 							  .collect(Collectors.toList());
 		return possibleMoves;
 	}
