@@ -107,7 +107,7 @@ public class LogicGame implements StrategyLogicGame{
 		int score=0;
 		for(Piece a:eat) {
 			if(a.getOwner()==color)
-				//score=score+a.
+				score=score+a
 		}
 		
 		return score;
