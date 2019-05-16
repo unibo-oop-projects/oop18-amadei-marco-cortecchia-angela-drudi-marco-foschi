@@ -73,7 +73,7 @@ public class GenericBoard implements Board{
 				// se c'è il pezzo ed è nemico
 				if(pezzo.isPresent() && pezzo.get().getOwner() != kingColor) {
 					// questa non va bene
-					List<BoardPosition> possibleMoves = pezzo.get().getPossibleMoves(this, new BoardPosition(0, 0), kingColor);
+					List<BoardPosition> possibleMoves = pezzo.get().getPossibleMoves(this);
 					quadratiMinacciati.addAll(possibleMoves);
 				}else if(pezzo.isPresent() && pezzo.get() instanceof King && pezzo.get().getOwner() == kingColor){
 					// gia che sto scorrendo la scacchiera
