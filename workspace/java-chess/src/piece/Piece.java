@@ -2,8 +2,8 @@ package piece;
 
 import java.util.List;
 
-import board.Board;
 import board.BoardPosition;
+import board.GenericBoard;
 import player.PlayerColor;
 
 public interface Piece{
@@ -14,7 +14,9 @@ public interface Piece{
 	
 	public void setPosition(final BoardPosition position);
 	
-	public abstract List<BoardPosition> getPossibleMoves(Board board, BoardPosition position);
+	public abstract List<BoardPosition> getPossibleMoves(GenericBoard board);
 	
 	public String getIcon();
+	
+	public int getScore();
 }

@@ -2,8 +2,8 @@ package piece;
 
 import java.util.List;
 
-import board.Board;
 import board.BoardPosition;
+import board.GenericBoard;
 import player.PlayerColor;
 
 public class Pawn extends AbstractPiece{
@@ -17,7 +17,7 @@ public class Pawn extends AbstractPiece{
 	}
 
 	@Override
-	public List<BoardPosition> getPossibleMoves(Board board, BoardPosition position) {
+	public List<BoardPosition> getPossibleMoves(GenericBoard board) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -25,5 +25,10 @@ public class Pawn extends AbstractPiece{
 	@Override
 	public String getIcon() {
 		return "Pawn.png";
+	}
+
+	@Override
+	public int getScore() {
+		return 1;
 	}
 }

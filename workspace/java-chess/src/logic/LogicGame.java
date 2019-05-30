@@ -44,7 +44,7 @@ public class LogicGame implements StrategyLogicGame{
 		
 		if (numeroGiocatoriRichiesti<=1) {
 			
-			//mi deve dare un eccezione perchè non si puo <vere solo un giocatore 
+			//mi deve dare un eccezione perchè non si puo avere solo un giocatore 
 			System.out.println("Error, min 2");
 			throw new IllegalArgumentException();
 		}
@@ -97,42 +97,34 @@ public class LogicGame implements StrategyLogicGame{
 		 this.chessBoard=chessBoard;
 	}
 	
-	//ritorna il punteggio del pezzo
-	private int point(Piece piece) {
-		
-		return 0;
-	}
+	
 	@Override
 	public int getScore(PlayerColor color) {// non ho la classe pezzo
 		int score=0;
 		for(Piece a:eat) {
 			if(a.getOwner()==color)
-				score=score+a
+				score=score+a.getScore();
 		}
-		
-		return score;
-		
+		return score;		
 	}
 
 	@Override
 	public void DoMove(BoardPosition myPosition, BoardPosition nextPosition) {
 		boolean m=false;
 		try {
-			if(checkMate()) {
-				System.out.println("ha vinto il giocatore "+win().toString());
-			}
-			else{
-				m=logic.move(myPosition, nextPosition);
-				//se è giusto mi cambia turno
-				if(m) {
-					changeRounders();
-					//dopo aver cambiato il turno aggiorno le possibili mosse di tutti i giocatori
-					pieceDoMove.clear();
-					updateListDoMove();
+				if(checkMate()) {
+					System.out.println("ha vinto il giocatore "+win().toString());
 				}
-			}
-			
-			
+				else{
+					m=logic.move(myPosition, nextPosition);
+					//se è giusto mi cambia turno
+					if(m) {
+						changeRounders();
+						//dopo aver cambiato il turno aggiorno le possibili mosse di tutti i giocatori
+						pieceDoMove.clear();
+						updateListDoMove();
+					}
+				}						
 		} catch (Exception e) {
 			System.out.println("ERROR");
 			e.printStackTrace();

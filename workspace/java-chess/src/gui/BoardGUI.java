@@ -12,14 +12,14 @@ import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.Insets;/*
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;*/
+import java.awt.Insets;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 
+import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -44,8 +44,7 @@ public class BoardGUI extends JFrame
     
     public BoardGUI(){
         super("Java Chess");//chiama costruttore di base
-   
-        
+
         //SETUP MAIN PANEL
         JPanel MainPanel = new JPanel(new GridBagLayout());
         MainPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createEtchedBorder(), "<html><font color='white'>Singleplayer"));
@@ -76,6 +75,8 @@ public class BoardGUI extends JFrame
                 constraints.gridy = j;
                 celle[i][j].setBorder(null);
                 board.add(celle[i][j],constraints);
+                //celle[i][j].setIcon(null);
+                
         	}
         }
         constraints.gridx = 1;
@@ -166,5 +167,25 @@ public class BoardGUI extends JFrame
     		setCellColor(lastSelectedCell.getX(),lastSelectedCell.getY());
     		lastSelectedCell=null;
     	}
+    }
+    
+    
+    @SuppressWarnings("unused")
+	private ImageIcon getSprite(String spritename)
+    {
+        ImageIcon image=new ImageIcon();
+        try {
+			BufferedImage bufferedImage = ImageIO.read(new File(getCurrentSpritePackPath(spritename)));
+			image =new ImageIcon(bufferedImage);
+			System.out.println(image.getIconHeight());
+
+		} catch (IOException e) {
+			System.out.println(e.getMessage());
+		}
+        return image;
+    }
+    private String getCurrentSpritePackPath(String spriteName)
+    {
+    	return getClass().getResource("/sprites/packs/"+"standard/"+spriteName).getFile();
     }
 }
