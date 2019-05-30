@@ -40,9 +40,9 @@ public class PlayerLogic implements StrategyPlayerLogic{
 	@Override
 	public boolean ifImoveIamInCheck(BoardPosition myPosition) {
 		//la tengo  come salvataggio	
-		ArrayList<ArrayList<Cell>>secondBoard=LogicGame.chessBoard.getBoard();
+		ArrayList<ArrayList<Cell>>secondBoard=LogicGame.chessBoard.getBoardState();
 		//metto nella scacchiera il pezzo che vorrei muovere a null in modo tale da verificare se sarei in scacco in sua assenza. 
-		searchCell(LogicGame.chessBoard.getBoard(),myPosition).setPiece(null);
+		searchCell(LogicGame.chessBoard.getBoardState(),myPosition).setPiece(null);
 		if(chess(LogicGame.currentPlayer)) {
 			LogicGame.chessBoard.setBoard(secondBoard);
 			return true;
@@ -55,9 +55,9 @@ public class PlayerLogic implements StrategyPlayerLogic{
 	//se sono sotto scacco faccio un controllo se sposto il mio pezzo nella nuava posizione lo sono ancora
 	public boolean check(BoardPosition myPosition,BoardPosition nextPosition,PlayerColor myColor) {
 		
-		ArrayList<ArrayList<Cell>>secondBoard=LogicGame.chessBoard.getBoard();
+		ArrayList<ArrayList<Cell>>secondBoard=LogicGame.chessBoard.getBoardState();
 		//faccio lo spostamento senza guardare se ci possono essere errori
-		searchCell(LogicGame.chessBoard.getBoard(),nextPosition).setPiece(searchCell(LogicGame.chessBoard.getBoard(),myPosition).getPiece());
+		searchCell(LogicGame.chessBoard.getBoardState(),nextPosition).setPiece(searchCell(LogicGame.chessBoard.getBoardState(),myPosition).getPiece());
 		boolean a=chess(myColor);
 		
 		LogicGame.chessBoard.setBoard(secondBoard);
@@ -66,7 +66,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 	
 	//mi ritorna la posizione del re del colore che voglio 
 	private BoardPosition isKing(PlayerColor myPlayerColor) {
-		for(ArrayList<Cell>a:LogicGame.chessBoard.getBoard()) {
+		for(ArrayList<Cell>a:LogicGame.chessBoard.getBoardState()) {
 			
 			for(Cell b:a ) {
 				if(b.getPiece().get().getOwner()!=myPlayerColor){
@@ -112,7 +112,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 	 
 	 //movimento
 	 public boolean move(BoardPosition myPosition, BoardPosition nextPosition) throws Exception {
-		 ArrayList<ArrayList<Cell>> newChessBoard=LogicGame.chessBoard.getBoard();//utilizzo una chessboard secondaria ogni volta come supporot
+		 ArrayList<ArrayList<Cell>> newChessBoard=LogicGame.chessBoard.getBoardState();//utilizzo una chessboard secondaria ogni volta come supporot
 		 
 		 //controllo se sono accettabili i valori presi
 		 if(!overBoard(myPosition,nextPosition)) {

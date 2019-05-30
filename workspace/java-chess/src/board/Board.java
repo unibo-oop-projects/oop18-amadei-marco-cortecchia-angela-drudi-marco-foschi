@@ -12,7 +12,7 @@ public interface Board {
 		
 	public boolean playersKingIsInCheck(PlayerColor kingColor);
 	
-	public boolean playersKingIsInCheckMate(); 
+	public boolean playersKingIsInCheckMate(PlayerColor kingColor); 
 	
 	public boolean matchIsInStaleMate();
 	
