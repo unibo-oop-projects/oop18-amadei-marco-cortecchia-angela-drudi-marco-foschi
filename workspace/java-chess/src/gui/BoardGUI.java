@@ -12,6 +12,7 @@ import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.awt.Insets;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -32,6 +33,9 @@ import board.BoardPosition;
 public class BoardGUI extends JFrame
 {
 	MatchManager matchManager;
+	
+	//robe
+	private static int squareSize=40;
     
     //bottoni
 	private static final long serialVersionUID = 1L;
@@ -71,13 +75,13 @@ public class BoardGUI extends JFrame
         		celle[i][j]=new JButton("");//Creare cella in base a tipo di cella che sta effettivamente nella scacchiera
         		celle[i][j].addActionListener(e -> {onCellPressed(findButton( e.getSource() ));});
         		setCellColor(i,j);
-        		celle[i][j].setPreferredSize(new Dimension(40, 40));
-        		celle[i][j].setSize(40, 40);
+        		celle[i][j].setPreferredSize(new Dimension(squareSize,squareSize));
+        		celle[i][j].setSize(squareSize, squareSize);
                 constraints.gridx = i;
                 constraints.gridy = j;
                 celle[i][j].setBorder(null);
                 board.add(celle[i][j],constraints);
-                //celle[i][j].setIcon(null);
+                setSprite(celle[i][j],"queen_w.png");
                 
         	}
         }
@@ -171,23 +175,26 @@ public class BoardGUI extends JFrame
     	}
     }
     
+    private void setSprite(JButton button, String spriteName)
+    {
+    	button.setIcon(getSprite(spriteName));
+    }
     
-    @SuppressWarnings("unused")
-	private ImageIcon getSprite(String spritename)
+    private ImageIcon getSprite(String spritename)
     {
         ImageIcon image=new ImageIcon();
         try {
 			BufferedImage bufferedImage = ImageIO.read(new File(getCurrentSpritePackPath(spritename)));
-			image =new ImageIcon(bufferedImage);
-			System.out.println(image.getIconHeight());
+			image =new ImageIcon(bufferedImage.getScaledInstance( squareSize, squareSize,  java.awt.Image.SCALE_FAST ));
 
 		} catch (IOException e) {
 			System.out.println(e.getMessage());
 		}
         return image;
     }
+    
     private String getCurrentSpritePackPath(String spriteName)
     {
-    	return getClass().getResource("/sprites/packs/"+"standard/"+spriteName).getFile();
+    	return getClass().getResource("/resources/standard/"+spriteName).getFile();
     }
 }

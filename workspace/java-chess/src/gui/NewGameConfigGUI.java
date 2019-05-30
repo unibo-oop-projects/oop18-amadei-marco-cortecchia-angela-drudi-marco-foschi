@@ -23,7 +23,7 @@ import logic.PlayerType;
 import settings.MatchSettings;
 import settings.MatchSettings.GameMode;
 import settings.MatchSettings.GameTime;
-import settings.Setting.Difficulty;
+import settings.MatchSettings.Difficulty;
 
 public class NewGameConfigGUI extends JFrame
 {
@@ -247,8 +247,13 @@ public class NewGameConfigGUI extends JFrame
     private void StartNewGame()
     {
     	System.out.println("New game started!");
-    	PlayerType players[]=new PlayerType[] {new PlayerType(false,"Bob"),new PlayerType(true,"Super AI")};
-    	new MatchManager(Difficulty.EASY,GameMode.standard,"standard", GameTime.disabled,players);
+    	PlayerType players[]=new PlayerType[] {new PlayerType(isPlayer1AI.isSelected(),playerName1.getText()),new PlayerType(isPlayer2AI.isSelected(),playerName2.getText())};
+    	
+    	Difficulty diff=Difficulty.values()[difficultyDD.getSelectedIndex()];
+    	GameMode gmode=GameMode.values()[gameModeDD.getSelectedIndex()];
+    	GameTime gtime=GameTime.values()[timeDD.getSelectedIndex()];
+    	
+    	new MatchManager(diff,gmode,"standard", gtime,players);
     	Close();
     }
     
