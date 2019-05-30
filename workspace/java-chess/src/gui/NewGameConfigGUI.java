@@ -219,7 +219,11 @@ public class NewGameConfigGUI extends JFrame
         
 
         //new game button
-        newGame.addActionListener(e -> {StartNewGame();});
+        newGame.addActionListener(e -> {try {
+			StartNewGame();
+		} catch (Exception e1) {
+			e1.printStackTrace();
+		}});
         new TextToTranslationJButton(newGame,"newgame");
         constraints.gridx = 1;
         constraints.gridy = 8;
@@ -244,7 +248,7 @@ public class NewGameConfigGUI extends JFrame
         setVisible(true);
     }
 
-    private void StartNewGame()
+    private void StartNewGame() throws Exception
     {
     	System.out.println("New game started!");
     	PlayerType players[]=new PlayerType[] {new PlayerType(isPlayer1AI.isSelected(),playerName1.getText()),new PlayerType(isPlayer2AI.isSelected(),playerName2.getText())};

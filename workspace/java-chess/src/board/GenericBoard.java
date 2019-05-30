@@ -220,7 +220,7 @@ public class GenericBoard implements Board{
 	}
 	
 	//scorre tutta la scacchiera e se c'è un pezzo lo mette nella lista da tornare
-	private ArrayList<Piece> getListOfPieces(){
+	public ArrayList<Piece> getListOfPieces(){
 		ArrayList<Piece> pieceList = new ArrayList<Piece>();
 		for(ArrayList<Cell> r : this.boardState) {
 			for(Cell c : r) {
@@ -230,6 +230,18 @@ public class GenericBoard implements Board{
 			}
 		}
 		return pieceList;
+	}
+	
+	public Cell[][] getCellMatrix(){
+		Cell cells[][] = new Cell[numColumns][numRows];
+		for (int i=0; i< numColumns; i++)
+		{
+			for (int j=0; j< numRows; j++)
+			{
+				cells[i][j]=this.boardState.get(i).get(j);
+			}
+		}
+		return cells;
 	}
 	
 	// divide i pezzi sulla scacchiera per colore

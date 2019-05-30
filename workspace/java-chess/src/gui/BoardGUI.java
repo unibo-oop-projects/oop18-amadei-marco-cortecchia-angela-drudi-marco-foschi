@@ -4,7 +4,8 @@ package gui;
  * Marco Amadei
  * 16/03/2018
  * 
- * BoardGUI: Classe standard overiddabile per generare vari tipi di GUI (2 players, 4 players ecc...)
+ * BoardGUI: Classe standard overiddabile per generare vari tipi di GUI (2 players, 4 players ecc...).
+ * Di base disegna una StandardBoard.
  */
 
 import java.awt.Color;
@@ -14,9 +15,11 @@ import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Insets;
+import java.awt.Window;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.Optional;
 
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
@@ -29,6 +32,9 @@ import javax.swing.border.LineBorder;
 
 import board.BoardPosition;
 //import player.PlayerColor;
+import piece.Cell;
+import piece.Piece;
+import player.PlayerColor;
 
 public class BoardGUI extends JFrame
 {
@@ -45,8 +51,11 @@ public class BoardGUI extends JFrame
     private JLabel turno = new JLabel("<html><font color='yellow'>Turno</font><font color='red'><br>Player 1");
     
     private BoardPosition lastSelectedCell=null;
+
+    int maxI=8;//usare gamelogic.board.getX()
+    int maxJ=8;//usare gamelogic.board.getY()
     
-    public BoardGUI(MatchManager matchmanager){
+    public BoardGUI(MatchManager matchManager){
         super("Java Chess");//chiama costruttore di base
         
         this.matchManager=matchManager;
@@ -62,9 +71,6 @@ public class BoardGUI extends JFrame
         constraints.anchor = GridBagConstraints.CENTER;
         constraints.insets = new Insets(10, 10, 10, 10);
 
-
-       int maxI=8;//usare gamelogic.board.getX()
-       int maxJ=8;//usare gamelogic.board.getY()
        JPanel board= new JPanel(new GridLayout(maxI,maxJ));
        board.setBorder(new LineBorder(Color.BLACK));
        celle=new JButton[maxI][maxJ];
@@ -81,7 +87,7 @@ public class BoardGUI extends JFrame
                 constraints.gridy = j;
                 celle[i][j].setBorder(null);
                 board.add(celle[i][j],constraints);
-                setSprite(celle[i][j],"queen_w.png");
+                setSprite(celle[i][j],null);
                 
         	}
         }
@@ -117,6 +123,26 @@ public class BoardGUI extends JFrame
         setSize(800, 600);
         pack();
         setVisible(true);
+        
+        UpdateGUI();
+    }
+    
+    public void UpdateGUI()
+    {
+		Cell cells[][]=matchManager.getBoard().getCellMatrix();
+        for (int i=0; i< maxI; i++)
+        {
+        	for (int j=0; j<maxJ; j++)//crea in base a comè la scacchiera e a quali pezzi ci sono
+        	{
+        		Optional cell=cells[i][j].getPiece();
+        		if (cell.isPresent())
+        		{
+        			Piece piece=(Piece) cell.get();
+        			String prefix=piece.getOwner()==PlayerColor.BLACK?"b_":"w_";
+                    setSprite(celle[i][j],prefix+piece.getIcon());
+        		}
+        	}
+        }
     }
     
     private void close()
@@ -182,6 +208,7 @@ public class BoardGUI extends JFrame
     
     private ImageIcon getSprite(String spritename)
     {
+    	if (spritename==null) return null;
         ImageIcon image=new ImageIcon();
         try {
 			BufferedImage bufferedImage = ImageIO.read(new File(getCurrentSpritePackPath(spritename)));
@@ -195,6 +222,18 @@ public class BoardGUI extends JFrame
     
     private String getCurrentSpritePackPath(String spriteName)
     {
-    	return getClass().getResource("/resources/standard/"+spriteName).getFile();
+    	if (spriteName!=null)
+    	{
+        	String path="/resources/standard/";
+        	try
+        	{
+            	return getClass().getResource(path+spriteName).getFile();
+        	}
+        	catch(Exception e)
+        	{
+        		System.out.println("CANNOT FIND SPRITE "+path+spriteName);
+        	}
+    	}
+		return null;
     }
 }
