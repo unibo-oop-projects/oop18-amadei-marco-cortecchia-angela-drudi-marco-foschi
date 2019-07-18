@@ -7,6 +7,7 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -119,9 +120,9 @@ public class NewGameConfigGUI extends JFrame
         MainPanel.add(label3,constraints);
         //new TextToTranslationJLabel(label3,"skinpack");
         //SETUP SKINS SCROLL DOWN
-        for (MatchSettings.PiecesSkin diff : MatchSettings.PiecesSkin.values()) 
-        	skinsDD.addItem(diff.toString());
-        MatchSettings.getSkinFolders();
+        File[] folders=MatchSettings.getSkinFolders();
+        for (int i=0; i<folders.length; i++) 
+        	skinsDD.addItem(folders[i].getName());
         ActionListener al3 = new ActionListener(){
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -257,8 +258,9 @@ public class NewGameConfigGUI extends JFrame
     	Difficulty diff=Difficulty.values()[difficultyDD.getSelectedIndex()];
     	GameMode gmode=GameMode.values()[gameModeDD.getSelectedIndex()];
     	GameTime gtime=GameTime.values()[timeDD.getSelectedIndex()];
-    	
-    	new MatchManager(diff,gmode,"standard", gtime,players);
+    	String skinDirectory=MatchSettings.getSkinFolders()[skinsDD.getSelectedIndex()].getName();
+
+    	new MatchManager(diff,gmode,skinDirectory, gtime,players);
     	Close();
     }
     

@@ -34,7 +34,6 @@ public class MatchSettings
         ClassLoader loader = Thread.currentThread().getContextClassLoader();
         URL url = loader.getResource(resources_path);
         String path = url.getPath();
-        System.out.println(path);
     	
 		File[] directories = new File(path).listFiles(new FileFilter() {
 		    public boolean accept(File file) {
@@ -42,7 +41,6 @@ public class MatchSettings
 		    }
 		});
 		
-		System.out.println(directories.length);
 		return directories;
 	}
 }

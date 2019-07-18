@@ -224,7 +224,7 @@ public class BoardGUI extends JFrame
     {
     	if (spriteName!=null)
     	{
-        	String path="/resources/standard/";
+        	String path="/resources/"+matchManager.resourcesPath+"/";
         	try
         	{
             	return getClass().getResource(path+spriteName).getFile();
