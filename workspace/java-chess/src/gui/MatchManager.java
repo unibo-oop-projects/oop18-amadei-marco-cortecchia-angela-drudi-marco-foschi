@@ -46,4 +46,8 @@ public class MatchManager {
 		
 	}
 	
+	public LogicGame getGameLogic()
+	{
+		return gameLogic;
+	}
 }

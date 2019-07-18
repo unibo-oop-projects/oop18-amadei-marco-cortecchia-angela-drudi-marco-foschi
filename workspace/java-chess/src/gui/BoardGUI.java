@@ -35,6 +35,7 @@ import board.BoardPosition;
 import piece.Cell;
 import piece.Piece;
 import player.PlayerColor;
+import settings.Translations;
 
 public class BoardGUI extends JFrame
 {
@@ -129,6 +130,7 @@ public class BoardGUI extends JFrame
     
     public void UpdateGUI()
     {
+    	turno.setText("<html><font color='yellow'>"+Translations.getTranslation("turn")+"</font><font color='red'><br>"+matchManager.players[matchManager.getGameLogic().getCurrentPlayer()].nickname);
 		Cell cells[][]=matchManager.getBoard().getCellMatrix();
         for (int i=0; i< maxI; i++)
         {
@@ -188,16 +190,31 @@ public class BoardGUI extends JFrame
     	int y=bPosition.getY();
     	if (lastSelectedCell==null)
     	{
-    		lastSelectedCell=new BoardPosition(x,y);
-    		celle[x][y].setBackground(Color.RED);
-    		celle[x][y].setForeground(Color.WHITE);
-        	//gamelogic.Move(origin,destination);
+    		//se ho selezionato un pezzo ed è mio
+    		if (matchManager.getBoard().getCellMatrix()[x][y].getPiece().isPresent() && matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getOwner()!=matchManager.getGameLogic().getCurrentPlayerColor())
+    		{
+        		lastSelectedCell=new BoardPosition(x,y);
+        		celle[x][y].setBackground(Color.RED);
+        		celle[x][y].setForeground(Color.WHITE);
+        		System.out.println("Mosse disponibili: "+matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getPossibleMoves(matchManager.getGameLogic().getChessBoard()).size());
+            	//gamelogic.Move(origin,destination);
+    		}
     	}
     	else
     	{
-    		System.out.println("METTERE QUI CHE FA MOSSA CHIAMANDO GAME LOGIC");
     		setCellColor(lastSelectedCell.getX(),lastSelectedCell.getY());
     		lastSelectedCell=null;
+    		System.out.println("FINIRE DI SCRIVERE MOSSA QUI");
+    		/*
+    		if (<mossa is OK>)
+    		{
+    			<sposta e se necessario mangia pedine>
+    			*/
+    			matchManager.getGameLogic().changeRounders();
+    			/*
+    		}
+    		*/
+    		UpdateGUI();
     	}
     }
     

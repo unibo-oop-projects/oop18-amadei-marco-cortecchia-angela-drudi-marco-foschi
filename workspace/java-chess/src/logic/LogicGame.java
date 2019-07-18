@@ -25,9 +25,11 @@ public class LogicGame implements StrategyLogicGame{
 	
 	
 	
-	int numberplayer;//numero i giocatori con cui voglio fare la partita(2,3,4,5,6 ecc
+	private int numberplayer;//numero i giocatori con cui voglio fare la partita(2,3,4,5,6 ecc
 	
-	public static PlayerColor currentPlayer;//giocatore che deve fare la mossa
+	private int turno=0;
+	
+	//public static PlayerColor currentPlayer;//giocatore che deve fare la mossa
 	
 	public static Set<Piece>eat=new HashSet<>();//sono i pezzi mangiati di tutti i giocatori
 	
@@ -55,11 +57,12 @@ public class LogicGame implements StrategyLogicGame{
 
 	@Override
 	public void changeRounders() {
-		currentPlayer=getOpponent();
+		turno++;
+		//currentPlayer=getOpponent();
 	}
 
 	private PlayerColor getOpponent() {
-		if(currentPlayer.equals(PlayerColor.WHITE))
+		if(getCurrentPlayer()==PlayerColor.WHITE.getNum())
 			return PlayerColor.BLACK;
 		else
 			return PlayerColor.WHITE;
@@ -70,7 +73,7 @@ public class LogicGame implements StrategyLogicGame{
 	public boolean checkMate() {
 		
 		for(Piece a: pieceDoMove.keySet()) {
-			if(a.getOwner()==currentPlayer)
+			if(a.getOwner()==getCurrentPlayerColor())
 				return false;
 		}
 		return true;
@@ -78,12 +81,11 @@ public class LogicGame implements StrategyLogicGame{
 
 	@Override
 	public PlayerColor getRounder() {
-		return currentPlayer;
+		return getCurrentPlayerColor();
 	}
 
 	@Override
 	public PlayerColor win() {
-		// TODO Auto-generated method stub
 		 if(checkMate())
 			 return getOpponent();
 		 else return null;
@@ -133,7 +135,7 @@ public class LogicGame implements StrategyLogicGame{
 	}	
 	
 	private void updateListDoMove() {
-		for(ArrayList<Cell>a:chessBoard.getBoard()) {
+		for(Cell[] a:chessBoard.getCellMatrix()) {
 			for(Cell b:a) {
 				if(b.getPiece().isPresent())
 					pieceDoMove.put(b.getPiece().get(),b.getPiece().get().getPossibleMoves(chessBoard, b.getBoardPosition()));
@@ -142,6 +144,19 @@ public class LogicGame implements StrategyLogicGame{
 		
 	}
 	
+	public int getCurrentPlayer()
+	{
+		return turno%numberplayer;
+	}
+	public PlayerColor getCurrentPlayerColor()
+	{
+		return PlayerColor.values()[turno%numberplayer];
+	}
+	
+	public int getCurrentTurn()
+	{		
+		return turn+1;
+	}
 }
 
 

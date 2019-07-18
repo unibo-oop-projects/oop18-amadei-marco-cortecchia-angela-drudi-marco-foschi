@@ -58,6 +58,22 @@ public class Translations {
 				default:
 					throw new IllegalStateException();
 				}
+				
+				case "turn":
+					switch(language) {
+					case ITALIAN:
+						return "Turno";
+					case ENGLISH:
+						return "Turn";
+					case GERMAN:
+						return "Dran";
+					case SPANISH:
+						return "Turno";
+					case FRENCH:
+						return "Tour";
+					default:
+						throw new IllegalStateException();
+					}
 
 			case "bishop":
 				switch(language) {
