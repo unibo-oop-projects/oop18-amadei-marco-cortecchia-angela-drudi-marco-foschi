@@ -280,7 +280,18 @@ public class GenericBoard implements Board{
 		}
 		return pieceList;
 	}
-	
+	//ritorna scacchiera come array bidimensionale di celle
+	public Cell[][] getCellMatrix(){
+		int sizeX=boardState.size();
+		int sizeY=boardState.get(0).size();
+		Cell ret[][]=new Cell[sizeX][sizeY];
+		for(int i=0; i<sizeX; i++) {
+			for(int j=0; j<sizeY; j++) {
+				ret[i][j]=boardState.get(i).get(j);
+			}
+		}
+		return ret;
+	}
 
 	
 	// divide i pezzi sulla scacchiera per colore

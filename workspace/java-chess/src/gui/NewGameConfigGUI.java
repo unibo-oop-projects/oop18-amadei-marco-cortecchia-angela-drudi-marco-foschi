@@ -121,6 +121,7 @@ public class NewGameConfigGUI extends JFrame
         //SETUP SKINS SCROLL DOWN
         for (MatchSettings.PiecesSkin diff : MatchSettings.PiecesSkin.values()) 
         	skinsDD.addItem(diff.toString());
+        MatchSettings.getSkinFolders();
         ActionListener al3 = new ActionListener(){
             @Override
             public void actionPerformed(ActionEvent e) {
