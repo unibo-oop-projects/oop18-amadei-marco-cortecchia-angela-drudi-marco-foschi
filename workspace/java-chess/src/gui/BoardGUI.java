@@ -210,6 +210,7 @@ public class BoardGUI extends JFrame
     		{
     			<sposta e se necessario mangia pedine>
     			*/
+    			matchManager.getGameLogic().DoMove(lastSelectedCell, new BoardPosition(x,y));
     			matchManager.getGameLogic().changeRounders();
     			/*
     		}
