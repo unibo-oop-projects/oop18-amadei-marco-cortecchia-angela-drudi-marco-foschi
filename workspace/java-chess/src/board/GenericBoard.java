@@ -5,6 +5,7 @@ import java.lang.reflect.Array;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -59,41 +60,66 @@ public class GenericBoard implements Board{
 		else return Optional.of(op.get().getOwner());
 	}
 	
-		
+	
 	/**
 	 * controlla semplicemente che il re di un colore si tranquillo e non sotto scacco
 	 */
+	@Deprecated
 	public boolean playersKingIsInCheck(PlayerColor kingColor) {
 		ArrayList<BoardPosition> quadratiMinacciati = new ArrayList<>();
-		BoardPosition kingPosition = null;
+		BoardPosition kingPosition = findKing(kingColor).get().getPosition();
+				
 		//prendo dove si possono muovere tutti quelli del colore opposto
-		for(ArrayList<Cell> riga : this.boardState) {
-			for(Cell quadrato : riga) {
-				Optional<Piece> pezzo = quadrato.getPiece();
-				// se c'è il pezzo ed è nemico
-				if(pezzo.isPresent() && pezzo.get().getOwner() != kingColor) {
-					// questa non va bene
-					List<BoardPosition> possibleMoves = pezzo.get().getPossibleMoves(this, new BoardPosition(0, 0), kingColor);
-					quadratiMinacciati.addAll(possibleMoves);
-				}else if(pezzo.isPresent() && pezzo.get() instanceof King && pezzo.get().getOwner() == kingColor){
-					// gia che sto scorrendo la scacchiera
-					// quando trovo il re da controllare mi prendo su la posizione
-					kingPosition = pezzo.get().getPosition();
-				}
+		for(Piece pezzo : getListOfPieces()) {
+			// se c'è il pezzo ed è nemico
+			if( pezzo.getOwner() != kingColor) {
+				// questa non va bene
+				List<BoardPosition> possibleMoves = pezzo.getPossibleMoves(this);
+				quadratiMinacciati.addAll(possibleMoves);
 			}
 		}
 		return quadratiMinacciati.contains(kingPosition);
 	}
 	
-	public boolean playersKingIsInCheckMate() {
-		return false;
+	@Deprecated
+	public boolean playersKingIsInCheckMate(PlayerColor kingColor) {
+		if (!playersKingIsInCheck(kingColor)) return false;
+		//altrimenti so che il re è in scacco
+		
+		ArrayList<BoardPosition> quadratiMinacciati = new ArrayList<>();
+		King king = findKing(kingColor).get();
+		ArrayList<Piece> alleati = splitListOfPieces().get(kingColor);
+		
+		boolean qualcunoPuoFrapporsi = false;
+		for(Piece pezzo : getListOfPieces()) {
+			if(pezzo.getOwner() != kingColor) {
+				List<BoardPosition> enemyPossibleMoves = pezzo.getPossibleMoves(this);
+				
+				for(Piece alleato : alleati) {
+					if ( ! Collections.disjoint(
+							enemyPossibleMoves, alleato.getPossibleMoves(this)
+							)) qualcunoPuoFrapporsi = true;
+					
+				}					
+				quadratiMinacciati.addAll(enemyPossibleMoves);
+			}
+		}
+		if (qualcunoPuoFrapporsi) return false;
+
+		
+		return quadratiMinacciati.containsAll(king.getPossibleMoves(this));
 	}
 	
+	@Deprecated
 	public boolean matchIsInStaleMate() {
+		boolean minPiece = checkPlayersHasMinimumPieces(); // qualcuno puo ancora dare scacco
+		if(!minPiece)return true;
 		
-		// se il re non è in scacco,
-		// e nessun pezzo si puo muovere (sia un pedone che non puo avanzare, sia un re che ha tuute le caselle vicine minacciate)
-		// oppure se non ci sono i pazzi siffucienti
+		for(Piece pezzo : getListOfPieces()) {
+			if( ! pezzo.getPossibleMoves(this).isEmpty())
+				return true;
+		}
+		
 		return false;
 	}
 	
@@ -103,6 +129,7 @@ public class GenericBoard implements Board{
 	 * 
 	 * se nella destinazione  c'è qualcosa -> viene sovrascritta (come catturare un pezzo)
 	 */
+	@Deprecated
 	public void movePiece(BoardPosition from, BoardPosition to) throws Exception {
 		//controllare che il pezzo ci sia
 		ArrayList<Cell> rowFrom = this.boardState.get(from.getX());
@@ -138,10 +165,32 @@ public class GenericBoard implements Board{
 		return this.boardState.get(row);
 	}
 	
+	
+	/*
+	public Cell[][] getCellMatrix(){
+		Cell cells[][] = new Cell[numColumns][numRows];
+		for (int i=0; i< numColumns; i++)
+		{
+			for (int j=0; j< numRows; j++)
+			{
+				cells[i][j]=this.boardState.get(i).get(j);
+			}
+		}
+		return cells;
+	}*/
+	
+	
 	//#############
 	// private 
 	//#############
 	
+	private Optional<King> findKing(PlayerColor kingColor) {
+		for(Piece pezzo : getListOfPieces()) {
+			if(	pezzo instanceof King && pezzo.getOwner() == kingColor)
+				return Optional.of((King) pezzo);					
+		}
+		return Optional.empty();
+	}
 	
 	/**
 	 * ritorva vero se un giocatore ha abbastanza pezzi
@@ -231,6 +280,19 @@ public class GenericBoard implements Board{
 		}
 		return pieceList;
 	}
+	//ritorna scacchiera come array bidimensionale di celle
+	public Cell[][] getCellMatrix(){
+		int sizeX=boardState.size();
+		int sizeY=boardState.get(0).size();
+		Cell ret[][]=new Cell[sizeX][sizeY];
+		for(int i=0; i<sizeX; i++) {
+			for(int j=0; j<sizeY; j++) {
+				ret[i][j]=boardState.get(i).get(j);
+			}
+		}
+		return ret;
+	}
+
 	
 	// divide i pezzi sulla scacchiera per colore
 	private Map<PlayerColor, ArrayList<Piece>> splitListOfPieces(){
@@ -251,7 +313,7 @@ public class GenericBoard implements Board{
 	
 
 	//#############
-	// getter, nessuno setta un cazzo senza il io permesso
+	// getter, nessuno setta un cazzo senza il mio permesso
 	//#############
 	public Integer getNumColumns() {
 		return numColumns;
