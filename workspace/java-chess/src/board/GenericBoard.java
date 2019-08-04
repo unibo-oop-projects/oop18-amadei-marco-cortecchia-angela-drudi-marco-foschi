@@ -60,6 +60,37 @@ public class GenericBoard implements Board{
 		else return Optional.of(op.get().getOwner());
 	}
 	
+	public String stringifyStateForAI2v2(
+			PlayerColor toMove, 
+			boolean whiteCanShortCastle,
+			boolean whiteCanLongCastle,
+			boolean blackCanShortCastle,
+			boolean blackCanLongCastle,
+			BoardPosition behindCaptureEnPassant,
+			int numMooves) {
+		String[] fen = new String[6];
+		
+		//CAMPO
+		///////////////////////////////////
+		fen[1]= String.valueOf(toMove.getTxt().charAt(0));
+		///////////////////////////////////
+		fen[2]="";
+		if(whiteCanShortCastle)fen[2].concat("K");
+		if(whiteCanLongCastle)fen[2].concat("Q");
+		if(whiteCanShortCastle)fen[2].concat("k");
+		if(whiteCanLongCastle)fen[2].concat("q");
+		if(fen[2].equals(""))fen[2].concat("-");
+		///////////////////////////////////
+		if(behindCaptureEnPassant==null)fen[3]="-";
+		else fen[3]=behindCaptureEnPassant.toString();
+		///////////////////////////////////
+		fen[4]="0";
+		///////////////////////////////////
+		fen[5]=String.valueOf(numMooves);
+		
+		
+		return String.join(" ",fen); //ci vorrebbero le [] attorno
+	}
 	
 	/**
 	 * controlla semplicemente che il re di un colore si tranquillo e non sotto scacco

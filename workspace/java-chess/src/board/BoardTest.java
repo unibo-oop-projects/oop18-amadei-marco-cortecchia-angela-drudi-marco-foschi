@@ -36,13 +36,7 @@ class BoardTest {
 		
 	}
 	
-	@Test
-	void checkStaleMateInStdBoard() throws Exception{
-		GenericBoard b = new GenericBoard(BoardSchema.buildBoardStandard());
-		//siccome nessuno ha mosso nulla
-		assertFalse(b.matchIsInStaleMate());		
-	}
-	
+
 	@Test
 	void checkBoardPositions() throws Exception{
 		GenericBoard b = new GenericBoard(BoardSchema.buildBoardStandard());
@@ -74,6 +68,8 @@ class BoardTest {
 	
 	}
 	
+	//questi due test falliscono ancora perche 
+	//credo non ci sono le mosse per alcuni pezzi
 	@Test
 	void checkCheckFirstRound() throws Exception{
 		StandardBoard b = new StandardBoard();
@@ -86,11 +82,26 @@ class BoardTest {
 								+ "----K1--";
 		GenericBoard b2 = new GenericBoard(BoardSchema.buildBoard(boardSchemaStr));
 		assertTrue(b2.playersKingIsInCheck(PlayerColor.BLACK));
-		
-				
+					
+	}
+	
+	@Test
+	void checkStaleMateInStdBoard() throws Exception{
+		GenericBoard b = new GenericBoard(BoardSchema.buildBoardStandard());
+		//siccome nessuno ha mosso nulla
+		assertFalse(b.matchIsInStaleMate());		
 	}
 	
 	
+	@Test
+	void checkPositionToStringConversion() throws Exception{
+		BoardPosition bp = new BoardPosition( "d", 8);
+		BoardPosition bp1 = new BoardPosition( "f", 4);
+
+		assertTrue(bp.toString().contentEquals("d8"));
+		assertTrue(bp1.toString().contentEquals("f4"));
+		
+	}	
 	
 	
 
