@@ -4,6 +4,11 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 
+import player.PlayerColor;
+import settings.GlobalSettings;
+import settings.GlobalSettingsImpl;
+import profile.Player;
+
 public class HistoryImpl implements History {
 
 	//SALVARE DATI UTENTE SU FILE E POI TROVARE UN MODO DI CARICARLI RICREANDO UN "PROFILO UTENTE"
@@ -11,38 +16,30 @@ public class HistoryImpl implements History {
 	//TODO LISTA DI OGGETTI, I CUI OGGETTI SONO FILE CON LE INFO DEL GIOCO FINITO 
 	
 	
-	String path;
+	static String path = "C:/History.txt";
 	
 	
-	public HistoryImpl(String a) {
-		this.path = a;
+	public HistoryImpl() {
 		try {
 			createMyFile();
 		} catch (IOException e) {
 			e.printStackTrace();
-		}
-		
+		}	
 	}
-	
-
 	
 	//TODO EVENTUALLY REMOVE SYSOUT S METHODS IN THE TRY-CATCH
 	
 	
-	
-	@Override
 	public void saveResult(String user) {
 		// TODO Auto-generated method stub
 		
 	}
-	@Override
+	
 	public void showResults() {
-		// TODO Auto-generated method stub
-		
+		// TODO Auto-generated method stub	
 	}
 	
-	
-	private boolean createMyFile() throws IOException {
+	public static boolean createMyFile() throws IOException {
 		File file = new File(path);
 		if(file.exists() || file.createNewFile()) {
 			return true;
@@ -53,10 +50,15 @@ public class HistoryImpl implements History {
 		}
 	}
 	
-	public boolean writeOnFile() {
+	public static void writeOnFile() throws IOException{
+		if(createMyFile()) {
+			try {
+				File file = new File(path);
+				FileWriter fw = new FileWriter(file);
+				fw.write("Player: " + player.UserImpl.username + );
+			}
+		}
 		
-		
-		return false;
 	}
 	
 }
