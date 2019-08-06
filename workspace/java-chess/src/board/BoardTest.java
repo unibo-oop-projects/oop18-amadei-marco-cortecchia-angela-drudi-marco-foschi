@@ -106,27 +106,31 @@ class BoardTest {
 	@Test
 	void checkInitialStringification() throws Exception{
 		StandardBoard b = new StandardBoard();
-		Optional<Piece> p;
-		BoardPosition bp = new BoardPosition( "a", 1);
-		
-		p = b.getPieceAt(bp);
-		assertEquals(p.get().getOwner(), PlayerColor.WHITE );
 		
 		String fen = b.stringifyStateForAI1v1(
 				PlayerColor.WHITE,
 				true, 
 				true, 
 				true, 
-				false, 
+				true, 
 				null, 
 				0);
-		System.out.println(fen);
-		
-		p = b.getPieceAt(bp);
-		assertEquals(p.get().getOwner(), PlayerColor.WHITE );
-		
-		
 
+		assertEquals(fen, "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+		
+		b.movePiece(new BoardPosition("e", 2), new BoardPosition("e", 4));
+		
+		fen = b.stringifyStateForAI1v1(
+				PlayerColor.BLACK,
+				true, 
+				true, 
+				true, 
+				true, 
+				new BoardPosition("e", 3), 
+				5);
+		
+		System.out.println(fen);
+		// rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
 	}
 	
 }

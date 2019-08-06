@@ -105,14 +105,16 @@ public class GenericBoard implements Board{
 				if(p.isPresent()) {
 					String pieceRappresentation = this.pieceToString(p.get(), p.get().getOwner());
 					fen[0] = fen[0].concat(emptyCellFound == 0 ? "": String.valueOf(emptyCellFound)).concat(pieceRappresentation);
+					emptyCellFound =0;
 				}else {
 					emptyCellFound++;
 				}
 				
 			}
 			
-			fen[0] = fen[0].concat(emptyCellFound != 8 ? "": String.valueOf(emptyCellFound)).concat("/");
+			fen[0] = fen[0].concat(emptyCellFound == 0 ? "": String.valueOf(emptyCellFound)).concat("/");
 		}
+		fen[0] = (new StringBuilder(fen[0])).deleteCharAt((fen[0].length()-1)).toString();
 		Collections.reverse(this.boardState);
 
 		///////////////////////////////////
@@ -130,10 +132,11 @@ public class GenericBoard implements Board{
 		///////////////////////////////////
 		fen[4]="0";
 		///////////////////////////////////
-		fen[5]=String.valueOf(numMooves);
+		int mosse = Math.floorDiv(2+numMooves, 2); // se loro contatno male
+		fen[5]=String.valueOf( mosse )  ;
 		
 		
-		return String.join(" ",fen); //ci vorrebbero le [] attorno
+		return String.join(" ",fen);
 	}
 	
 	/**
