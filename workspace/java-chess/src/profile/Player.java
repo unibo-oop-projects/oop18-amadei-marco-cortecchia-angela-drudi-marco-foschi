@@ -1,7 +1,7 @@
 package profile;
 
 import settings.GlobalSettings;
-import settings.GlobalSettings.Difficulty;
+import settings.GameSettings.Difficulty;
 
 public interface Player {
 
@@ -13,11 +13,11 @@ public interface Player {
 	
 	boolean getVictory();
 	
-	Difficulty getDIfDifficulty();
+	settings.GameSettings.Difficulty getDIfDifficulty();
 	
-	//Data getTime(); //per prendere il giorno e l'orario della partita
+	//TODO Data getTime(); //per prendere il giorno e l'orario della partita
 	
-	//metodo per prendere il tempo impiegato nella partita
+	//TODO metodo per prendere il tempo impiegato nella partita
 	
 	void printPlayerInfo();
 }

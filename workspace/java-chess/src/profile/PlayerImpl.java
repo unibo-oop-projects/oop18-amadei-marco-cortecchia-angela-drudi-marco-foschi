@@ -1,24 +1,28 @@
 package profile;
 
-import settings.GlobalSettings;
-import settings.GlobalSettings.Difficulty;
+import settings.GameSettings.Difficulty;
+import player.User;
 
 //TODO ADD A METHOD TO SUM THE GAMES WON AND THE GAMES LOST
 
 public class PlayerImpl implements Player {
 
-	public final String username;
-	public final int points;
+	
+	//TODO THIS CLASS IS JUST FOR ONE GAME I THINK, IT SHOULDN'T WORK FOR MORE THAN ONE GAME
+	//TODO NEED TO CREATE A USER CLASS, WITH HIS GENERICS.
+	
+	public static String username;
+	public int points;
 	public final boolean victory;
 	public final int nMoves;
-	public final Difficulty diff;
+	public final settings.MatchSettings.Difficulty diff;
 	
-	public PlayerImpl(final String username, final int points, final boolean victory, final int nMoves, final Difficulty diff) {
-		this.username = username;
+	public PlayerImpl(final int points, final boolean victory, final int nMoves) {
+		this.username = player.UserImpl.username;
 		this.points = points;
 		this.nMoves = nMoves;
 		this.victory = victory;
-		this.diff = diff;
+		this.diff = player.UserImpl.difficulty;
 	}
 
 	@Override
