@@ -173,5 +173,10 @@ public class Queen extends AbstractPiece{
 	public int getScore() {
 		return 9;
 	}
+	
+	@Override
+	public String toString() {
+		return "q";
+	}
 
 }

@@ -108,4 +108,9 @@ public class Bishop extends AbstractPiece{
 	public int getScore() {
 		return 3;
 	}
+	
+	@Override
+	public String toString() {
+		return "b";
+	}
 }

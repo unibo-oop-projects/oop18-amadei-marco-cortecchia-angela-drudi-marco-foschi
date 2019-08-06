@@ -97,4 +97,9 @@ public class Rook extends AbstractPiece{
 	public int getScore() {
 		return 5;
 	}
+
+	@Override
+	public String toString() {
+		return "r";
+	}
 }

@@ -44,4 +44,9 @@ public class Knight extends AbstractPiece{
 	public int getScore() {
 		return 3;
 	}
+	
+	@Override
+	public String toString() {
+		return "n";
+	}
 }
