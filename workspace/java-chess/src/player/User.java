@@ -4,14 +4,14 @@ import settings.GameSettings.Difficulty;
 
 public interface User {
 
-	String getUser(String user);
+	String getUser();
 	
 	settings.MatchSettings.Difficulty getDifficulty();
 	
-	enum PlayerColor{
+	enum ColorPlayer{
 		WHITE,
 		BLACK;
 	}
 	
-	PlayerColor getColor();
+	ColorPlayer getColor();
 }
