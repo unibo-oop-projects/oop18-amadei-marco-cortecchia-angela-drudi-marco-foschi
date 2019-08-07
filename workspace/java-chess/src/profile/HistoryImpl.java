@@ -4,10 +4,11 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 
-import player.PlayerColor;
+import player.UserImpl;
 import settings.GlobalSettings;
 import settings.GlobalSettingsImpl;
 import profile.Player;
+import profile.PlayerImpl;
 
 public class HistoryImpl implements History {
 
@@ -17,6 +18,7 @@ public class HistoryImpl implements History {
 	
 	
 	static String path = "C:/History.txt";
+	private int maxRead = 5000;
 	
 	
 	public HistoryImpl() {
@@ -29,36 +31,33 @@ public class HistoryImpl implements History {
 	
 	//TODO EVENTUALLY REMOVE SYSOUT S METHODS IN THE TRY-CATCH
 	
-	
-	public void saveResult(String user) {
-		// TODO Auto-generated method stub
-		
-	}
-	
-	public void showResults() {
-		// TODO Auto-generated method stub	
-	}
-	
-	public static boolean createMyFile() throws IOException {
+	public boolean createMyFile() throws IOException {
 		File file = new File(path);
 		if(file.exists() || file.createNewFile()) {
+			FileWriter fw = new FileWriter(path);
 			return true;
 		}
 		else {
-			System.out.println("An error occurred creating file " + path + "for saving results.");
+			System.out.println("An error occurred creating file " + path);
 			return false;
 		}
 	}
 	
-	public static void writeOnFile() throws IOException{
+	public void writeOnFile() throws IOException{
 		if(createMyFile()) {
 			try {
 				File file = new File(path);
 				FileWriter fw = new FileWriter(file);
-				fw.write("Player: " + player.UserImpl.username + );
+				fw.write("-Player: " + UserImpl.username + "\n\t-Points: " + PlayerImpl.points + "\n\t-Number of moves: " 
+						+ PlayerImpl.nMoves + "\n\t-Difficulty: " + PlayerImpl.diff + "\n\t-Victory: " + PlayerImpl.victory + "\n\n\n");
+				//TODO in fw.write mancano i dati riguardanti a giorno, orario e durata partita
+				fw.flush();
+				fw.close();
+			} catch(IOException e){
+				e.printStackTrace();
 			}
+		}else {
+			System.out.println("An error occurred.");
 		}
-		
-	}
-	
+	}	
 }

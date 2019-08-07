@@ -1,8 +1,10 @@
 package profile;
 
+import java.io.IOException;
+
 public interface History {
 
-	void saveResult(String user);
+	boolean createMyFile() throws IOException;
 	
-	void showResults();
+	void writeOnFile() throws IOException;
 }
