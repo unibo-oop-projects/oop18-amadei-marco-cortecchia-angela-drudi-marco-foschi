@@ -19,4 +19,6 @@ public interface Piece{
 	public String getIcon();
 	
 	public int getScore();
+	
+	public String toString();
 }

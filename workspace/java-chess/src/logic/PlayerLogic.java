@@ -16,6 +16,11 @@ public class PlayerLogic implements StrategyPlayerLogic{
 	//controlla se i tasti premuti e mandati in input sono corretti
 	@Override
 	public boolean overBoard(BoardPosition myPosition,BoardPosition nextPosition) {
+		/**
+		 * IMPORTANTE
+		 * CORREGGERE BUG
+		 * la prima o la terza condizione (getX) è errata
+		 */
 		if(nextPosition.getX()<7 || nextPosition.getY()<7||myPosition.getX()<7||myPosition.getY()>7)
 			return false;
 		return true;

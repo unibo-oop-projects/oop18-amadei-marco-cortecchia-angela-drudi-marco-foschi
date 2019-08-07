@@ -1,6 +1,9 @@
 package board;
 
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.lang.reflect.Array;
 
 import java.util.ArrayList;
@@ -60,6 +63,81 @@ public class GenericBoard implements Board{
 		else return Optional.of(op.get().getOwner());
 	}
 	
+	private static String pieceToString(Piece p, PlayerColor pc) {
+		String pieceString = p.toString();
+		if(pc.getNum() == PlayerColor.WHITE.getNum())
+			pieceString = pieceString.toUpperCase();
+					
+		return pieceString;
+	}
+	
+	public String stringifyStateForAI1v1(
+			PlayerColor toMove, 
+			boolean whiteCanShortCastle,
+			boolean whiteCanLongCastle,
+			boolean blackCanShortCastle,
+			boolean blackCanLongCastle,
+			BoardPosition behindCaptureEnPassant,
+			int numMooves) {
+		
+		String[] fen = new String[6];
+		
+		
+		// 0 > bianco > maiuscola
+		// 1 > nero > minuscola
+		
+		// si scorre dai neri
+		
+		
+		
+		
+		//CAMPO
+		fen[0] = "";
+		
+		Collections.reverse(this.boardState);//perche si parte dai neri
+		
+		for(ArrayList<Cell> traversa : this.boardState) {
+			int emptyCellFound = 0;
+
+			for(Cell cell : traversa) {	
+				
+				Optional<Piece> p = cell.getPiece();
+				if(p.isPresent()) {
+					String pieceRappresentation = this.pieceToString(p.get(), p.get().getOwner());
+					fen[0] = fen[0].concat(emptyCellFound == 0 ? "": String.valueOf(emptyCellFound)).concat(pieceRappresentation);
+					emptyCellFound =0;
+				}else {
+					emptyCellFound++;
+				}
+				
+			}
+			
+			fen[0] = fen[0].concat(emptyCellFound == 0 ? "": String.valueOf(emptyCellFound)).concat("/");
+		}
+		fen[0] = (new StringBuilder(fen[0])).deleteCharAt((fen[0].length()-1)).toString();
+		Collections.reverse(this.boardState);
+
+		///////////////////////////////////
+		fen[1]= String.valueOf(toMove.getTxt().charAt(0));
+		///////////////////////////////////
+		fen[2]="";
+		if(whiteCanShortCastle)fen[2]= fen[2].concat("K");
+		if(whiteCanLongCastle)fen[2]= fen[2].concat("Q");
+		if(blackCanShortCastle)fen[2]= fen[2].concat("k");
+		if(blackCanLongCastle)fen[2]= fen[2].concat("q");
+		if(fen[2].contentEquals(""))fen[2]= fen[2].concat("-");
+		///////////////////////////////////
+		if(behindCaptureEnPassant==null)fen[3]="-";
+		else fen[3]=behindCaptureEnPassant.toString();
+		///////////////////////////////////
+		fen[4]="0";
+		///////////////////////////////////
+		int mosse = Math.floorDiv(2+numMooves, 2); // se loro contatno male
+		fen[5]=String.valueOf( mosse )  ;
+		
+		
+		return String.join(" ",fen);
+	}
 	
 	/**
 	 * controlla semplicemente che il re di un colore si tranquillo e non sotto scacco

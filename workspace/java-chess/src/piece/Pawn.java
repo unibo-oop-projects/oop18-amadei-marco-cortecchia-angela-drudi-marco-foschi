@@ -31,4 +31,9 @@ public class Pawn extends AbstractPiece{
 	public int getScore() {
 		return 1;
 	}
+	
+	@Override
+	public String toString() {
+		return "p";
+	}
 }

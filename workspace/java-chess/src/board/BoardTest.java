@@ -36,13 +36,7 @@ class BoardTest {
 		
 	}
 	
-	@Test
-	void checkStaleMateInStdBoard() throws Exception{
-		GenericBoard b = new GenericBoard(BoardSchema.buildBoardStandard());
-		//siccome nessuno ha mosso nulla
-		assertFalse(b.matchIsInStaleMate());		
-	}
-	
+
 	@Test
 	void checkBoardPositions() throws Exception{
 		GenericBoard b = new GenericBoard(BoardSchema.buildBoardStandard());
@@ -74,6 +68,8 @@ class BoardTest {
 	
 	}
 	
+	//questi due test falliscono ancora perche 
+	//credo non ci sono le mosse per alcuni pezzi
 	@Test
 	void checkCheckFirstRound() throws Exception{
 		StandardBoard b = new StandardBoard();
@@ -86,12 +82,55 @@ class BoardTest {
 								+ "----K1--";
 		GenericBoard b2 = new GenericBoard(BoardSchema.buildBoard(boardSchemaStr));
 		assertTrue(b2.playersKingIsInCheck(PlayerColor.BLACK));
-		
-				
+					
+	}
+	
+	@Test
+	void checkStaleMateInStdBoard() throws Exception{
+		GenericBoard b = new GenericBoard(BoardSchema.buildBoardStandard());
+		//siccome nessuno ha mosso nulla
+		assertFalse(b.matchIsInStaleMate());		
 	}
 	
 	
-	
-	
+	@Test
+	void checkPositionToStringConversion() throws Exception{
+		BoardPosition bp = new BoardPosition( "d", 8);
+		BoardPosition bp1 = new BoardPosition( "f", 4);
 
+		assertTrue(bp.toString().contentEquals("d8"));
+		assertTrue(bp1.toString().contentEquals("f4"));
+		
+	}	
+	
+	@Test
+	void checkInitialStringification() throws Exception{
+		StandardBoard b = new StandardBoard();
+		
+		String fen = b.stringifyStateForAI1v1(
+				PlayerColor.WHITE,
+				true, 
+				true, 
+				true, 
+				true, 
+				null, 
+				0);
+
+		assertEquals(fen, "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+		
+		b.movePiece(new BoardPosition("e", 2), new BoardPosition("e", 4));
+		
+		fen = b.stringifyStateForAI1v1(
+				PlayerColor.BLACK,
+				true, 
+				true, 
+				true, 
+				true, 
+				new BoardPosition("e", 3), 
+				5);
+		
+		System.out.println(fen);
+		// rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1
+	}
+	
 }

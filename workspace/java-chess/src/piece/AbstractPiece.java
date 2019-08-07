@@ -38,4 +38,6 @@ public abstract class AbstractPiece implements Piece{
 	public abstract String getIcon();
 	
 	public abstract int getScore();
+	
+	public abstract String toString();
 }
