@@ -210,7 +210,7 @@ public class GenericBoard implements Board{
 	@Deprecated
 	public void movePiece(BoardPosition from, BoardPosition to) throws Exception {
 		//controllare che il pezzo ci sia
-		ArrayList<Cell> rowFrom = this.boardState.get(from.getX());
+		/*ArrayList<Cell> rowFrom = this.boardState.get(from.getX());
 		Cell opFrom = rowFrom.get(from.getY());
 		if (opFrom.getPiece().isEmpty()) throw new Exception("no piece in this position");
 		
@@ -221,7 +221,13 @@ public class GenericBoard implements Board{
 		//trapiantarlo nella nuova posizione
 		ArrayList<Cell> rowTo = this.boardState.get(to.getX());
 		Cell opTo = rowTo.get(to.getY());
-		opTo.setPiece(Optional.of(p));		
+		opTo.setPiece(Optional.of(p));*/
+		
+		Optional<Piece> pieceToMove = this.boardState.get(from.getY()).get(from.getX()).getPiece();
+		if(pieceToMove.isEmpty()) throw new Exception("no piece in this position");
+		
+		this.boardState.get(to.getY()).get(to.getX()).setPiece(pieceToMove);
+		
 	}
 	
 	/**
