@@ -223,10 +223,11 @@ public class GenericBoard implements Board{
 		Cell opTo = rowTo.get(to.getY());
 		opTo.setPiece(Optional.of(p));*/
 		
-		Optional<Piece> pieceToMove = this.boardState.get(from.getY()).get(from.getX()).getPiece();
+		Optional<Piece> pieceToMove = this.boardState.get(from.getX()).get(from.getY()).getPiece();
 		if(pieceToMove.isEmpty()) throw new Exception("no piece in this position");
 		
-		this.boardState.get(to.getY()).get(to.getX()).setPiece(pieceToMove);
+		this.boardState.get(from.getX()).get(from.getY()).setPiece(Optional.empty());
+		this.boardState.get(to.getX()).get(to.getY()).setPiece(pieceToMove);
 		
 	}
 	
