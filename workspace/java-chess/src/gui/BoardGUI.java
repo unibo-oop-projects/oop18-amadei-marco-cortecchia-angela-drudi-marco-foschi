@@ -9,6 +9,8 @@ package gui;
  */
 
 import java.awt.Color;
+import java.util.ArrayList;
+import java.util.List;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -40,7 +42,7 @@ import settings.Translations;
 public class BoardGUI extends JFrame
 {
 	MatchManager matchManager;
-	
+	 
 	//robe
 	private static int squareSize=40;
     
@@ -154,6 +156,17 @@ public class BoardGUI extends JFrame
     	Thread.currentThread().interrupt();
     }
     
+    
+    private void resetAllCellsColors()
+    {
+    	for (int i=0; i<maxI; i++)
+    	{
+        	for (int j=0; j<maxJ; j++)
+        	{
+        		setCellColor(i,j);
+        	}
+    	}
+    }
     private void setCellColor(int x, int y)
     {
     	if (((x*8+y)+(x%2))%2==0)
@@ -194,16 +207,63 @@ public class BoardGUI extends JFrame
     		if (matchManager.getBoard().getCellMatrix()[x][y].getPiece().isPresent() && matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getOwner()!=matchManager.getGameLogic().getCurrentPlayerColor())
     		{
         		lastSelectedCell=new BoardPosition(x,y);
-        		celle[x][y].setBackground(Color.RED);
+        		celle[x][y].setBackground(Color.YELLOW);
         		celle[x][y].setForeground(Color.WHITE);
-        		System.out.println("Mosse disponibili: "+matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getPossibleMoves(matchManager.getGameLogic().getChessBoard()).size());
             	//gamelogic.Move(origin,destination);
+        		List<BoardPosition> moves = matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getPossibleMoves(matchManager.getGameLogic().getChessBoard());
+        		if (moves!=null)
+        		{
+            		System.out.println("Mosse disponibili: "+moves.size());
+            		for (int i=0; i<moves.size(); i++)
+            		{
+            			int xpos=moves.get(i).getX();
+            			int ypos=moves.get(i).getY();
+            			if (xpos<0 || ypos<0 || xpos>=maxI || ypos>=maxJ)
+            				continue;
+                		celle[xpos][ypos].setBackground(Color.RED);
+                		celle[xpos][ypos].setForeground(Color.WHITE);
+            		}
+        		}
+        		else
+        		{
+        			System.out.println("ERRORE: getPossibleMoves ritorna NULL?!");
+        		}
     		}
     	}
     	else
-    	{
-    		setCellColor(lastSelectedCell.getX(),lastSelectedCell.getY());
+    	{    		
+
+    		//setCellColor(lastSelectedCell.getX(),lastSelectedCell.getY());
+    		resetAllCellsColors();
+    		
+    		if (lastSelectedCell.getX()==x && lastSelectedCell.getY()==y)//annulla mossa
+    		{
+        		lastSelectedCell=null;
+    			return;
+    		}
+
+    		boolean isPossibleMove=false;
+    		List<BoardPosition> moves = matchManager.getBoard().getCellMatrix()[lastSelectedCell.getX()][lastSelectedCell.getY()].getPiece().get().getPossibleMoves(matchManager.getGameLogic().getChessBoard());
     		lastSelectedCell=null;
+    		if (moves!=null)
+    		{
+        		System.out.println("Mosse disponibili: "+moves.size());
+        		for (int i=0; i<moves.size(); i++)
+        		{
+        			if (moves.get(i).getX()== x && moves.get(i).getY()==y)
+        			{
+        				isPossibleMove=true;
+        				break;
+        			}
+        				
+        		}
+        		if (!isPossibleMove)
+        		{
+        			System.out.println("Non posso muovermi qui!");
+        			return;
+        		}
+    		}
+    		
     		System.out.println("FINIRE DI SCRIVERE MOSSA QUI");
     		/*
     		if (<mossa is OK>)
