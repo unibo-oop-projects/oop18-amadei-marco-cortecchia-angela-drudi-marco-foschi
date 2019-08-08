@@ -18,8 +18,10 @@ package ai;
 import ai.enums.Option;
 import ai.enums.Query;
 import ai.enums.Variant;
+import ai.exceptions.StockfishEngineException;
 import ai.exceptions.StockfishInitException;
 import ai.stockfish.Stockfish;
+import board.BoardPosition;
 
 import java.util.HashSet;
 import java.util.Queue;
@@ -87,6 +89,30 @@ public class StockfishClientMK2 {
     }
 
  
+    
+    public static BoardPosition convertStringToOriginPosition(String rawMove) throws StockfishEngineException {
+    	String rawFrom = rawMove.substring(0, 2);	
+    	BoardPosition from = new BoardPosition(
+    			rawFrom.substring(0,1), Integer.valueOf( rawFrom.substring(1,2) ) );
+    	    	
+    	return from;
+    }
+    
+    public static BoardPosition convertStringToDestinationPosition(String rawMove) throws StockfishEngineException {
+    	String rawTo = rawMove.substring(2,4);
+    	BoardPosition to = new BoardPosition(
+    			rawTo.substring(0,1), Integer.valueOf( rawTo.substring(1,2)   ) );
+    	    	
+    	return to;
+    }
+    
+    public static Move convertStringToMove(String rawMove) throws StockfishEngineException {    	    	
+    	BoardPosition from = convertStringToOriginPosition(rawMove);
+    	BoardPosition to   = convertStringToDestinationPosition(rawMove);
+    	    	
+    	return new Move(from,to);
+    }
+    
 
 	public static class Builder {
         private Set<Option> options = new HashSet<>();
