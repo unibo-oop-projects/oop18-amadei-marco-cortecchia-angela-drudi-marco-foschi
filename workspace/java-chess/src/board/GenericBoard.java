@@ -31,6 +31,7 @@ public class GenericBoard implements Board{
 	private Integer numColumns;
 	private Integer numRows;
 	private ArrayList<ArrayList<Cell>> boardState;
+	int movesDone = 0;
 
 	//colonne = lettere
 	//righe = numm
@@ -78,7 +79,7 @@ public class GenericBoard implements Board{
 			boolean blackCanShortCastle,
 			boolean blackCanLongCastle,
 			BoardPosition behindCaptureEnPassant,
-			int numMooves) {
+			int numMoves) {
 		
 		String[] fen = new String[6];
 		
@@ -132,7 +133,7 @@ public class GenericBoard implements Board{
 		///////////////////////////////////
 		fen[4]="0";
 		///////////////////////////////////
-		int mosse = Math.floorDiv(2+numMooves, 2); // se loro contatno male
+		int mosse = Math.floorDiv(2+numMoves, 2); // se loro contatno male
 		fen[5]=String.valueOf( mosse )  ;
 		
 		
@@ -226,6 +227,8 @@ public class GenericBoard implements Board{
 		Optional<Piece> pieceToMove = this.boardState.get(from.getX()).get(from.getY()).getPiece();
 		if(pieceToMove.isEmpty()) throw new Exception("no piece in this position");
 		
+		movesDone++;
+		pieceToMove.get().setPosition(to);
 		this.boardState.get(from.getX()).get(from.getY()).setPiece(Optional.empty());
 		this.boardState.get(to.getX()).get(to.getY()).setPiece(pieceToMove);
 		
