@@ -63,6 +63,7 @@ public class MenuGUI extends JFrame{
         MainPanel.add(newGame,constraints);
         
         //Statistics window button
+        statistics.addActionListener(e -> {WatchStatistics();});
         statistics.setBackground(Color.WHITE);
         statistics.setForeground(Color.BLACK);
         new TextToTranslationJButton(statistics,"statistics");
@@ -114,4 +115,15 @@ public class MenuGUI extends JFrame{
     	new NewGameConfigGUI();
     }
 
+    
+    private void WatchStatistics()
+    {
+    	/*
+    	 CIAO
+    	 QUESTA FUNZIONE E' TUTTA TUA
+    	 FACCI QUELLO CHE VUOI
+    	 ESSA SODDISFERA' OGNI TUO DESIDERIO
+    	 BASTA SOLO CHE GLIELO CHIEDI
+    	 */
+    }
 }
