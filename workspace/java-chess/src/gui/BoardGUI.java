@@ -42,7 +42,7 @@ import settings.Translations;
 public class BoardGUI extends JFrame
 {
 	MatchManager matchManager;
-	
+	 
 	//robe
 	private static int squareSize=40;
     
