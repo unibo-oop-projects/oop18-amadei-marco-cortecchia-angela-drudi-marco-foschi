@@ -148,15 +148,14 @@ public class GenericBoard implements Board{
 		ArrayList<BoardPosition> quadratiMinacciati = new ArrayList<>();
 		BoardPosition kingPosition = findKing(kingColor).get().getPosition();
 				
-		//prendo dove si possono muovere tutti quelli del colore opposto
-<<<<<<< HEAD
+		//prendo dove si possono muovere tutti quelli del colore opposto<<<<<<< HEAD
 		for(Piece pezzo : getListOfPieces()) {
 			// se c'è il pezzo ed è nemico
 			if( pezzo.getOwner() != kingColor) {
 				// questa non va bene
 				List<BoardPosition> possibleMoves = pezzo.getPossibleMoves(this);
 				quadratiMinacciati.addAll(possibleMoves);
-=======
+
 		for(ArrayList<Cell> riga : this.boardState) {
 			for(Cell quadrato : riga) {
 				Optional<Piece> pezzo = quadrato.getPiece();
@@ -170,7 +169,6 @@ public class GenericBoard implements Board{
 					// quando trovo il re da controllare mi prendo su la posizione
 					kingPosition = pezzo.get().getPosition();
 				}
->>>>>>> branch 'marcodrudi/implementationofthepiece' of https://marcodrudi@bitbucket.org/java_chess_team/java-chess.git
 			}
 		}
 		return quadratiMinacciati.contains(kingPosition);
