@@ -272,12 +272,12 @@ public class BoardGUI extends JFrame
     		{
     			<sposta e se necessario mangia pedine>
     			*/
-				try {
+				/*try {
 					matchManager.getBoard().movePiece(lastSelectedCell, new BoardPosition(x,y));
 				} catch (Exception e) {
 					e.printStackTrace();
-				}
-    			//matchManager.getGameLogic().DoMove(lastSelectedCell, new BoardPosition(x,y));
+				}*/
+    			matchManager.getGameLogic().DoMove(lastSelectedCell, new BoardPosition(x,y));
     			matchManager.getGameLogic().changeRounders();
     			/*
     		}
