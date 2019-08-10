@@ -155,7 +155,8 @@ public class GenericBoard implements Board{
 				// questa non va bene
 				List<BoardPosition> possibleMoves = pezzo.getPossibleMoves(this);
 				quadratiMinacciati.addAll(possibleMoves);
-
+			}
+		}
 		for(ArrayList<Cell> riga : this.boardState) {
 			for(Cell quadrato : riga) {
 				Optional<Piece> pezzo = quadrato.getPiece();
