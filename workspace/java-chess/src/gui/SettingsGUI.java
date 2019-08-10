@@ -117,6 +117,7 @@ public class SettingsGUI extends JFrame
 	
 	private void EnableHints(boolean _enabled)
 	{
+		//TODO
 		System.out.println("METTERE VERE SETTINGS QUI SOTTO - "+_enabled);
 		GlobalSettingsImpl sett= new GlobalSettingsImpl();
 		sett.hintsEnabled(_enabled);
@@ -124,6 +125,7 @@ public class SettingsGUI extends JFrame
 	
 	private void EnableSounds(boolean _enabled)
 	{
+		//TODO
 		System.out.println("METTERE VERE SETTINGS QUI SOTTO + AGGIUNGERE SettingImpl.soundsEnabled(bool) - "+_enabled);
 		//SettingImpl sett= new SettingImpl();
 		//sett.soundsEnabled(_enabled);
