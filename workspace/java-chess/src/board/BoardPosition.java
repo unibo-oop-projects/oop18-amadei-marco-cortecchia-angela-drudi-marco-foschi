@@ -44,9 +44,9 @@ public class BoardPosition {
 	
 	public String toString() {
 		
-		char column = (char) ('a' + this.y);
+		char column =  (char) ('a' + this.y);
 		char row = (char) ('1' + this.x);
-		
+
 		return String.valueOf(column) + String.valueOf(row);
 	}
 }

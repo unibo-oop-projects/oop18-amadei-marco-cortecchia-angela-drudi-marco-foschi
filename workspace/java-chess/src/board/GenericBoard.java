@@ -31,6 +31,7 @@ public class GenericBoard implements Board{
 	private Integer numColumns;
 	private Integer numRows;
 	private ArrayList<ArrayList<Cell>> boardState;
+	int movesDone = 0;
 
 	//colonne = lettere
 	//righe = numm
@@ -78,7 +79,7 @@ public class GenericBoard implements Board{
 			boolean blackCanShortCastle,
 			boolean blackCanLongCastle,
 			BoardPosition behindCaptureEnPassant,
-			int numMooves) {
+			int numMoves) {
 		
 		String[] fen = new String[6];
 		
@@ -132,7 +133,7 @@ public class GenericBoard implements Board{
 		///////////////////////////////////
 		fen[4]="0";
 		///////////////////////////////////
-		int mosse = Math.floorDiv(2+numMooves, 2); // se loro contatno male
+		int mosse = Math.floorDiv(2+numMoves, 2); // se loro contatno male
 		fen[5]=String.valueOf( mosse )  ;
 		
 		
@@ -147,13 +148,28 @@ public class GenericBoard implements Board{
 		ArrayList<BoardPosition> quadratiMinacciati = new ArrayList<>();
 		BoardPosition kingPosition = findKing(kingColor).get().getPosition();
 				
-		//prendo dove si possono muovere tutti quelli del colore opposto
+		//prendo dove si possono muovere tutti quelli del colore opposto<<<<<<< HEAD
 		for(Piece pezzo : getListOfPieces()) {
 			// se c'è il pezzo ed è nemico
 			if( pezzo.getOwner() != kingColor) {
 				// questa non va bene
 				List<BoardPosition> possibleMoves = pezzo.getPossibleMoves(this);
 				quadratiMinacciati.addAll(possibleMoves);
+			}
+		}
+		for(ArrayList<Cell> riga : this.boardState) {
+			for(Cell quadrato : riga) {
+				Optional<Piece> pezzo = quadrato.getPiece();
+				// se c'è il pezzo ed è nemico
+				if(pezzo.isPresent() && pezzo.get().getOwner() != kingColor) {
+					// questa non va bene
+					List<BoardPosition> possibleMoves = pezzo.get().getPossibleMoves(this);
+					quadratiMinacciati.addAll(possibleMoves);
+				}else if(pezzo.isPresent() && pezzo.get() instanceof King && pezzo.get().getOwner() == kingColor){
+					// gia che sto scorrendo la scacchiera
+					// quando trovo il re da controllare mi prendo su la posizione
+					kingPosition = pezzo.get().getPosition();
+				}
 			}
 		}
 		return quadratiMinacciati.contains(kingPosition);
@@ -210,7 +226,7 @@ public class GenericBoard implements Board{
 	@Deprecated
 	public void movePiece(BoardPosition from, BoardPosition to) throws Exception {
 		//controllare che il pezzo ci sia
-		ArrayList<Cell> rowFrom = this.boardState.get(from.getX());
+		/*ArrayList<Cell> rowFrom = this.boardState.get(from.getX());
 		Cell opFrom = rowFrom.get(from.getY());
 		if (opFrom.getPiece().isEmpty()) throw new Exception("no piece in this position");
 		
@@ -221,7 +237,16 @@ public class GenericBoard implements Board{
 		//trapiantarlo nella nuova posizione
 		ArrayList<Cell> rowTo = this.boardState.get(to.getX());
 		Cell opTo = rowTo.get(to.getY());
-		opTo.setPiece(Optional.of(p));		
+		opTo.setPiece(Optional.of(p));*/
+		
+		Optional<Piece> pieceToMove = this.boardState.get(from.getX()).get(from.getY()).getPiece();
+		if(pieceToMove.isEmpty()) throw new Exception("no piece in this position");
+		
+		movesDone++;
+		pieceToMove.get().setPosition(to);
+		this.boardState.get(from.getX()).get(from.getY()).setPiece(Optional.empty());
+		this.boardState.get(to.getX()).get(to.getY()).setPiece(pieceToMove);
+		
 	}
 	
 	/**

@@ -145,6 +145,8 @@ public class BoardGUI extends JFrame
         			String prefix=piece.getOwner()==PlayerColor.BLACK?"b_":"w_";
                     setSprite(celle[i][j],prefix+piece.getIcon());
         		}
+        		else
+                    setSprite(celle[i][j],null);
         	}
         }
     }
@@ -207,7 +209,7 @@ public class BoardGUI extends JFrame
     		if (matchManager.getBoard().getCellMatrix()[x][y].getPiece().isPresent() && matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getOwner()!=matchManager.getGameLogic().getCurrentPlayerColor())
     		{
         		lastSelectedCell=new BoardPosition(x,y);
-        		celle[x][y].setBackground(Color.YELLOW);
+        		celle[x][y].setBackground(Color.RED);
         		celle[x][y].setForeground(Color.WHITE);
             	//gamelogic.Move(origin,destination);
         		List<BoardPosition> moves = matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getPossibleMoves(matchManager.getGameLogic().getChessBoard());
@@ -220,7 +222,7 @@ public class BoardGUI extends JFrame
             			int ypos=moves.get(i).getY();
             			if (xpos<0 || ypos<0 || xpos>=maxI || ypos>=maxJ)
             				continue;
-                		celle[xpos][ypos].setBackground(Color.RED);
+                		celle[xpos][ypos].setBackground(Color.YELLOW);
                 		celle[xpos][ypos].setForeground(Color.WHITE);
             		}
         		}
@@ -244,7 +246,6 @@ public class BoardGUI extends JFrame
 
     		boolean isPossibleMove=false;
     		List<BoardPosition> moves = matchManager.getBoard().getCellMatrix()[lastSelectedCell.getX()][lastSelectedCell.getY()].getPiece().get().getPossibleMoves(matchManager.getGameLogic().getChessBoard());
-    		lastSelectedCell=null;
     		if (moves!=null)
     		{
         		System.out.println("Mosse disponibili: "+moves.size());
@@ -260,21 +261,28 @@ public class BoardGUI extends JFrame
         		if (!isPossibleMove)
         		{
         			System.out.println("Non posso muovermi qui!");
+            		lastSelectedCell=null;
         			return;
         		}
     		}
     		
-    		System.out.println("FINIRE DI SCRIVERE MOSSA QUI");
+    		System.out.println("METTERE CONTEGGIO MOSSE QUI");
     		/*
     		if (<mossa is OK>)
     		{
     			<sposta e se necessario mangia pedine>
     			*/
+				/*try {
+					matchManager.getBoard().movePiece(lastSelectedCell, new BoardPosition(x,y));
+				} catch (Exception e) {
+					e.printStackTrace();
+				}*/
     			matchManager.getGameLogic().DoMove(lastSelectedCell, new BoardPosition(x,y));
     			matchManager.getGameLogic().changeRounders();
     			/*
     		}
     		*/
+        	lastSelectedCell=null;
     		UpdateGUI();
     	}
     }
