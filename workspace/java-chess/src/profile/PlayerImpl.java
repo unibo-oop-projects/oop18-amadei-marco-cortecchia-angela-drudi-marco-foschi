@@ -25,18 +25,23 @@ public class PlayerImpl implements Player {
 		this.diff = player.UserImpl.difficulty;
 	}
 
-	@Override
+	public String getName() {
+		return this.username;
+	}
+	
+	public Difficulty getDiff() {
+		return this.diff;
+	}
+	
 	public int getPoints() {
-		return points;
+		return this.points;
 	}
 
-	@Override
 	public int getNMoves() {
-		return nMoves;
+		return this.nMoves;
 	}
 
-	@Override
 	public boolean getVictory() {
-		return victory;
+		return this.victory;
 	}
 }

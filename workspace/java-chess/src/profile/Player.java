@@ -2,8 +2,13 @@ package profile;
 
 import settings.GlobalSettings;
 import settings.GameSettings.Difficulty;
+import settings.GameSetting.Difficulty;
 
 public interface Player {
+	
+	string getName();
+	
+	DIfficulty getDiff();
 	
 	int getPoints();
 	

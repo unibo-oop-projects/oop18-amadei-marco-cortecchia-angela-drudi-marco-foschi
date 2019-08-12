@@ -12,6 +12,9 @@ import profile.PlayerImpl;
 
 public class HistoryImpl implements History {
 
+	
+	//implementa o estende classe serializable
+	
 	//SALVARE DATI UTENTE SU FILE E POI TROVARE UN MODO DI CARICARLI RICREANDO UN "PROFILO UTENTE"
 	
 	//TODO LISTA DI OGGETTI, I CUI OGGETTI SONO FILE CON LE INFO DEL GIOCO FINITO 
@@ -61,3 +64,9 @@ public class HistoryImpl implements History {
 		}
 	}	
 }
+
+//TODO METODO PER CANCELLARE STORICO
+
+
+//objectoutputstream 
+//

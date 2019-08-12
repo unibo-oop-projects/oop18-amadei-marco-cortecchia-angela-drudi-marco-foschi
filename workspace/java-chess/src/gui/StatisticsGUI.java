@@ -64,14 +64,36 @@ public class StatisticsGUI extends JFrame{
 		
 		//SHOW HISTORY
 		showHistory.addActionListener(e -> {ShowHistory(showHistory.isSelected());});
+		//new TextToTranslationJCheckBox(showHistory,"History");
+		constraints.gridx = 0;
+		constraints.gridy = 4;
+		showHistory.setBackground(Color.WHITE);
+		showHistory.setForeground(Color.BLACK);
+		MainPanel.add(showHistory,constraints);
+		showHistory.setSelected(true); //MUST OPEN METHOD ShowHistory
 		
 		//SHOW RANKING
+		showRanking.addActionListener(e -> {ShowHistory(showHistory.isSelected());});
+		//new TextToTranslationJCheckBox(showRanking,"Ranking");
+		constraints.gridx = 0;
+		constraints.gridy = 4;
+		showRanking.setBackground(Color.WHITE);
+		showRanking.setForeground(Color.BLACK);
+		MainPanel.add(showRanking,constraints);
+		showRanking.setSelected(true); //MUST OPEN METHOD ShowRanking
+		
 	}
 	
 	private void ShowHistory() {
 		//TODO robe
 		//HistoryImpl hist = new HistoryImpl();
 		//hist.
+	}
+	
+	private void ShowRanking() {
+		//TODO cose
+		//RankingImpl rank = new RankingImpl();
+		//rank.cose
 	}
 	
 	private void CloseStatistics() {

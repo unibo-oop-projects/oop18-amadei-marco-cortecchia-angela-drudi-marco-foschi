@@ -30,6 +30,7 @@ public class MenuGUI extends JFrame{
     
     //variabili di supporto
 	static SettingsGUI openedSettings=null;
+	static StatisticsGUI openedStatistics = null;
     
     
     public MenuGUI(){
@@ -98,26 +99,21 @@ public class MenuGUI extends JFrame{
     }
     
 	
-	private void OpenSettingsGUI()
-	{
-		if (openedSettings!=null)
-		{
+	private void OpenSettingsGUI(){
+		
+		if (openedSettings!=null){
 			openedSettings.OpenSettings();
-		}
-		else
-		{
+		}else{
 			openedSettings=new SettingsGUI();
 		}
 	}
     
-    private void CreateNewGame()
-    {
+    private void CreateNewGame() {
     	new NewGameConfigGUI();
     }
 
     
-    private void WatchStatistics()
-    {
+    private void WatchStatistics() {
     	/*
     	 CIAO 
     	 QUESTA FUNZIONE E' TUTTA TUA
@@ -125,5 +121,11 @@ public class MenuGUI extends JFrame{
     	 ESSA SODDISFERA' OGNI TUO DESIDERIO
     	 BASTA SOLO CHE GLIELO CHIEDI
     	 */
+    	
+    	if(openedStatistics!=null) {
+    		openedStatistics.OpenStatistics();
+    	}else {
+    		openedStatistics=new StatisticsGUI();
+    	}
     }
 }
