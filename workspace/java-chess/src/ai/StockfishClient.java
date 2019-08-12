@@ -31,14 +31,14 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
-public class StockfishClientMK2 {
+public class StockfishClient {
     private ExecutorService executor, callback;
     private Queue<Stockfish> engines;
     
     private Stockfish monoEngine;
     
 
-    public StockfishClientMK2(String path, int instances, Variant variant, Set<Option> options) throws StockfishInitException {
+    public StockfishClient(String path, int instances, Variant variant, Set<Option> options) throws StockfishInitException {
         executor = Executors.newFixedThreadPool(instances);
         callback = Executors.newSingleThreadExecutor();
         engines = new ArrayBlockingQueue<Stockfish>(instances);
@@ -140,8 +140,8 @@ public class StockfishClientMK2 {
             return this;
         }
 
-        public final StockfishClientMK2 build() throws StockfishInitException {
-            return new StockfishClientMK2(path, instances, variant, options);
+        public final StockfishClient build() throws StockfishInitException {
+            return new StockfishClient(path, instances, variant, options);
         }
     }
 }

@@ -1,47 +1,58 @@
 package ai;
 
+import java.net.MalformedURLException;
+
 import ai.enums.Option;
 import ai.enums.Query;
 import ai.enums.QueryType;
 import ai.enums.Variant;
 import ai.exceptions.StockfishInitException;
+import board.BoardPosition;
 import board.GenericBoard;
 import player.PlayerColor;
 import settings.MatchSettings.Difficulty;
 
 public class AIInterface {
 
-	public void CalculateMove(GenericBoard board, PlayerColor color, Difficulty difficulty) throws StockfishInitException
-	{
-		String boardToString=board.stringifyStateForAI1v1(color, false, false, false, false,null,1);
-		System.out.println(boardToString);
+	public Move calculateMove(
+			GenericBoard board, 
+			PlayerColor color, 
+			Difficulty difficulty, 
+			boolean whiteCanShortCastle,
+			boolean whiteCanLongCastle,
+			boolean blackCanShortCastle,
+			boolean blackCanLongCastle,
+			BoardPosition behindCaptureEnPassant,
+			int numberOfMoves) throws StockfishInitException, MalformedURLException, InterruptedException{
 		
-		int AIskill=0;
-		switch (difficulty)
-		{
-			case easy:
-				AIskill=3;
-				break;
+		String boardToString=board.stringifyStateForAI1v1(
+				color,
+				whiteCanShortCastle, whiteCanLongCastle, 
+				blackCanShortCastle, blackCanLongCastle,
+				behindCaptureEnPassant,numberOfMoves);
+		
+		int aIskill=3;
+		switch (difficulty) {
+			case easy: break;
 			case hard:
-				AIskill=18;
-				break;
+				aIskill=18; break;
 			case normal:
-				AIskill=10;
-				break;
+				aIskill=10; break;
 		}
 		
-		StockfishClientMK2 client = new StockfishClientMK2.Builder()
+		StockfishClient client = new StockfishClient.Builder()
 		        .setPath("workspace/java-chess/src/ai/engine/")
-		        .setOption(Option.Skill_Level, AIskill) // Stockfish skill level 0-20
+		        .setOption(Option.Skill_Level, aIskill) // Stockfish skill level 0-20
 		        .setVariant(Variant.BMI2)
 		        .build();
 		
 		Query query = new Query.Builder(QueryType.Best_Move)
-		        .setFen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")
-		        .setDepth(12)
+		        .setFen(boardToString).setDepth(13)
 		        .build();
 		
-		Move move = StockfishClientMK2.convertStringToMove(client.thinkOfAMove(query));
-		System.out.println(move.toString());
+		AIThinkingFrame aitf = new AIThinkingFrame();
+		aitf.showDelayAndDestroyARandomGif(3);
+		
+		return StockfishClient.convertStringToMove(client.thinkOfAMove(query));
 	}
 }

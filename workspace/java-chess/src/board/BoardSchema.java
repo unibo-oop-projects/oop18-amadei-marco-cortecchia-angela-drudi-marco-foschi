@@ -1,14 +1,10 @@
 package board;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
 
 import piece.Bishop;
 import piece.Cell;
@@ -107,7 +103,8 @@ public class BoardSchema {
 		//deve essere rettangolare.. il resto non mi frega
 		int numCols = board.get(0).size(); // prendo la prima riga, e guardo quanti posti ci sono
 		for(List<Cell> r : board) 
-			assertEquals(r.size() , numCols);
+			if(!(r.size() == numCols))
+				throw new Exception("Scacchiera non quadrata");
 		//poi del numero di righe non mi importa
 	}
 	

@@ -1,22 +1,13 @@
 package board;
 
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.lang.reflect.Array;
-
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import org.hamcrest.core.IsInstanceOf;
-
-import piece.AbstractPiece;
 import piece.Bishop;
 import piece.Cell;
 import piece.King;

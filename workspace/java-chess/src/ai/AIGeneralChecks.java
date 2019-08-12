@@ -10,7 +10,7 @@ import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.Test;
 
-import ai.StockfishClientMK2;
+import ai.StockfishClient;
 import ai.enums.*;
 import ai.exceptions.StockfishInitException;
 
@@ -25,7 +25,7 @@ class AIGeneralChecks {
 	 */
 	@Test
 	void testInitialPosition() throws InterruptedException, StockfishInitException {
-		StockfishClientMK2 client = new StockfishClientMK2.Builder()
+		StockfishClient client = new StockfishClient.Builder()
 		        .setPath("workspace/java-chess/src/ai/engine/")
 		        .setOption(Option.Skill_Level, 3) // Stockfish skill level 0-20
 		        .setVariant(Variant.BMI2)
@@ -57,7 +57,7 @@ class AIGeneralChecks {
 	
 	@Test
 	void testConversionToPosition() throws InterruptedException, StockfishInitException {
-		StockfishClientMK2 client = new StockfishClientMK2.Builder()
+		StockfishClient client = new StockfishClient.Builder()
 		        .setPath("workspace/java-chess/src/ai/engine/")
 		        .setOption(Option.Skill_Level, 3) // Stockfish skill level 0-20
 		        .setVariant(Variant.BMI2)
@@ -68,7 +68,7 @@ class AIGeneralChecks {
 		        .setDepth(12)
 		        .build();
 		
-		Move move = StockfishClientMK2.convertStringToMove(client.thinkOfAMove(query));
+		Move move = StockfishClient.convertStringToMove(client.thinkOfAMove(query));
 		System.out.println(move.toString());
 		
 		
