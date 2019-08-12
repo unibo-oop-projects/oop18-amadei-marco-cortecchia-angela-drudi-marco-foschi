@@ -13,7 +13,23 @@ import player.PlayerColor;
 import settings.MatchSettings.Difficulty;
 
 public class AIInterface {
-
+	
+	/**
+	 * 
+	 * @param board on which to calculate the move
+	 * @param color of the player that has to be moved
+	 * @param difficulty that the ai has to use
+	 * @param whiteCanShortCastle - true if the white can still short castle
+	 * @param whiteCanLongCastle - true if the white can still long castle
+	 * @param blackCanShortCastle - true if the black can still short castle
+	 * @param blackCanLongCastle - true if the black can still long castle
+	 * @param behindCaptureEnPassant - the BoardPosition behind a pawn that has just done its double step, null else
+	 * @param numberOfMoves - conted from 0 incremented every time a player moves
+	 * @return a couple of BoardPosition(s) from/to
+	 * @throws StockfishInitException
+	 * @throws MalformedURLException
+	 * @throws InterruptedException
+	 */
 	public Move calculateMove(
 			GenericBoard board, 
 			PlayerColor color, 
@@ -25,7 +41,7 @@ public class AIInterface {
 			BoardPosition behindCaptureEnPassant,
 			int numberOfMoves) throws StockfishInitException, MalformedURLException, InterruptedException{
 		
-		String boardToString=board.stringifyStateForAI1v1(
+		String boardToString = board.stringifyStateForAI1v1(
 				color,
 				whiteCanShortCastle, whiteCanLongCastle, 
 				blackCanShortCastle, blackCanLongCastle,
