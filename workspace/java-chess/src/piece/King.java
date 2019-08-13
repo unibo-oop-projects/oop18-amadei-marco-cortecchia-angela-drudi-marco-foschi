@@ -28,7 +28,7 @@ public class King extends AbstractPiece{
 		possibleMoves.add(new BoardPosition(position.getX()-1, position.getY()+1));
 		possibleMoves.add(new BoardPosition(position.getX()-1, position.getY()-1));
 		possibleMoves.add(new BoardPosition(position.getX()+1, position.getY()+1));
-		possibleMoves.stream().filter(x -> x.isValidClassicBoardPositions())
+		possibleMoves = possibleMoves.stream().filter(x -> x.isValidClassicBoardPositions())
 							  .filter(x -> !board.getPieceColorAtPosition(x).isPresent() || !board.getPieceColorAtPosition(x).get().equals(this.owner))
 							  .collect(Collectors.toList());
 		return possibleMoves;

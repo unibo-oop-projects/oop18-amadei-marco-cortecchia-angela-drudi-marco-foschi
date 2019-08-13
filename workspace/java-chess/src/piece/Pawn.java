@@ -1,5 +1,6 @@
 package piece;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import board.BoardPosition;
@@ -18,8 +19,39 @@ public class Pawn extends AbstractPiece{
 
 	@Override
 	public List<BoardPosition> getPossibleMoves(GenericBoard board) {
-		// TODO Auto-generated method stub
-		return null;
+		List<BoardPosition> possibleMoves = new ArrayList<>();
+		if(this.owner.equals(PlayerColor.BLACK))
+		{
+			if(new BoardPosition(position.getX(), position.getY()+1).isValidClassicBoardPositions())
+				possibleMoves.add(new BoardPosition(position.getX(), position.getY()+1));
+			if(new BoardPosition(position.getX()+1, position.getY()+1).isValidClassicBoardPositions()
+					&& !board.getPieceColorAtPosition(
+							new BoardPosition(position.getX()+1, position.getY()+1))
+					.get().equals(this.owner))
+				possibleMoves.add(new BoardPosition(position.getX()+1, position.getY()+1));
+			if(new BoardPosition(position.getX()-1, position.getY()+1).isValidClassicBoardPositions()
+					&& !board.getPieceColorAtPosition(
+							new BoardPosition(position.getX()-1, position.getY()+1))
+					.get().equals(this.owner))
+				possibleMoves.add(new BoardPosition(position.getX()-1, position.getY()+1));
+		}
+		else
+		{
+			if(new BoardPosition(position.getX(), position.getY()-1).isValidClassicBoardPositions())
+				possibleMoves.add(new BoardPosition(position.getX(), position.getY()-1));
+			if(new BoardPosition(position.getX()-1, position.getY()-1).isValidClassicBoardPositions()
+					&& !board.getPieceColorAtPosition(
+							new BoardPosition(position.getX()-1, position.getY()-1))
+					.get().equals(this.owner))
+				possibleMoves.add(new BoardPosition(position.getX()-1, position.getY()-1));
+			if(new BoardPosition(position.getX()+1, position.getY()-1).isValidClassicBoardPositions()
+					&& !board.getPieceColorAtPosition(
+							new BoardPosition(position.getX()+1, position.getY()-1))
+					.get().equals(this.owner))
+				possibleMoves.add(new BoardPosition(position.getX()+1, position.getY()-1));
+		}
+		
+		return possibleMoves;
 	}
 
 	@Override
