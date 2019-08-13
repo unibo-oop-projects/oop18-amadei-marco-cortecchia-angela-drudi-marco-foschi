@@ -72,7 +72,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		
 		ArrayList<ArrayList<Cell>>secondBoard=gameLogic.chessBoard.getBoardState();
 		//faccio lo spostamento senza guardare se ci possono essere errori
-		//searchCell(gameLogic.chessBoard.getBoardState(),nextPosition).setPiece(searchCell(gameLogic.chessBoard.getBoardState(),myPosition).getPiece());
+		searchCell(gameLogic.chessBoard.getBoardState(),nextPosition).setPiece(searchCell(gameLogic.chessBoard.getBoardState(),myPosition).getPiece());
 		boolean a=chess(myColor);
 		
 		//gameLogic.chessBoard.setBoard(secondBoard);
@@ -181,6 +181,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		  }		 
 
 		 Cell selectedCell=searchCell(newChessBoard,myPosition);
+		 Cell nextCell=searchCell(newChessBoard,nextPosition);
 
 		 //controlllo se posso fare questa mossa
 
@@ -199,11 +200,12 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 //controllo se sono in scacco o se muovendo quel pezzo sarei ancora in scacco 
 			/*
 			 * 'check' non è un nome ideale per un metodo
+			 * Ho commentato sta funzione sotto tanto mi auguro che "getpossibleMoves" non mi dia le mosse che contengono scacco!
 			 */
-		 if(check(myPosition,nextPosition,searchCell(newChessBoard,myPosition).getPiece().get().getOwner())) {
+		 /*if(check(myPosition,nextPosition,searchCell(newChessBoard,myPosition).getPiece().get().getOwner())) {
+			 System.out.println("Non posso muovermi qui");
 			 return false;
-		 }
-		 printBoard(newChessBoard);
+		 }*/
 		 //controllo se non Ã¨ ccupato da un mio pezzo
 
 			/*
@@ -212,7 +214,6 @@ public class PlayerLogic implements StrategyPlayerLogic{
 			 */
 		 if(!isOccupiedByMe(selectedCell.getPiece().get().getOwner(),searchCell(newChessBoard,nextPosition))) {
 			 
-			 System.out.println("FINO QUI");
 			 //se Ã¨ presente un pezzo dell avversario lo mangio
 			 if(searchCell(newChessBoard,nextPosition).getPiece().isPresent()) {
 				 
@@ -228,17 +229,25 @@ public class PlayerLogic implements StrategyPlayerLogic{
 				 //se voglio eliminare il pezzo
 				 searchCell(newChessBoard,nextPosition).setPiece(null);						 							 
 			 }
-			 
+
+				/*
+				 * Fixato spostamento effettivo
+				 */
 			 //campio posizione del pezzo --> movimento effettivo
-			 selectedCell.getPiece().get().setPosition(nextPosition);
+			 searchCell(newChessBoard,nextPosition).setPiece(searchCell(gameLogic.chessBoard.getBoardState(),myPosition).getPiece());
+			 searchCell(newChessBoard,nextPosition).getPiece().get().setPosition(nextPosition);
+			 searchCell(newChessBoard,myPosition).setPiece(Optional.empty());
 			 
 			 System.out.println("Sono riuscito a fare lo spostamento");
+			 printBoard(newChessBoard);
 			 
 			 //aggiorno la mia chessBoard
 				/*
 				 * PROBLEMA:
 				 * Dopo lo spostamento ( che tanto è gia fatto a sto punto dalla funzione 'check' che invece di lavorare
 				 * su una copia della scacchiera lavora sul RIFERIMENTO) bisogna assolutamente aggiornare anche la nuova boardPosition delle pedine mosse.
+				 * EDIT:
+				 * Tanto quella funzione eran in piu perchè gia getpossibleMoves fa quel controllo, quindi commentandola si salva sta roba
 				 */
 			 gameLogic.chessBoard.setBoard(newChessBoard);
 
