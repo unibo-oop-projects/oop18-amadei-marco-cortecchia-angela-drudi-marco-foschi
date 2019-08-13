@@ -51,7 +51,7 @@ public class GenericBoard implements Board{
 	 */
 	public Optional<PlayerColor> getPieceColorAtPosition(BoardPosition bp) {
 		Optional<Piece> op = this.getPieceAt(bp);
-		if (op.isEmpty()) return Optional.empty();
+		if (!op.isPresent()) return Optional.empty();
 		else return Optional.of(op.get().getOwner());
 	}
 	
@@ -421,7 +421,10 @@ public class GenericBoard implements Board{
 		return boardState;
 	}
 
-
+	public void setBoard(ArrayList<ArrayList<Cell>> newChessBoard) {
+		this.boardState = newChessBoard;
+		this.setColumnsAndRows();
+	}
 
 
 
