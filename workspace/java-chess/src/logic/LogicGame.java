@@ -23,7 +23,12 @@ import player.PlayerColor;
 
 public class LogicGame implements StrategyLogicGame{
 	
-	
+	/*
+	 * PROBLEMA (GIA RISOLTO):
+	 * Tutte le cose statiche sono state rimosse.
+	 * le cose statiche sono condivise tra partite contemporane, incasinando l'una con l'altra.
+	 * Inoltre non era possibile fare riferimento ad una istanza di LogicGame che comunque veniva creata!
+	 */
 	
 	private int numberplayer;//numero i giocatori con cui voglio fare la partita(2,3,4,5,6 ecc
 	
@@ -31,12 +36,12 @@ public class LogicGame implements StrategyLogicGame{
 	
 	//public static PlayerColor currentPlayer;//giocatore che deve fare la mossa
 	
-	public static Set<Piece>eat=new HashSet<>();//sono i pezzi mangiati di tutti i giocatori
+	public  Set<Piece>eat=new HashSet<>();//sono i pezzi mangiati di tutti i giocatori
 	
 	//sono tutte le mosse possibili da ogni pezzo
-	public static Map<Piece,List<BoardPosition>>pieceDoMove=new HashMap<>();
+	public  Map<Piece,List<BoardPosition>>pieceDoMove=new HashMap<>();
 	
-	public static StandardBoard chessBoard;//la mia scacchiera
+	public StandardBoard chessBoard;//la mia scacchiera
 	
 	PlayerLogic logic;
 	
@@ -51,7 +56,7 @@ public class LogicGame implements StrategyLogicGame{
 			throw new IllegalArgumentException();
 		}
 		this.numberplayer=numeroGiocatoriRichiesti;
-		logic=new PlayerLogic();
+		logic=new PlayerLogic(this);
 		
 	}
 
@@ -110,15 +115,23 @@ public class LogicGame implements StrategyLogicGame{
 		return score;		
 	}
 
+	/*
+	 * PROBLEMA:
+	 * Non è possibile testare la partita se drudi non finisce le sue cose
+	 * SOLUZIONE
+	 * introdotta variabile checkCanMoveThere, in modo che per test venga chiamato questo metodo con quella funzione settata per falza cosi
+	 * cosi che il tuo metodo eviti di controllare se è scacco e altre robe inutili se tanto non funziona nulla.
+	 * Quando tutto andrà, quando chiamerò questa funzione setterò checkcanMove a true, così funzionerà tutta
+	 */
 	@Override
-	public void DoMove(BoardPosition myPosition, BoardPosition nextPosition) {
+	public void DoMove(BoardPosition myPosition, BoardPosition nextPosition, boolean checkCanMoveThere) {
 		boolean m=false;
 		try {
-				if(checkMate()) {
+				if(checkCanMoveThere && checkMate()) {
 					System.out.println("ha vinto il giocatore "+win().toString());
 				}
 				else{
-					m=logic.move(myPosition, nextPosition);
+					m=logic.move(myPosition, nextPosition,checkCanMoveThere);
 					//se Ã¨ giusto mi cambia turno
 					if(m) {
 						changeRounders();
@@ -138,7 +151,7 @@ public class LogicGame implements StrategyLogicGame{
 		for(Cell[] a:chessBoard.getCellMatrix()) {
 			for(Cell b:a) {
 				if(b.getPiece().isPresent())
-					pieceDoMove.put(b.getPiece().get(),b.getPiece().get().getPossibleMoves(chessBoard, b.getBoardPosition()));
+					pieceDoMove.put(b.getPiece().get(),b.getPiece().get().getPossibleMoves(chessBoard));
 			}
 		}
 		
@@ -155,7 +168,7 @@ public class LogicGame implements StrategyLogicGame{
 	
 	public int getCurrentTurn()
 	{		
-		return turn+1;
+		return turno+1;
 	}
 }
 

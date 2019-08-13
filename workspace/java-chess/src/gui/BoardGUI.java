@@ -206,7 +206,7 @@ public class BoardGUI extends JFrame
     	if (lastSelectedCell==null)
     	{
     		//se ho selezionato un pezzo ed è mio
-    		if (matchManager.getBoard().getCellMatrix()[x][y].getPiece().isPresent() && matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getOwner()!=matchManager.getGameLogic().getCurrentPlayerColor())
+    		if (matchManager.getBoard().getCellMatrix()[x][y].getPiece().isPresent() && matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getOwner()==matchManager.getGameLogic().getCurrentPlayerColor())
     		{
         		lastSelectedCell=new BoardPosition(x,y);
         		celle[x][y].setBackground(Color.RED);
@@ -277,7 +277,7 @@ public class BoardGUI extends JFrame
 				} catch (Exception e) {
 					e.printStackTrace();
 				}*/
-    			matchManager.getGameLogic().DoMove(lastSelectedCell, new BoardPosition(x,y));
+    			matchManager.getGameLogic().DoMove(lastSelectedCell, new BoardPosition(x,y),false);
     			matchManager.getGameLogic().changeRounders();
     			/*
     		}
