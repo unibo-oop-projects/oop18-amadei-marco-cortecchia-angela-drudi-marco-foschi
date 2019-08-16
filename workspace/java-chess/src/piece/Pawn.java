@@ -67,5 +67,5 @@ public class Pawn extends AbstractPiece{
 	@Override
 	public String toString() {
 		return "p";
-	}
+	} 
 }
