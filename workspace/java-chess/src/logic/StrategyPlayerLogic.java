@@ -11,11 +11,11 @@ public interface StrategyPlayerLogic {
 	
 	
 	
-	boolean chess(PlayerColor myColor);//se sono sotto scacco
+	boolean chess(ArrayList<ArrayList<Cell>> boardCopy,PlayerColor myColor);//se sono sotto scacco
 	
-	boolean overBoard(BoardPosition myPosition,BoardPosition nextPosition);/*se con la mossa che voglio fare vado fuori scacchiera*/
+	boolean overBoard(BoardPosition myPosition,BoardPosition nextPosition);//se la mossa che voglio fare vado fuori scacchiera/
 	
-	boolean myTurn(Cell myCell);// controllo se è il mio turno
+	boolean myTurn(Cell myCell);// controllo se Ã¨ il mio turno
 	
 	//controllo se sposto sposto questo pezzo sono sotto scacco
 	boolean ifImoveIamInCheck(BoardPosition myPosition);
