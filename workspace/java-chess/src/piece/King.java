@@ -9,12 +9,15 @@ import player.PlayerColor;
 
 public class King extends AbstractPiece{
 
+	private boolean isFirst;
+	
 	public King() {
 		super();
 	}
 	
 	public King(PlayerColor owner, BoardPosition position) {
 		super(owner, position);
+		this.isFirst = true;
 	}
 
 	@Override
@@ -47,5 +50,13 @@ public class King extends AbstractPiece{
 	@Override
 	public String toString() {
 		return "k";
+	}
+	
+	public boolean getIsFirst() {
+		return this.isFirst;
+	}
+	
+	public void markIsFirst() {
+		this.isFirst = false;
 	}
 }

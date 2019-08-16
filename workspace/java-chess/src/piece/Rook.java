@@ -9,12 +9,15 @@ import player.PlayerColor;
 
 public class Rook extends AbstractPiece{
 
+	private boolean isFirst;
+
 	public Rook() {
 		super();
 	}
 	
 	public Rook(PlayerColor owner, BoardPosition position) {
 		super(owner, position);
+		this.isFirst = true;
 	}
 
 	@Override
@@ -101,5 +104,14 @@ public class Rook extends AbstractPiece{
 	@Override
 	public String toString() {
 		return "r";
+	}
+	
+
+	public boolean getIsFirst() {
+		return this.isFirst;
+	}
+	
+	public void markIsFirst() {
+		this.isFirst = false;
 	}
 }
