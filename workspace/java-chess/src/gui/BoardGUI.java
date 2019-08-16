@@ -277,7 +277,7 @@ public class BoardGUI extends JFrame
 				} catch (Exception e) {
 					e.printStackTrace();
 				}*/
-    			matchManager.getGameLogic().DoMove(lastSelectedCell, new BoardPosition(x,y),false);
+    			matchManager.getGameLogic().DoMove(lastSelectedCell, new BoardPosition(x,y),true);
     			//matchManager.getGameLogic().changeRounders();
     			/*
     		}

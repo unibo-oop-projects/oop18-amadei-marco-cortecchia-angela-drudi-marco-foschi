@@ -102,6 +102,7 @@ public class LogicGame implements StrategyLogicGame{
 	
 	public void setChessBoard(StandardBoard chessBoard) {
 		 this.chessBoard=chessBoard;
+			updateListDoMove();
 	}
 	
 	

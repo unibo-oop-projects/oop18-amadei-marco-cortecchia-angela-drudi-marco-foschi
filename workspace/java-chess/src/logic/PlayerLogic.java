@@ -1,8 +1,6 @@
 package logic;
 
-import java.awt.List;
-import java.util.ArrayList;
-import java.util.Optional;
+import java.util.*;
 
 import board.BoardPosition;
 import piece.Cell;
@@ -69,14 +67,14 @@ public class PlayerLogic implements StrategyPlayerLogic{
 	 */
 	//se sono sotto scacco faccio un controllo se sposto il mio pezzo nella nuava posizione lo sono ancora
 	public boolean check(BoardPosition myPosition,BoardPosition nextPosition,PlayerColor myColor) {
-		
-		ArrayList<ArrayList<Cell>>secondBoard=gameLogic.chessBoard.getBoardState();
+		return false;
+		/*ArrayList<ArrayList<Cell>>board= gameLogic.chessBoard.getBoardState();
 		//faccio lo spostamento senza guardare se ci possono essere errori
 		searchCell(gameLogic.chessBoard.getBoardState(),nextPosition).setPiece(searchCell(gameLogic.chessBoard.getBoardState(),myPosition).getPiece());
 		boolean a=chess(myColor);
 		
 		//gameLogic.chessBoard.setBoard(secondBoard);
-		return a;
+		return a;*/
 	}
 	
 	//mi ritorna la posizione del re del colore che voglio 
@@ -162,7 +160,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 ArrayList<ArrayList<Cell>> newChessBoard=gameLogic.chessBoard.getBoardState();//utilizzo una chessboard secondaria ogni volta come supporot
 		 
 		 //controllo se sono accettabili i valori presi
-		 if(!overBoard(myPosition,nextPosition)) {
+		 if(checkCanMoveThere && !overBoard(myPosition,nextPosition)) {
 			 System.out.println("Out of bounds!");
 			 return false;
 		 }
@@ -192,9 +190,22 @@ public class PlayerLogic implements StrategyPlayerLogic{
 			 * Se in partita provi a muovere un cavallo ad esempio finirà in questo caso senza una valida ragione.
 			 * Ora ovviamente viene chiamata con checkcanMove = false, quindi la salta a priori
 			 */
-		 if(checkCanMoveThere && !selectedCell.getPiece().get().getPossibleMoves(gameLogic.chessBoard).contains(nextPosition)) {
-			 System.out.println("non posso fare questa mossa con questo pezzo: "+selectedCell.getPiece().get().getPossibleMoves(gameLogic.chessBoard)+" contains "+nextPosition);
-			 return false;
+		 if (checkCanMoveThere)
+		 {
+			 List<BoardPosition> possibleMoves=selectedCell.getPiece().get().getPossibleMoves(gameLogic.chessBoard);
+			 boolean isInsideList=false;
+			 for (int i =0; i<possibleMoves.size();i++)
+			 {
+				 if (possibleMoves.get(i).getX()==nextPosition.getX() && possibleMoves.get(i).getY()==nextPosition.getY())
+				 {
+					 isInsideList=true;
+					 break;
+				 }
+			 }
+			 if(!isInsideList) {
+				 System.out.println("non posso fare questa mossa con questo pezzo: "+selectedCell.getPiece().get().getPossibleMoves(gameLogic.chessBoard)+" contains "+nextPosition);
+				 return false;
+			 }
 		 }
 		 
 		 //controllo se sono in scacco o se muovendo quel pezzo sarei ancora in scacco 
@@ -202,10 +213,10 @@ public class PlayerLogic implements StrategyPlayerLogic{
 			 * 'check' non è un nome ideale per un metodo
 			 * Ho commentato sta funzione sotto tanto mi auguro che "getpossibleMoves" non mi dia le mosse che contengono scacco!
 			 */
-		 /*if(check(myPosition,nextPosition,searchCell(newChessBoard,myPosition).getPiece().get().getOwner())) {
+		 if(checkCanMoveThere &&  check(myPosition,nextPosition,searchCell(newChessBoard,myPosition).getPiece().get().getOwner())) {
 			 System.out.println("Non posso muovermi qui");
 			 return false;
-		 }*/
+		 }
 		 //controllo se non Ã¨ ccupato da un mio pezzo
 
 			/*
