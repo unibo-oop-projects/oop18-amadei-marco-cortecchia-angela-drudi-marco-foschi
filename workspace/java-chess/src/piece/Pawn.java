@@ -22,6 +22,8 @@ public class Pawn extends AbstractPiece{
 		List<BoardPosition> possibleMoves = new ArrayList<>();
 		if(this.owner.equals(PlayerColor.BLACK))
 		{
+			if(this.position.getX() == 6)
+				possibleMoves.add(new BoardPosition(position.getX()-2, position.getY()));
 			if(new BoardPosition(position.getX()-1, position.getY()).isValidClassicBoardPositions() && !board.getPieceColorAtPosition(new BoardPosition(position.getX()-1, position.getY())).isPresent())
 				possibleMoves.add(new BoardPosition(position.getX()-1, position.getY()));
 			if(new BoardPosition(position.getX()-1, position.getY()+1).isValidClassicBoardPositions() && board.getPieceColorAtPosition(new BoardPosition(position.getX()-1, position.getY()+1)).isPresent()) {
@@ -35,6 +37,8 @@ public class Pawn extends AbstractPiece{
 		}
 		else
 		{
+			if(this.position.getX() == 1)
+				possibleMoves.add(new BoardPosition(position.getX()+2, position.getY()));
 			if(new BoardPosition(position.getX()+1, position.getY()).isValidClassicBoardPositions() && !board.getPieceColorAtPosition(new BoardPosition(position.getX()+1, position.getY())).isPresent())
 				possibleMoves.add(new BoardPosition(position.getX()+1, position.getY()));
 			if(new BoardPosition(position.getX()+1, position.getY()+1).isValidClassicBoardPositions() && board.getPieceColorAtPosition(new BoardPosition(position.getX()+1, position.getY()+1)).isPresent()) {
