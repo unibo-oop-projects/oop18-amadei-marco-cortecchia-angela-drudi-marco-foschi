@@ -2,6 +2,7 @@ package piece;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import board.BoardPosition;
 import board.GenericBoard;
@@ -34,6 +35,12 @@ public class King extends AbstractPiece{
 		possibleMoves = possibleMoves.stream().filter(x -> x.isValidClassicBoardPositions())
 							  .filter(x -> !board.getPieceColorAtPosition(x).isPresent() || !board.getPieceColorAtPosition(x).get().equals(this.owner))
 							  .collect(Collectors.toList());
+		
+		if(this.canLongCastle(board))
+			possibleMoves.add(new BoardPosition(position.getX(), position.getY()+2));
+		if(this.canShortCastle(board))
+			possibleMoves.add(new BoardPosition(position.getX(), position.getY()-2));
+		
 		return possibleMoves;
 	}
 
@@ -58,5 +65,44 @@ public class King extends AbstractPiece{
 	
 	public void markIsFirst() {
 		this.isFirst = false;
+	}
+	
+	private boolean canLongCastle(GenericBoard board) {
+		
+		Optional<Piece> rook;
+		rook = board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()+3));
+		
+		if(rook.isPresent()) {
+			if(rook.get() instanceof Rook) {
+				if(((Rook) rook.get()).getIsFirst()){
+					if(this.isFirst) {
+						if(!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()+1)).isPresent() && 
+								!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()+2)).isPresent())
+							return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+	
+	private boolean canShortCastle(GenericBoard board) {
+		
+		Optional<Piece> rook;
+		rook = board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()-4));
+		
+		if(rook.isPresent()) {
+			if(rook.get() instanceof Rook) {
+				if(((Rook) rook.get()).getIsFirst()){
+					if(this.isFirst) {
+						if(!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()-1)).isPresent() && 
+								!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()-2)).isPresent() && 
+								!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()-3)).isPresent())
+							return true;
+					}
+				}
+			}
+		}
+		return false;
 	}
 }
