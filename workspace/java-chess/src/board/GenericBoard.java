@@ -404,6 +404,33 @@ public class GenericBoard implements Board{
 		
 		return pieces;
 	}
+
+	
+	
+	private String getStringification4v4() {
+		String stringification = "";
+		for(ArrayList<Cell> r : this.boardState) {
+			for(Cell c : r) {
+				String pieceString = null;
+				if(c.getPiece().isEmpty()) {
+					pieceString = "--";
+				}
+				else {
+					String l = c.getPiece().get().toString().toUpperCase() ;
+					int n = c.getPiece().get().getOwner().getNum();
+					pieceString= l+String.valueOf(n);
+				}
+				stringification = stringification.concat(pieceString);
+			}
+			stringification = stringification.concat("/");
+		}
+		return stringification;
+	}
+	
+	public ArrayList<ArrayList<Cell>> copyStateByValue() throws Exception {
+		return BoardSchema.buildBoard(this.getStringification4v4());
+	}
+	
 	
 
 	//#############
@@ -425,6 +452,8 @@ public class GenericBoard implements Board{
 		this.boardState = newChessBoard;
 		this.setColumnsAndRows();
 	}
+	
+
 
 
 
