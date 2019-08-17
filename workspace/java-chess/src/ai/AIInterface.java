@@ -1,6 +1,10 @@
 package ai;
 
+import java.lang.reflect.InvocationTargetException;
 import java.net.MalformedURLException;
+
+import javax.swing.SwingUtilities;
+import javax.swing.SwingWorker;
 
 import ai.enums.Option;
 import ai.enums.Query;
@@ -12,7 +16,9 @@ import board.GenericBoard;
 import player.PlayerColor;
 import settings.MatchSettings.Difficulty;
 
+
 public class AIInterface {
+
 	
 	/**
 	 * 
@@ -41,6 +47,10 @@ public class AIInterface {
 			BoardPosition behindCaptureEnPassant,
 			int numberOfMoves) throws StockfishInitException, MalformedURLException, InterruptedException{
 		
+
+		AIThinkingFrame aitf = new AIThinkingFrame();
+		aitf.showDelayAndDestroyARandomGifThread(3).start();
+		
 		String boardToString = board.stringifyStateForAI1v1(
 				color,
 				whiteCanShortCastle, whiteCanLongCastle, 
@@ -62,13 +72,19 @@ public class AIInterface {
 		        .setOption(Option.Skill_Level, aIskill) // Stockfish skill level 0-20
 		        .setVariant(Variant.BMI2)
 		        .build();
-		
 		Query query = new Query.Builder(QueryType.Best_Move)
-		        .setFen(boardToString).setDepth(13)
+		        .setFen(boardToString).setDepth(6)
 		        .build();
 		
-		AIThinkingFrame aitf = new AIThinkingFrame();
-		aitf.showDelayAndDestroyARandomGif(3);
+		
+		
+
+
+
+		
+		
+		
+
 		
 		return StockfishClient.convertStringToMove(client.thinkOfAMove(query));
 	}

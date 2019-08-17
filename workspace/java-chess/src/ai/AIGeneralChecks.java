@@ -2,6 +2,7 @@ package ai;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.net.MalformedURLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -27,7 +28,7 @@ class AIGeneralChecks {
 	@Test
 	void testInitialPosition() throws InterruptedException, StockfishInitException {
 		StockfishClient client = new StockfishClient.Builder()
-		        .setPath("workspace/java-chess/src/ai/engine/")
+		        .setPath("src\\ai\\engine\\")
 		        .setOption(Option.Skill_Level, 3) // Stockfish skill level 0-20
 		        .setVariant(Variant.BMI2)
 		        .build();
@@ -59,7 +60,7 @@ class AIGeneralChecks {
 	@Test
 	void testConversionToPosition() throws InterruptedException, StockfishInitException {
 		StockfishClient client = new StockfishClient.Builder()
-		        .setPath("workspace/java-chess/src/ai/engine/")
+		        .setPath("src\\ai\\engine\\")
 		        .setOption(Option.Skill_Level, 3) // Stockfish skill level 0-20
 		        .setVariant(Variant.BMI2)
 		        .build();
@@ -72,8 +73,12 @@ class AIGeneralChecks {
 		Move move = StockfishClient.convertStringToMove(client.thinkOfAMove(query));
 		System.out.println(move.toString());
 		
-		
 	}
-	
+
+	@Test
+	void testThinkingFrame() throws MalformedURLException, InterruptedException {
+		AIThinkingFrame aitf = new AIThinkingFrame();
+		aitf.showDelayAndDestroyARandomGif(3);
+	}
 
 }

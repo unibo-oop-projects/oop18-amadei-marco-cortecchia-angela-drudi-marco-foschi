@@ -54,7 +54,19 @@ public class AIThinkingFrame extends JFrame {
 	}
 	
 
-	
+	public Thread showDelayAndDestroyARandomGifThread(int delay) throws InterruptedException, MalformedURLException {
+		return new Thread() {
+			public void run() {
+				try{
+					loadRandomGif();
+					mainPanel.add(gifComponent);
+					showDelayDestroy(delay);
+					mainPanel.remove(gifComponent);
+				}catch(Exception e) {}
+			}
+		};
+
+	}
 	public void showDelayAndDestroyARandomGif(int delay) throws InterruptedException, MalformedURLException {
 		loadRandomGif();
 		mainPanel.add(gifComponent);
