@@ -412,7 +412,7 @@ public class GenericBoard implements Board{
 		for(ArrayList<Cell> r : this.boardState) {
 			for(Cell c : r) {
 				String pieceString = null;
-				if(c.getPiece().isEmpty()) {
+				if(!c.getPiece().isPresent()) {
 					pieceString = "--";
 				}
 				else {

@@ -70,6 +70,9 @@ public class King extends AbstractPiece{
 	
 	public boolean canLongCastle(GenericBoard board) {
 
+		if(!new BoardPosition(this.position.getX(), this.position.getY()+3).isValidClassicBoardPositions())
+			return false;
+		
 		if (this.isFirst)
 		{
 			Optional<Piece> rook;
@@ -92,6 +95,9 @@ public class King extends AbstractPiece{
 	
 	public boolean canShortCastle(GenericBoard board) {
 
+		if(!new BoardPosition(this.position.getX(), this.position.getY()-4).isValidClassicBoardPositions())
+			return false;
+		
 		if (this.isFirst)
 		{
 			Optional<Piece> rook;
