@@ -67,8 +67,8 @@ public class AIInterface {
 		        .setFen(boardToString).setDepth(13)
 		        .build();
 		
-		/*AIThinkingFrame aitf = new AIThinkingFrame();
-		aitf.showDelayAndDestroyARandomGif(3);*/
+		AIThinkingFrame aitf = new AIThinkingFrame();
+		aitf.showDelayAndDestroyARandomGif(3);
 		
 		return StockfishClient.convertStringToMove(client.thinkOfAMove(query));
 	}

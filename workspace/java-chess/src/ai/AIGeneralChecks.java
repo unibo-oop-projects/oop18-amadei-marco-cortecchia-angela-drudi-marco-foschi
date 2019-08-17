@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import ai.StockfishClient;
 import ai.enums.*;
 import ai.exceptions.StockfishInitException;
+import gui.EndGameGUI;
 
 class AIGeneralChecks {
 
@@ -73,5 +74,6 @@ class AIGeneralChecks {
 		
 		
 	}
+	
 
 }

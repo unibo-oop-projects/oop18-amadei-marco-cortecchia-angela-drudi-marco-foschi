@@ -46,7 +46,7 @@ public class AIThinkingFrame extends JFrame {
 	}
 	
 	public AIThinkingFrame() {	
-        mainPanel.add(testo);
+        //mainPanel.add(testo);
                 
 		this.add(mainPanel);
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
