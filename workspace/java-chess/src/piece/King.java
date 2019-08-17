@@ -39,7 +39,7 @@ public class King extends AbstractPiece{
 
 		if (this.isFirst)
 		{
-			if(this.canLongCastle(board))
+			if(this.canLongCastle(board)) 
 				possibleMoves.add(new BoardPosition(position.getX(), position.getY()+2));
 			if(this.canShortCastle(board))
 				possibleMoves.add(new BoardPosition(position.getX(), position.getY()-2));
