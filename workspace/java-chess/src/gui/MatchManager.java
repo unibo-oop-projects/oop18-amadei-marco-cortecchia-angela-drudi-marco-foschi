@@ -16,20 +16,21 @@ public class MatchManager {
 	private LogicGame gameLogic;
 	String resourcesPath="standard";
 	GameTime timeSettings;
-	PlayerType players[];
+	public PlayerType players[];
+	public Difficulty difficulty;
 	
 	BoardGUI currentBoardGUI=null;
 	
 	public MatchManager(Difficulty diff,GameMode gameMode,String skinPath, GameTime timeSettings, PlayerType players[]) throws Exception
 	{
-		//override settings difficulty
+		difficulty=diff;
 		//set up stuff
 		this.resourcesPath=skinPath;
 		this.timeSettings=timeSettings;
 		this.players=players;
 		
 		//SCOMMENTA QUANDO PRONTA!!!!!!!!!!!!!!!!!!!!
-		gameLogic=new LogicGame(players.length);
+		gameLogic=new LogicGame(players.length,this);
 		gameLogic.setChessBoard(new StandardBoard());
 
 		currentBoardGUI=new BoardGUI(this);

@@ -37,13 +37,10 @@ public class King extends AbstractPiece{
 							  .collect(Collectors.toList());
 		
 
-		if (this.isFirst)
-		{
-			if(this.canLongCastle(board)) 
-				possibleMoves.add(new BoardPosition(position.getX(), position.getY()+2));
-			if(this.canShortCastle(board))
-				possibleMoves.add(new BoardPosition(position.getX(), position.getY()-2));
-		}
+		if(this.canLongCastle(board)) 
+			possibleMoves.add(new BoardPosition(position.getX(), position.getY()+2));
+		if(this.canShortCastle(board))
+			possibleMoves.add(new BoardPosition(position.getX(), position.getY()-2));
 		
 		return possibleMoves;
 	}
@@ -71,18 +68,21 @@ public class King extends AbstractPiece{
 		this.isFirst = false;
 	}
 	
-	private boolean canLongCastle(GenericBoard board) {
-		
-		Optional<Piece> rook;
-		rook = board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()+3));
-		
-		if(rook.isPresent()) {
-			if(rook.get() instanceof Rook) {
-				if(((Rook) rook.get()).getIsFirst()){
-					if(this.isFirst) {
-						if(!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()+1)).isPresent() && 
-								!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()+2)).isPresent())
-							return true;
+	public boolean canLongCastle(GenericBoard board) {
+
+		if (this.isFirst)
+		{
+			Optional<Piece> rook;
+			rook = board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()+3));
+			
+			if(rook.isPresent()) {
+				if(rook.get() instanceof Rook) {
+					if(((Rook) rook.get()).getIsFirst()){
+						if(this.isFirst) {
+							if(!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()+1)).isPresent() && 
+									!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()+2)).isPresent())
+								return true;
+						}
 					}
 				}
 			}
@@ -90,19 +90,22 @@ public class King extends AbstractPiece{
 		return false;
 	}
 	
-	private boolean canShortCastle(GenericBoard board) {
-		
-		Optional<Piece> rook;
-		rook = board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()-4));
-		
-		if(rook.isPresent()) {
-			if(rook.get() instanceof Rook) {
-				if(((Rook) rook.get()).getIsFirst()){
-					if(this.isFirst) {
-						if(!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()-1)).isPresent() && 
-								!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()-2)).isPresent() && 
-								!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()-3)).isPresent())
-							return true;
+	public boolean canShortCastle(GenericBoard board) {
+
+		if (this.isFirst)
+		{
+			Optional<Piece> rook;
+			rook = board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()-4));
+			
+			if(rook.isPresent()) {
+				if(rook.get() instanceof Rook) {
+					if(((Rook) rook.get()).getIsFirst()){
+						if(this.isFirst) {
+							if(!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()-1)).isPresent() && 
+									!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()-2)).isPresent() && 
+									!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()-3)).isPresent())
+								return true;
+						}
 					}
 				}
 			}

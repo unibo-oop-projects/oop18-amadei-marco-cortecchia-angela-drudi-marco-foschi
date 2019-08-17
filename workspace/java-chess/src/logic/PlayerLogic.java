@@ -97,7 +97,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 	}
 	
 	//mi ritorna la posizione del re del colore che voglio 
-	private BoardPosition isKing(ArrayList<ArrayList<Cell>> boardCopy,PlayerColor myPlayerColor) {
+	public BoardPosition isKing(ArrayList<ArrayList<Cell>> boardCopy,PlayerColor myPlayerColor) {
 		for(ArrayList<Cell>a:boardCopy) {
 			
 			for(Cell b:a ) {
@@ -270,26 +270,20 @@ public class PlayerLogic implements StrategyPlayerLogic{
 					 {
 						 BoardPosition towerFrom=new BoardPosition(nextPosition.getX(),7);
 						 BoardPosition towerTo=new BoardPosition(nextPosition.getX(),5);
-						 searchCell(newChessBoard,towerTo).setPiece(searchCell(gameLogic.chessBoard.getBoardState(),towerFrom).getPiece());
-						 searchCell(newChessBoard,towerTo).getPiece().get().setPosition(towerTo);
-						 searchCell(newChessBoard,towerFrom).setPiece(Optional.empty());
+						 MovePiece(newChessBoard,towerFrom,towerTo);
 					 }
 					 else
 					 {
 						 BoardPosition towerFrom=new BoardPosition(nextPosition.getX(),0);
 						 BoardPosition towerTo=new BoardPosition(nextPosition.getX(),3);
-						 searchCell(newChessBoard,towerTo).setPiece(searchCell(gameLogic.chessBoard.getBoardState(),towerFrom).getPiece());
-						 searchCell(newChessBoard,towerTo).getPiece().get().setPosition(towerTo);
-						 searchCell(newChessBoard,towerFrom).setPiece(Optional.empty());
+						 MovePiece(newChessBoard,towerFrom,towerTo);
 					 }
 						 
 				 }
 			 }
 			 
 			 //campio posizione del pezzo --> movimento effettivo
-			 searchCell(newChessBoard,nextPosition).setPiece(searchCell(gameLogic.chessBoard.getBoardState(),myPosition).getPiece());
-			 searchCell(newChessBoard,nextPosition).getPiece().get().setPosition(nextPosition);
-			 searchCell(newChessBoard,myPosition).setPiece(Optional.empty());
+			 MovePiece(newChessBoard,myPosition,nextPosition);
 			 
 			 Piece pezzoMosso = gameLogic.chessBoard.getPieceAt(nextPosition).get();
 			 if (pezzoMosso instanceof Rook)
@@ -314,6 +308,13 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 }
 		 return false;//non posso fare lo spostamento		
 		 
+	 }
+	 
+	 void MovePiece(ArrayList<ArrayList<Cell>> boardState,BoardPosition from, BoardPosition to)
+	 {
+		 searchCell(boardState,to).setPiece(searchCell(gameLogic.chessBoard.getBoardState(),from).getPiece());
+		 searchCell(boardState,to).getPiece().get().setPosition(to);
+		 searchCell(boardState,from).setPiece(Optional.empty());
 	 }
 
 }

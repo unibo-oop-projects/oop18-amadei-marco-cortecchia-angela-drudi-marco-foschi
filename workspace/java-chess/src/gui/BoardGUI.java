@@ -201,6 +201,12 @@ public class BoardGUI extends JFrame
     
     private void onCellPressed(BoardPosition bPosition)
     {
+    	if (!matchManager.getGameLogic().isPlayerTurn())
+    	{
+    		System.out.println("E' il turno della IA!");
+    		return;
+    	}
+    	
     	int x=bPosition.getX();
     	int y=bPosition.getY();
     	if (lastSelectedCell==null)
@@ -215,7 +221,6 @@ public class BoardGUI extends JFrame
         		List<BoardPosition> moves = matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getPossibleMoves(matchManager.getGameLogic().getChessBoard());
         		if (moves!=null)
         		{
-            		System.out.println("Mosse disponibili: "+moves.size());
             		for (int i=0; i<moves.size(); i++)
             		{
             			int xpos=moves.get(i).getX();
@@ -265,23 +270,9 @@ public class BoardGUI extends JFrame
         			return;
         		}
     		}
-    		
-    		System.out.println("METTERE CONTEGGIO MOSSE QUI");
-    		/*
-    		if (<mossa is OK>)
-    		{
-    			<sposta e se necessario mangia pedine>
-    			*/
-				/*try {
-					matchManager.getBoard().movePiece(lastSelectedCell, new BoardPosition(x,y));
-				} catch (Exception e) {
-					e.printStackTrace();
-				}*/
-    			matchManager.getGameLogic().DoMove(lastSelectedCell, new BoardPosition(x,y),true);
-    			//matchManager.getGameLogic().changeRounders();
-    			/*
-    		}
-    		*/
+
+			matchManager.getGameLogic().DoMove(lastSelectedCell, new BoardPosition(x,y),true);
+			
         	lastSelectedCell=null;
     		UpdateGUI();
     	}

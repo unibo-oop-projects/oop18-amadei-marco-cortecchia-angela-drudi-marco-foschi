@@ -1,5 +1,6 @@
 package logic;
 
+import java.net.MalformedURLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -8,8 +9,12 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+import ai.AIInterface;
+import ai.Move;
+import ai.exceptions.StockfishInitException;
 import board.BoardPosition;
 import board.StandardBoard;
+import gui.MatchManager;
 import piece.Bishop;
 import piece.Cell;
 import piece.CellImpl;
@@ -37,12 +42,13 @@ public class LogicGame implements StrategyLogicGame{
 	public StandardBoard chessBoard;//la mia scacchiera
 	
 	PlayerLogic logic;
+	MatchManager matchManager;
 	
 	public boolean gameEnded=false;
 	
 	
 	
-	public LogicGame(int numeroGiocatoriRichiesti) {
+	public LogicGame(int numeroGiocatoriRichiesti, MatchManager manager) {
 		
 		if (numeroGiocatoriRichiesti<=1) {
 			
@@ -52,7 +58,14 @@ public class LogicGame implements StrategyLogicGame{
 		}
 		this.numberplayer=numeroGiocatoriRichiesti;
 		logic=new PlayerLogic(this);
-		
+		this.matchManager=manager;
+
+		try {
+			StartTurn();
+		} catch (MalformedURLException | StockfishInitException | InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
 
 	@Override
@@ -110,15 +123,58 @@ public class LogicGame implements StrategyLogicGame{
 		}
 		return score;		
 	}
+	
+	
+	public boolean isPlayerTurn()
+	{
+		return playerTurn;
+	}
+	boolean playerTurn=false;
+	public void StartTurn() throws MalformedURLException, StockfishInitException, InterruptedException
+	{
+		playerTurn=false;
+		if (matchManager.players[getCurrentPlayer()].isAi)
+		{
+			AiDoMove();
+		}
+		else
+		{
+			playerTurn=true;
+			return;
+		}
+	}
+	
+	public void AiDoMove() throws MalformedURLException, StockfishInitException, InterruptedException
+	{
+		if(checkMate()) {
+			System.out.println("ha vinto il giocatore "+win().toString());
+			gameEnded=true;
+			return;
+		}
+		else{
+			BoardPosition whiteKingPosition= logic.isKing(chessBoard.getBoardState(), PlayerColor.WHITE);
+			BoardPosition blackKingPosition= logic.isKing(chessBoard.getBoardState(), PlayerColor.BLACK);
+			boolean blackCanShortCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(blackKingPosition).get()).canShortCastle(chessBoard):false;
+			boolean blackCanLongCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(blackKingPosition).get()).canLongCastle(chessBoard):false;
+			boolean whiteCanShortCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(whiteKingPosition).get()).canShortCastle(chessBoard):false;
+			boolean whiteCanLongCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(whiteKingPosition).get()).canLongCastle(chessBoard):false;
+			
+			AIInterface ai = new AIInterface();
+			Move move =ai.calculateMove(chessBoard,getCurrentPlayerColor(), matchManager.difficulty, whiteCanShortCastle, whiteCanLongCastle, blackCanShortCastle, blackCanLongCastle, null,turno);
+			
+			logic.MovePiece(chessBoard.getBoardState(),move.getFrom(),move.getTo());
+			//se tocca ancora alla IA richiama questa
 
-	/*
-	 * PROBLEMA:
-	 * Non è possibile testare la partita se drudi non finisce le sue cose
-	 * SOLUZIONE
-	 * introdotta variabile checkCanMoveThere, in modo che per test venga chiamato questo metodo con quella funzione settata per falza cosi
-	 * cosi che il tuo metodo eviti di controllare se è scacco e altre robe inutili se tanto non funziona nulla.
-	 * Quando tutto andrà, quando chiamerò questa funzione setterò checkcanMove a true, così funzionerà tutta
-	 */
+
+			changeRounders();
+			//dopo aver cambiato il turno aggiorno le possibili mosse di tutti i giocatori
+			pieceDoMove.clear();
+			updateListDoMove();
+
+			StartTurn();
+		}	
+	}
+
 	@Override
 	public void DoMove(BoardPosition myPosition, BoardPosition nextPosition, boolean checkCanMoveThere) {
 		boolean m=false;
@@ -132,10 +188,13 @@ public class LogicGame implements StrategyLogicGame{
 					m=logic.move(myPosition, nextPosition,checkCanMoveThere);
 					//se Ã¨ giusto mi cambia turno
 					if(m) {
+
 						changeRounders();
 						//dopo aver cambiato il turno aggiorno le possibili mosse di tutti i giocatori
 						pieceDoMove.clear();
 						updateListDoMove();
+						
+						StartTurn();
 					}
 				}						
 		} catch (Exception e) {
