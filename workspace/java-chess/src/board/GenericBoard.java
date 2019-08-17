@@ -428,7 +428,20 @@ public class GenericBoard implements Board{
 	}
 	
 	public ArrayList<ArrayList<Cell>> copyStateByValue() throws Exception {
-		return BoardSchema.buildBoard(this.getStringification4v4());
+		ArrayList<ArrayList<Cell>> copiedBoard = BoardSchema.buildBoard(this.getStringification4v4());
+		for (int i=0; i<copiedBoard.size(); i++)
+		{
+			for (int j=0; j< copiedBoard.get(i).size(); j++)
+			{
+				Cell oldCell=this.boardState.get(i).get(j);
+				Cell newCell=copiedBoard.get(i).get(j);
+				if (oldCell.getPiece().isPresent() && oldCell.getPiece().get() instanceof King  && !((King)oldCell.getPiece().get()).getIsFirst())
+				{
+					((King)newCell.getPiece().get()).markIsFirst();
+				}
+			}
+		}
+		return copiedBoard;
 	}
 	
 	

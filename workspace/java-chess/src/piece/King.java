@@ -36,10 +36,14 @@ public class King extends AbstractPiece{
 							  .filter(x -> !board.getPieceColorAtPosition(x).isPresent() || !board.getPieceColorAtPosition(x).get().equals(this.owner))
 							  .collect(Collectors.toList());
 		
-		if(this.canLongCastle(board))
-			possibleMoves.add(new BoardPosition(position.getX(), position.getY()+2));
-		if(this.canShortCastle(board))
-			possibleMoves.add(new BoardPosition(position.getX(), position.getY()-2));
+
+		if (this.isFirst)
+		{
+			if(this.canLongCastle(board))
+				possibleMoves.add(new BoardPosition(position.getX(), position.getY()+2));
+			if(this.canShortCastle(board))
+				possibleMoves.add(new BoardPosition(position.getX(), position.getY()-2));
+		}
 		
 		return possibleMoves;
 	}

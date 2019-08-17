@@ -3,6 +3,7 @@ package logic;
 import java.util.*;
 
 import board.BoardPosition;
+import board.GenericBoard;
 import piece.Cell;
 import piece.King;
 import piece.Piece;
@@ -41,7 +42,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 			for(Cell b:a ) {
 				if(b.getPiece().isPresent() && b.getPiece().get().getOwner()!=myColor)
 				{
-					List<BoardPosition> mosse=b.getPiece().get().getPossibleMoves(gameLogic.chessBoard);
+					List<BoardPosition> mosse=b.getPiece().get().getPossibleMoves(new GenericBoard(boardCopy));
 					for (int i=0; i<mosse.size();i++)
 					{
 						if (mosse.get(i).getX()==king.getX() && mosse.get(i).getY()==king.getY())
@@ -225,13 +226,10 @@ public class PlayerLogic implements StrategyPlayerLogic{
 			 }
 		 }
 		 
-		 //controllo se sono in scacco o se muovendo quel pezzo sarei ancora in scacco 
-			/*
-			 * 'check' non è un nome ideale per un metodo
-			 * Ho commentato sta funzione sotto tanto mi auguro che "getpossibleMoves" non mi dia le mosse che contengono scacco!
-			 */
+		 //check -> Dopo aver fatto quella mossa, sarei ancora in scacco?
 		 if(checkCanMoveThere &&  check(myPosition,nextPosition,searchCell(newChessBoard,myPosition).getPiece().get().getOwner())) {
-			 System.out.println("Non posso muovermi qui");
+			 System.out.println("Dopo questa mossa, il re sarebbe ancora in scacco!");
+			 //METTERE QUI MESSAGE BOX
 			 return false;
 		 }
 		 //controllo se non Ã¨ ccupato da un mio pezzo
