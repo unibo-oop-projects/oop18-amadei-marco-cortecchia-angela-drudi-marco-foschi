@@ -30,12 +30,10 @@ public class EndGameGUI extends JFrame{
 		playerScore =  new JTextArea("Punteggio: "+ String.valueOf(winnerPlayerScore));
 		nextOperationButton = new JButton(nextPhase? "Continua a giocare" : "Chiudi" );
 		nextOperationButton.addActionListener( evt -> {
-			if(((JButton)evt.getSource()).isSelected()) {
-				gui.OnEndGameGUIClosed();
-		    	setVisible(false);
-		    	Thread.currentThread().interrupt();
-			}
-			
+			System.out.println("gay");
+			gui.OnEndGameGUIClosed();
+	    	setVisible(false);
+	    	Thread.currentThread().interrupt();
 		} );
 		
 		mainPanel.add(new Box(1));

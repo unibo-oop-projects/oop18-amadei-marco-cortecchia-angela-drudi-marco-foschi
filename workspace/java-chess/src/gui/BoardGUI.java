@@ -48,7 +48,7 @@ public class BoardGUI extends JFrame
 	private static final long serialVersionUID = 1L;
     private JButton[][] celle;
     private JButton help=new JButton("Help");
-    private JButton close=new JButton("Close");
+    private JButton close=new JButton("Surrender");
     private JLabel turno = new JLabel("<html><font color='yellow'>Turno</font><font color='red'><br>Player 1");
     
     private BoardPosition lastSelectedCell=null;
@@ -63,7 +63,8 @@ public class BoardGUI extends JFrame
 
         //SETUP MAIN PANEL
         JPanel MainPanel = new JPanel(new GridBagLayout());
-        MainPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createEtchedBorder(), "<html><font color='white'>Singleplayer"));
+        String gameNum = "Match "+matchManager.getMatchNumberInfo();
+        MainPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createEtchedBorder(), "<html><font color='white'>"+gameNum));
         GridBagConstraints constraints = new GridBagConstraints();
         MainPanel.setOpaque(true);
         MainPanel.setBackground(Color.GRAY);
@@ -107,7 +108,7 @@ public class BoardGUI extends JFrame
         //close button
         close.setBackground(Color.WHITE);
         close.setForeground(Color.BLACK);
-        close.addActionListener(e -> {close();});
+        close.addActionListener(e -> {matchManager.onGameEnded(null, 0, 0);});
         constraints.gridx = maxI+1;
         constraints.gridy = maxJ/2;
         MainPanel.add(close,constraints);
@@ -130,7 +131,8 @@ public class BoardGUI extends JFrame
     
     public void UpdateGUI()
     {
-    	turno.setText("<html><font color='yellow'>"+Translations.getTranslation("turn")+"</font><font color='red'><br>"+matchManager.players[matchManager.getGameLogic().getCurrentPlayer()].nickname);
+    	String currentColor=matchManager.getGameLogic().getCurrentPlayerColor()==PlayerColor.BLACK?"<font color='black'>BLACK</font>":"<font color='white'>WHITE</font>";
+    	turno.setText("<html><font color='yellow'>"+Translations.getTranslation("turn")+"</font><font color='red'><br>"+matchManager.players[matchManager.getGameLogic().getCurrentPlayer()].nickname+"<br>"+currentColor);
 		Cell cells[][]=matchManager.getBoard().getCellMatrix();
         for (int i=0; i< maxI; i++)
         {
@@ -314,7 +316,7 @@ public class BoardGUI extends JFrame
     public void printEndedMatch(String winner, int score, boolean wasLastmatch)
     {
 		System.out.println("ha vinto "+winner);
-    	new EndGameGUI(winner, score, !wasLastmatch,this);
+    	new EndGameGUI(winner, score, !wasLastmatch,this).setVisible(true);;
     }
     public void OnEndGameGUIClosed()
     {

@@ -63,8 +63,16 @@ public class MatchManager {
     
     public void onGameEnded(PlayerColor winner, int score, int time)
     {
-    	//salva il nuovo record
-    	currentBoardGUI.printEndedMatch(players[winner.getNum()].nickname, score,currentMatch>=maxMatches);//apri la gui che mostra i risultati
+    	if (score>0)
+    	{
+        	//salva il nuovo record
+    	}
+    	currentBoardGUI.printEndedMatch(winner!=null?players[winner.getNum()].nickname:" - ", score,currentMatch>=maxMatches);//apri la gui che mostra i risultati
+    }
+    
+    public String getMatchNumberInfo()
+    {
+    	return "#"+currentMatch+"/"+maxMatches;
     }
     
     //chiamami quando vuoi passare alla prossima partita
