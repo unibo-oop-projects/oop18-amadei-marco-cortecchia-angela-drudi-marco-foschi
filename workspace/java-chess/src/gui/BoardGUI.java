@@ -315,7 +315,7 @@ public class BoardGUI extends JFrame
     //apro una  gui di scala dove mostro i risultati e se è ora di andare alla prossima partita (chiamando matchmanager.startNextMatch())
     public void printEndedMatch(String winner, int score, boolean wasLastmatch)
     {
-		System.out.println("ha vinto "+winner);
+		//System.out.println("ha vinto "+winner);
     	new EndGameGUI(winner, score, !wasLastmatch,this).setVisible(true);;
     }
     public void OnEndGameGUIClosed()
