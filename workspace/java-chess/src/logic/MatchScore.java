@@ -1,15 +1,13 @@
 package logic;
 
-import player.PlayerColor;
-
 public class MatchScore {
 
-	PlayerColor player1;
-	PlayerColor player2;
+	String player1;
+	String player2;
 	private final int score1;
 	private final int score2;
 	
-	public MatchScore(PlayerColor p1,int score1,PlayerColor p2,int score2) {
+	public MatchScore(String p1,int score1,String p2,int score2) {
 		this.player1=p1;
 		this.score1=score1;
 		this.player2=p2;

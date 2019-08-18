@@ -32,6 +32,7 @@ import javax.swing.border.LineBorder;
 import board.BoardPosition;
 import logic.MatchManager;
 //import player.PlayerColor;
+import logic.MatchScore;
 import piece.Cell;
 import piece.Piece;
 import player.PlayerColor;
@@ -108,7 +109,7 @@ public class BoardGUI extends JFrame
         //close button
         close.setBackground(Color.WHITE);
         close.setForeground(Color.BLACK);
-        close.addActionListener(e -> {matchManager.onGameEnded(null, 0, 0);});
+        close.addActionListener(e -> {matchManager.onGameEnded(null, new MatchScore(" - ", 0, " - ", 0), 0);});
         constraints.gridx = maxI+1;
         constraints.gridy = maxJ/2;
         MainPanel.add(close,constraints);

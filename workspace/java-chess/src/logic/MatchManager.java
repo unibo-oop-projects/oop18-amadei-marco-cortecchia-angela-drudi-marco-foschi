@@ -1,7 +1,5 @@
 package logic;
 
-import javax.swing.JSpinner;
-
 import board.StandardBoard;
 import gui.BoardGUI;
 import logic.LogicGame;
@@ -61,13 +59,24 @@ public class MatchManager {
 	}
 
     
-    public void onGameEnded(PlayerColor winner, int score, int time)
+    public void onGameEnded(PlayerColor winner, MatchScore score, int time)
     {
-    	if (score>0)
+    	if (score.finalScore1()>0 || score.finalScore2()>0)
     	{
         	//salva il nuovo record
     	}
-    	currentBoardGUI.printEndedMatch(winner!=null?players[winner.getNum()].nickname:" - ", score,currentMatch>=maxMatches);//apri la gui che mostra i risultati
+    	if (winner==null)
+    	{
+        	currentBoardGUI.printEndedMatch(" - ",0,currentMatch>=maxMatches);
+    	}
+    	else
+    	{
+    		if (score.finalScore1()>score.finalScore2())
+    	    	currentBoardGUI.printEndedMatch(score.player1, score.finalScore1(),currentMatch>=maxMatches);
+    		else
+    	    	currentBoardGUI.printEndedMatch(score.player2, score.finalScore2(),currentMatch>=maxMatches);
+    	}
+    	//apri la gui che mostra i risultati
     }
     
     public String getMatchNumberInfo()

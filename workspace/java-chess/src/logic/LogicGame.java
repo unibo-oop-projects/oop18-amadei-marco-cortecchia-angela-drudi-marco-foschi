@@ -107,7 +107,7 @@ public class LogicGame implements StrategyLogicGame{
 	//return the final result
 	private MatchScore getGameScore()
 	{
-		return new MatchScore(PlayerColor.BLACK, getScore(PlayerColor.BLACK), PlayerColor.WHITE, getScore(PlayerColor.WHITE));
+		return new MatchScore(matchManager.players[0].nickname, getScore(PlayerColor.values()[0]), matchManager.players[1].nickname, getScore(PlayerColor.values()[1]));
 		
 	}
 	private int getGameTime()
