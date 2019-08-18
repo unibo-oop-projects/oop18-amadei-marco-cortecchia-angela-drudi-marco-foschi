@@ -1,43 +1,59 @@
 package Sound;
+import java.io.File; 
+import java.io.IOException; 
+import java.util.Scanner; 
+  
+import javax.sound.sampled.AudioInputStream; 
+import javax.sound.sampled.AudioSystem; 
+import javax.sound.sampled.Clip; 
+import javax.sound.sampled.LineUnavailableException; 
+import javax.sound.sampled.UnsupportedAudioFileException; 
 
-import javafx.scene.media.AudioClip;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 
-import java.applet.Applet;
-import java.net.URL;
 
 public class Audio  {
 
-	private double volum;
-	String path;
-	private MediaPlayer media;
 	
-	public Audio(double volum,String path) {
-		this.volum=volum;
+	String path;
+	
+	Clip clip; 
+    
+    // current status of clip 
+    String status;       
+    AudioInputStream audioInputStream; 
+
+	
+	public Audio(String path) throws UnsupportedAudioFileException, IOException, LineUnavailableException 
+	{
+		
 		this.path=path;
 		
-	}
-	
-	//per far partire il suono di un tasto
-	//es movimento pedina o clic di un bottone
-	public void playSound() {
-		new AudioClip(path).play(volum);
-	}
-	
-	//fa partire la musica 
-	public void musicPlay() {
-		media=new MediaPlayer(new Media(path));
-		media.setCycleCount(media.INDEFINITE);// ho scelto io, ma si piò cambiare, la mette all'infinito.
-		media.setVolume(volum);
-		media.play();
-		
-	}
-	//stoppa la musica
-	public void musicStop() {
-		media.stop();
+		//create an AudioStream
+		audioInputStream = AudioSystem.getAudioInputStream(new File(path).getAbsoluteFile());
+		// create clip reference 
+        clip = AudioSystem.getClip();          
+        // open audioInputStream to the clip 
+        clip.open(audioInputStream);           
+        clip.loop(Clip.LOOP_CONTINUOUSLY);
 	}
 	
 	
+	 // Method to play the audio 
+    public void play()  
+    { 
+        //start the clip 
+        clip.start(); 
+          
+        status = "play"; 
+    } 
+	
+    public void stop() throws UnsupportedAudioFileException,IOException, LineUnavailableException  
+    { 
+        
+        clip.stop(); 
+        clip.close(); 
+    } 
+    
+    
 	
 }
