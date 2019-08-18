@@ -84,7 +84,7 @@ public class LogicGame implements StrategyLogicGame{
 	//se non ci sono pezzi che posso muovere del mio colore vuol dire che ho perso
 	@Override
 	public boolean checkMate() {
-		
+		 
 		for(Piece a: pieceDoMove.keySet()) {
 			if(a.getOwner()==getCurrentPlayerColor())
 				return false;
