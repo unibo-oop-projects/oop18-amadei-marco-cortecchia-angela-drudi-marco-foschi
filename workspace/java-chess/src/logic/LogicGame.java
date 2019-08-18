@@ -72,20 +72,20 @@ public class LogicGame implements StrategyLogicGame{
 			return PlayerColor.WHITE;
 					
 	}
-	//se è in scacco e nessuna mossa possibile lo libera dallo scacco, è scacco matto
+	//se ï¿½ in scacco e nessuna mossa possibile lo libera dallo scacco, ï¿½ scacco matto
 	@Override
 	public boolean checkMate(){
 		if (chessBoard==null) 
 			return false;
 		try {
-			if (!logic.chess(chessBoard.copyStateByValue(), getCurrentPlayerColor()))//se non è in scacco allora non è in scacco matto
+			if (!logic.chess(chessBoard.copyStateByValue(), getCurrentPlayerColor()))//se non ï¿½ in scacco allora non ï¿½ in scacco matto
 				return false;
 
 			ArrayList<ArrayList<Cell>> boardCopy= chessBoard.copyStateByValue();
 			for(ArrayList<Cell>a:boardCopy) {
 				for(Cell b:a ) //per ogni cella
 				{
-					if(b.getPiece().isPresent() && b.getPiece().get().getOwner()==getCurrentPlayerColor())//se cè una pedina ed è del giocatore a cui tocca
+					if(b.getPiece().isPresent() && b.getPiece().get().getOwner()==getCurrentPlayerColor())//se cï¿½ una pedina ed ï¿½ del giocatore a cui tocca
 					{
 						for (BoardPosition pos: b.getPiece().get().getPossibleMoves(new GenericBoard(boardCopy)))//per ogni mossa possibile della pedina esaminata
 						{
@@ -104,9 +104,11 @@ public class LogicGame implements StrategyLogicGame{
 
 	}
 	
-	private int getGameScore()
+	//return the final result
+	private MatchScore getGameScore()
 	{
-		return 0;
+		return new MatchScore(PlayerColor.BLACK, getScore(PlayerColor.BLACK), PlayerColor.WHITE, getScore(PlayerColor.WHITE));
+		
 	}
 	private int getGameTime()
 	{
@@ -149,7 +151,7 @@ public class LogicGame implements StrategyLogicGame{
 	public int getScore(PlayerColor color) {// non ho la classe pezzo
 		int score=0;
 		for(Piece a:eat) {
-			if(a.getOwner()==color)
+			if(a.getOwner()!=color)
 				score=score+a.getScore();
 		}
 		return score;		
