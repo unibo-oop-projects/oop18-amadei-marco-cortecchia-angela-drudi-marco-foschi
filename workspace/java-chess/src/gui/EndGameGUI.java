@@ -23,14 +23,17 @@ public class EndGameGUI extends JFrame{
 	 * @param winnerPlayerName
 	 * @param winnerPlayerScore
 	 * @param nextPhase true if you want to propose other chess games, false if gonna close
+	 * @param gui the current chessboard gui
 	 */
-	public EndGameGUI(String winnerPlayerName, int winnerPlayerScore, boolean nextPhase ) {
+	public EndGameGUI(String winnerPlayerName, int winnerPlayerScore, boolean nextPhase ,BoardGUI gui) {
 		playerName = new JTextArea("Vincitore: "+winnerPlayerName);
 		playerScore =  new JTextArea("Punteggio: "+ String.valueOf(winnerPlayerScore));
 		nextOperationButton = new JButton(nextPhase? "Continua a giocare" : "Chiudi" );
 		nextOperationButton.addActionListener( evt -> {
 			if(((JButton)evt.getSource()).isSelected()) {
-				/**per il buon marco amadei**/
+				gui.OnEndGameGUIClosed();
+		    	setVisible(false);
+		    	Thread.currentThread().interrupt();
 			}
 			
 		} );

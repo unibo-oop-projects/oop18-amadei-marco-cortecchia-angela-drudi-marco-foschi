@@ -250,9 +250,10 @@ public class NewGameConfigGUI extends JFrame
     	Difficulty diff=Difficulty.values()[difficultyDD.getSelectedIndex()];
     	GameMode gmode=GameMode.values()[gameModeDD.getSelectedIndex()];
     	GameTime gtime=GameTime.values()[timeDD.getSelectedIndex()];
+    	int numOfMatches=(int)matchNumber.getValue();
     	String skinDirectory=MatchSettings.getSkinFolders()[skinsDD.getSelectedIndex()].getName();
 
-    	new MatchManager(diff,gmode,skinDirectory, gtime,players);
+    	new MatchManager(diff,gmode,skinDirectory, gtime,players,numOfMatches);
     	Close();
     }
     

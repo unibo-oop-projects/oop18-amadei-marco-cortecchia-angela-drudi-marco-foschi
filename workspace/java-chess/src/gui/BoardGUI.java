@@ -152,7 +152,6 @@ public class BoardGUI extends JFrame
     private void close()
     {
     	setVisible(false);
-    	System.out.println("Termina partita");
     	Thread.currentThread().interrupt();
     }
     
@@ -312,8 +311,14 @@ public class BoardGUI extends JFrame
     }
     
     //apro una  gui di scala dove mostro i risultati e se è ora di andare alla prossima partita (chiamando matchmanager.startNextMatch())
-    public void printEndedMatch(PlayerColor winner, int score)
+    public void printEndedMatch(String winner, int score, boolean wasLastmatch)
     {
+		System.out.println("ha vinto "+winner);
+    	new EndGameGUI(winner, score, !wasLastmatch,this);
+    }
+    public void OnEndGameGUIClosed()
+    {
+    	matchManager.NextMatch();
     	close();
     }
 }

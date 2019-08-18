@@ -119,7 +119,6 @@ public class LogicGame implements StrategyLogicGame{
 		if (!gameEnded)
 		{
 			gameEnded=true;
-			System.out.println("ha vinto il giocatore "+winner.toString());
 			matchManager.onGameEnded(winner, getGameScore(), getGameTime());
 		}
 	}

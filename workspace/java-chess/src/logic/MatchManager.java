@@ -1,5 +1,7 @@
 package logic;
 
+import javax.swing.JSpinner;
+
 import board.StandardBoard;
 import gui.BoardGUI;
 import logic.LogicGame;
@@ -17,19 +19,30 @@ public class MatchManager {
 	public PlayerType players[];
 	public Difficulty difficulty;
 	
-	public MatchManager(Difficulty diff,GameMode gameMode,String skinPath, GameTime timeSettings, PlayerType players[]) throws Exception
+	int maxMatches=1;
+	int currentMatch=0;
+	
+	public MatchManager(Difficulty diff,GameMode gameMode,String skinPath, GameTime timeSettings, PlayerType players[], int matchNumber) throws Exception
 	{
 		difficulty=diff;
 		//set up stuff
 		this.resourcesPath=skinPath;
 		this.timeSettings=timeSettings;
 		this.players=players;
-		
-		//SCOMMENTA QUANDO PRONTA!!!!!!!!!!!!!!!!!!!!
-		gameLogic=new LogicGame(players.length,this);
-		gameLogic.setChessBoard(new StandardBoard());
+		this.maxMatches=matchNumber;
+		if (this.maxMatches<=0)
+		{
+			this.maxMatches=1;
+			System.out.println("WARNING: You cant make less then 1 match!");
+		}
+		else if (this.maxMatches>10)
+		{
+			this.maxMatches=10;
+			System.out.println("WARNING: You cant make more then 10 matches!");
+		}
+		this.currentMatch=0;
 
-		currentBoardGUI=new BoardGUI(this);
+		NextMatch();//inizia con la prima partita
 	}
 	
 	public BoardGUI getCurrentBoardGUI()
@@ -42,12 +55,6 @@ public class MatchManager {
 		return gameLogic.getChessBoard();
 	}
 	
-	//Chiamata quando è finito il match
-	public void NextMatch()
-	{
-		
-	}
-	
 	public LogicGame getGameLogic()
 	{
 		return gameLogic;
@@ -57,12 +64,28 @@ public class MatchManager {
     public void onGameEnded(PlayerColor winner, int score, int time)
     {
     	//salva il nuovo record
-    	currentBoardGUI.printEndedMatch(winner, score);//apri la gui che mostra i risultati
+    	currentBoardGUI.printEndedMatch(players[winner.getNum()].nickname, score,currentMatch>=maxMatches);//apri la gui che mostra i risultati
     }
     
     //chiamami quando vuoi passare alla prossima partita
-    public void startNextMatch()
+    public void NextMatch()
     {
-    	
+    	currentMatch++;
+    	if (currentMatch>maxMatches)
+    	{
+    		System.out.println("Era l'ultima partita!");
+    		//era l'ultima partita
+    	}
+    	else
+    	{
+    		gameLogic=new LogicGame(players.length,this);
+    		try {
+				gameLogic.setChessBoard(new StandardBoard());
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+
+    		currentBoardGUI=new BoardGUI(this);
+    	}
     }
 }
