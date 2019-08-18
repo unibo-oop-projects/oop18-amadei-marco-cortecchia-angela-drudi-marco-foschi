@@ -14,12 +14,8 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 public class Audio  {
 
 	
-	String path;
-	
-	Clip clip; 
-    
-    // current status of clip 
-    String status;       
+	String path;	
+	Clip clip;        
     AudioInputStream audioInputStream; 
 
 	
@@ -44,7 +40,7 @@ public class Audio  {
         //start the clip 
         clip.start(); 
           
-        status = "play"; 
+        
     } 
 	
     public void stop() throws UnsupportedAudioFileException,IOException, LineUnavailableException  
