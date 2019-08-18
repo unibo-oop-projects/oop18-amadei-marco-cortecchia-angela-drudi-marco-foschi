@@ -9,15 +9,12 @@ package gui;
  */
 
 import java.awt.Color;
-import java.util.ArrayList;
 import java.util.List;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.Image;
 import java.awt.Insets;
-import java.awt.Window;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -138,7 +135,7 @@ public class BoardGUI extends JFrame
         {
         	for (int j=0; j<maxJ; j++)//crea in base a comè la scacchiera e a quali pezzi ci sono
         	{
-        		Optional cell=cells[i][j].getPiece();
+        		Optional<Piece> cell=cells[i][j].getPiece();
         		if (cell.isPresent())
         		{
         			Piece piece=(Piece) cell.get();
@@ -253,7 +250,6 @@ public class BoardGUI extends JFrame
     		List<BoardPosition> moves = matchManager.getBoard().getCellMatrix()[lastSelectedCell.getX()][lastSelectedCell.getY()].getPiece().get().getPossibleMoves(matchManager.getGameLogic().getChessBoard());
     		if (moves!=null)
     		{
-        		System.out.println("Mosse disponibili: "+moves.size());
         		for (int i=0; i<moves.size(); i++)
         		{
         			if (moves.get(i).getX()== x && moves.get(i).getY()==y)

@@ -1,25 +1,20 @@
 package gui;
 
-import java.util.ArrayList;
-
 import board.StandardBoard;
 import gui.BoardGUI;
 import logic.LogicGame;
 import logic.PlayerType;
-import piece.Cell;
-import piece.Piece;
 import settings.MatchSettings.Difficulty;
 import settings.MatchSettings.GameMode;
 import settings.MatchSettings.GameTime;
 
 public class MatchManager {
 	private LogicGame gameLogic;
+	private BoardGUI currentBoardGUI;
 	String resourcesPath="standard";
 	GameTime timeSettings;
 	public PlayerType players[];
 	public Difficulty difficulty;
-	
-	BoardGUI currentBoardGUI=null;
 	
 	public MatchManager(Difficulty diff,GameMode gameMode,String skinPath, GameTime timeSettings, PlayerType players[]) throws Exception
 	{
@@ -34,6 +29,11 @@ public class MatchManager {
 		gameLogic.setChessBoard(new StandardBoard());
 
 		currentBoardGUI=new BoardGUI(this);
+	}
+	
+	public BoardGUI getCurrentBoardGUI()
+	{
+		return currentBoardGUI;
 	}
 	
 	public StandardBoard getBoard()

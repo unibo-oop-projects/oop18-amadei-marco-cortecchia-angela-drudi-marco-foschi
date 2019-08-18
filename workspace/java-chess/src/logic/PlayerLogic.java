@@ -9,6 +9,7 @@ import piece.King;
 import piece.Piece;
 import piece.Rook;
 import player.PlayerColor;
+import settings.MatchSettings;
 
 public class PlayerLogic implements StrategyPlayerLogic{
 	
@@ -32,7 +33,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		
 	}
 
-	//controlla se sono in scacco
+	//controlla se il re di un certo colore � attualmente sotto scacco
 	@Override
 	public boolean chess(ArrayList<ArrayList<Cell>> boardCopy,PlayerColor myColor) {
 		BoardPosition king=isKing(boardCopy,myColor);//mi salvo la posizone del re del colore di cui voglio controllare se sono in scacco
@@ -78,21 +79,13 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		return false;
 	}
 
-	/*
-	 * PROBLEMA:
-	 * Se usi getBoardState() sono abbastanza sicuro che ottieni un riferimento alla scacchiera che usiamo
-	 * Cio significa che stai fisicamente modificando la scacchiera, questo incasina ogni cosa
-	 */
-	//se sono sotto scacco faccio un controllo se sposto il mio pezzo nella nuava posizione lo sono ancora
+
+	//controlla se una determinata mossa libererebbe un giocatore dallo scacco
 	public boolean check(BoardPosition myPosition,BoardPosition nextPosition,PlayerColor myColor) throws Exception {
-		ArrayList<ArrayList<Cell>>boardCopy= gameLogic.chessBoard.copyStateByValue();
-		//faccio lo spostamento senza guardare se ci possono essere errori
-		searchCell(boardCopy,nextPosition).setPiece(searchCell(boardCopy,myPosition).getPiece());
-		searchCell(boardCopy,nextPosition).getPiece().get().setPosition(nextPosition);
-		searchCell(boardCopy,myPosition).setPiece(Optional.empty());
-		boolean a=chess(boardCopy,myColor);
 		
-		//gameLogic.chessBoard.setBoard(secondBoard);
+		ArrayList<ArrayList<Cell>>boardCopy= gameLogic.chessBoard.copyStateByValue();
+		MovePiece(boardCopy, myPosition, nextPosition,false);
+		boolean a=chess(boardCopy,myColor);
 		return a;
 	}
 	
@@ -228,7 +221,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 
 		 //check -> Dopo aver fatto quella mossa, sarei ancora in scacco?
 		 if(checkCanMoveThere &&  check(myPosition,nextPosition,searchCell(newChessBoard,myPosition).getPiece().get().getOwner())) {
-			 System.out.println("Dopo questa mossa, il re sarebbe ancora in scacco!");
+			 System.out.println("Dopo questa mossa, il re sarebbe in scacco!");
 			 //METTERE QUI MESSAGE BOX
 			 return false;
 		 }
@@ -270,20 +263,20 @@ public class PlayerLogic implements StrategyPlayerLogic{
 					 {
 						 BoardPosition towerFrom=new BoardPosition(nextPosition.getX(),7);
 						 BoardPosition towerTo=new BoardPosition(nextPosition.getX(),5);
-						 MovePiece(newChessBoard,towerFrom,towerTo);
+						 MovePiece(newChessBoard,towerFrom,towerTo,false);
 					 }
 					 else
 					 {
 						 BoardPosition towerFrom=new BoardPosition(nextPosition.getX(),0);
 						 BoardPosition towerTo=new BoardPosition(nextPosition.getX(),3);
-						 MovePiece(newChessBoard,towerFrom,towerTo);
+						 MovePiece(newChessBoard,towerFrom,towerTo,false);
 					 }
 						 
 				 }
 			 }
 			 
 			 //campio posizione del pezzo --> movimento effettivo
-			 MovePiece(newChessBoard,myPosition,nextPosition);
+			 MovePiece(newChessBoard,myPosition,nextPosition,true);
 			 
 			 Piece pezzoMosso = gameLogic.chessBoard.getPieceAt(nextPosition).get();
 			 if (pezzoMosso instanceof Rook)
@@ -292,16 +285,6 @@ public class PlayerLogic implements StrategyPlayerLogic{
 				 ((King) pezzoMosso).markIsFirst();
 			 
 			 //printBoard(newChessBoard);
-			 
-			 //aggiorno la mia chessBoard
-				/*
-				 * PROBLEMA:
-				 * Dopo lo spostamento ( che tanto è gia fatto a sto punto dalla funzione 'check' che invece di lavorare
-				 * su una copia della scacchiera lavora sul RIFERIMENTO) bisogna assolutamente aggiornare anche la nuova boardPosition delle pedine mosse.
-				 * EDIT:
-				 * Tanto quella funzione eran in piu perchè gia getpossibleMoves fa quel controllo, quindi commentandola si salva sta roba
-				 */
-			 gameLogic.chessBoard.setBoard(newChessBoard);
 
 			 return true; //ho fatto lo spostamento
 			 
@@ -310,11 +293,14 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 
 	 }
 	 
-	 void MovePiece(ArrayList<ArrayList<Cell>> boardState,BoardPosition from, BoardPosition to)
+	 void MovePiece(ArrayList<ArrayList<Cell>> boardState,BoardPosition from, BoardPosition to, boolean updateGUI)
 	 {
-		 searchCell(boardState,to).setPiece(searchCell(gameLogic.chessBoard.getBoardState(),from).getPiece());
+		 searchCell(boardState,to).setPiece(searchCell(boardState,from).getPiece());
 		 searchCell(boardState,to).getPiece().get().setPosition(to);
 		 searchCell(boardState,from).setPiece(Optional.empty());
+		 //usedChessboard.setBoard(boardState);
+		 if (updateGUI)
+			 gameLogic.matchManager.getCurrentBoardGUI().UpdateGUI();
 	 }
 
 }
