@@ -9,7 +9,6 @@ import piece.King;
 import piece.Piece;
 import piece.Rook;
 import player.PlayerColor;
-import settings.MatchSettings;
 
 public class PlayerLogic implements StrategyPlayerLogic{
 	
@@ -144,7 +143,8 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		/*
 		 * se la chiami ti stampa in console una versione trash a caratteri della scacchiera, molto utile per testing
 		 */
-	 private void printBoard (ArrayList<ArrayList<Cell>> newChessBoard)
+	 @SuppressWarnings("unused")
+	private void printBoard (ArrayList<ArrayList<Cell>> newChessBoard)
 	 {
 		 for (int i=0; i<8; i++)
 		 {
@@ -190,17 +190,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		  }		 
 
 		 Cell selectedCell=searchCell(newChessBoard,myPosition);
-		 Cell nextCell=searchCell(newChessBoard,nextPosition);
-
-		 //controlllo se posso fare questa mossa
-
-			/*
-			 * PROBLEMA
-			 * se canCheckMoveThere è falsa evita di fare sto controllo, ma per qualche ragione anche quando non dovrebbe
-			 * dice che la consizione è true ed esegue il codice.
-			 * Se in partita provi a muovere un cavallo ad esempio finirà in questo caso senza una valida ragione.
-			 * Ora ovviamente viene chiamata con checkcanMove = false, quindi la salta a priori
-			 */
+		 
 		 if (checkCanMoveThere)
 		 {
 			 List<BoardPosition> possibleMoves=selectedCell.getPiece().get().getPossibleMoves(gameLogic.chessBoard);

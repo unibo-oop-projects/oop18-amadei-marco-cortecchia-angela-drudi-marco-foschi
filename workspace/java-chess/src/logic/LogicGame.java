@@ -6,24 +6,16 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 
 import ai.AIInterface;
 import ai.Move;
 import ai.exceptions.StockfishInitException;
 import board.BoardPosition;
+import board.GenericBoard;
 import board.StandardBoard;
-import gui.MatchManager;
-import piece.Bishop;
-import piece.Cell;
-import piece.CellImpl;
-import piece.King;
-import piece.Knight;
-import piece.Pawn;
-import piece.Piece;
-import piece.Queen;
-import piece.Rook;
+import logic.MatchManager;
+import piece.*;
 import player.PlayerColor;
 
 public class LogicGame implements StrategyLogicGame{
@@ -63,7 +55,6 @@ public class LogicGame implements StrategyLogicGame{
 		try {
 			StartTurn();
 		} catch (MalformedURLException | StockfishInitException | InterruptedException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}
@@ -81,15 +72,56 @@ public class LogicGame implements StrategyLogicGame{
 			return PlayerColor.WHITE;
 					
 	}
-	//se non ci sono pezzi che posso muovere del mio colore vuol dire che ho perso
+	//se è in scacco e nessuna mossa possibile lo libera dallo scacco, è scacco matto
 	@Override
-	public boolean checkMate() {
-		 
-		for(Piece a: pieceDoMove.keySet()) {
-			if(a.getOwner()==getCurrentPlayerColor())
+	public boolean checkMate(){
+		if (chessBoard==null) 
+			return false;
+		try {
+			if (!logic.chess(chessBoard.copyStateByValue(), getCurrentPlayerColor()))//se non è in scacco allora non è in scacco matto
 				return false;
+
+			ArrayList<ArrayList<Cell>> boardCopy= chessBoard.copyStateByValue();
+			for(ArrayList<Cell>a:boardCopy) {
+				for(Cell b:a ) //per ogni cella
+				{
+					if(b.getPiece().isPresent() && b.getPiece().get().getOwner()==getCurrentPlayerColor())//se cè una pedina ed è del giocatore a cui tocca
+					{
+						for (BoardPosition pos: b.getPiece().get().getPossibleMoves(new GenericBoard(boardCopy)))//per ogni mossa possibile della pedina esaminata
+						{
+							if (!logic.check(b.getPiece().get().getPosition(), pos, getCurrentPlayerColor()))//se questa mossa mi salverebbe
+								return false;//non sono in scacco matto
+						}
+					}
+				}
+			}
+			return true;//nessuna mossa che mi puo salvare trovata allora sono in scacco matto
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
 		}
-		return true;
+
+	}
+	
+	private int getGameScore()
+	{
+		return 0;
+	}
+	private int getGameTime()
+	{
+		return 0;
+	}
+	
+	//thanos
+	private void endGame(PlayerColor winner)
+	{
+		if (!gameEnded)
+		{
+			gameEnded=true;
+			System.out.println("ha vinto il giocatore "+winner.toString());
+			matchManager.onGameEnded(winner, getGameScore(), getGameTime());
+		}
 	}
 
 	@Override
@@ -131,7 +163,13 @@ public class LogicGame implements StrategyLogicGame{
 	}
 	boolean playerTurn=false;
 	public void StartTurn() throws MalformedURLException, StockfishInitException, InterruptedException
-	{
+	{	
+		if(checkMate()) {
+			endGame(win());
+			return;
+		}
+		
+		
 		playerTurn=false;
 		if (matchManager.players[getCurrentPlayer()].isAi)
 		{
@@ -146,59 +184,54 @@ public class LogicGame implements StrategyLogicGame{
 	
 	public void AiDoMove() throws MalformedURLException, StockfishInitException, InterruptedException
 	{
+		BoardPosition whiteKingPosition= logic.isKing(chessBoard.getBoardState(), PlayerColor.WHITE);
+		BoardPosition blackKingPosition= logic.isKing(chessBoard.getBoardState(), PlayerColor.BLACK);
+		boolean blackCanShortCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(blackKingPosition).get()).canShortCastle(chessBoard):false;
+		boolean blackCanLongCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(blackKingPosition).get()).canLongCastle(chessBoard):false;
+		boolean whiteCanShortCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(whiteKingPosition).get()).canShortCastle(chessBoard):false;
+		boolean whiteCanLongCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(whiteKingPosition).get()).canLongCastle(chessBoard):false;
+		
+		AIInterface ai = new AIInterface();
+		Move move =ai.calculateMove(chessBoard,getCurrentPlayerColor(), matchManager.difficulty, whiteCanShortCastle, whiteCanLongCastle, blackCanShortCastle, blackCanLongCastle, null,turno);
+		
+		logic.MovePiece(chessBoard.getBoardState(),move.getFrom(),move.getTo(),true);
+		//se tocca ancora alla IA richiama questa
+
 		if(checkMate()) {
-			System.out.println("ha vinto il giocatore "+win().toString());
-			gameEnded=true;
+			endGame(win());
 			return;
 		}
-		else{
-			BoardPosition whiteKingPosition= logic.isKing(chessBoard.getBoardState(), PlayerColor.WHITE);
-			BoardPosition blackKingPosition= logic.isKing(chessBoard.getBoardState(), PlayerColor.BLACK);
-			boolean blackCanShortCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(blackKingPosition).get()).canShortCastle(chessBoard):false;
-			boolean blackCanLongCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(blackKingPosition).get()).canLongCastle(chessBoard):false;
-			boolean whiteCanShortCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(whiteKingPosition).get()).canShortCastle(chessBoard):false;
-			boolean whiteCanLongCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(whiteKingPosition).get()).canLongCastle(chessBoard):false;
-			
-			AIInterface ai = new AIInterface();
-			Move move =ai.calculateMove(chessBoard,getCurrentPlayerColor(), matchManager.difficulty, whiteCanShortCastle, whiteCanLongCastle, blackCanShortCastle, blackCanLongCastle, null,turno);
-			
-			logic.MovePiece(chessBoard.getBoardState(),move.getFrom(),move.getTo());
-			//se tocca ancora alla IA richiama questa
 
 
-			changeRounders();
-			//dopo aver cambiato il turno aggiorno le possibili mosse di tutti i giocatori
-			pieceDoMove.clear();
-			updateListDoMove();
+		changeRounders();
+		//dopo aver cambiato il turno aggiorno le possibili mosse di tutti i giocatori
+		pieceDoMove.clear();
+		updateListDoMove();
 
-			StartTurn();
-		}	
+		StartTurn();
 	}
 
 	@Override
 	public void DoMove(BoardPosition myPosition, BoardPosition nextPosition, boolean checkCanMoveThere) {
 		boolean m=false;
 		try {
-				if(checkCanMoveThere && checkMate()) {
-					System.out.println("ha vinto il giocatore "+win().toString());
-					gameEnded=true;
+			m=logic.move(myPosition, nextPosition,checkCanMoveThere);
+			//se ÃƒÂ¨ giusto mi cambia turno
+			if(m) {
+				if(checkMate()) {
+					endGame(win());
 					return;
 				}
-				else{
-					m=logic.move(myPosition, nextPosition,checkCanMoveThere);
-					//se ÃƒÂ¨ giusto mi cambia turno
-					if(m) {
 
-						changeRounders();
-						//dopo aver cambiato il turno aggiorno le possibili mosse di tutti i giocatori
-						pieceDoMove.clear();
-						updateListDoMove();
-						
-						StartTurn();
-					}
-				}						
+				changeRounders();
+				//dopo aver cambiato il turno aggiorno le possibili mosse di tutti i giocatori
+				pieceDoMove.clear();
+				updateListDoMove();
+				
+				StartTurn();
+			}						
 		} catch (Exception e) {
-			System.out.println("ERROR");
+			System.out.println("DoMove had an error!");
 			e.printStackTrace();
 		}
 		

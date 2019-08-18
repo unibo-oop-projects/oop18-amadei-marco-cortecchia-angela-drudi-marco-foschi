@@ -1,9 +1,10 @@
-package gui;
+package logic;
 
 import board.StandardBoard;
 import gui.BoardGUI;
 import logic.LogicGame;
 import logic.PlayerType;
+import player.PlayerColor;
 import settings.MatchSettings.Difficulty;
 import settings.MatchSettings.GameMode;
 import settings.MatchSettings.GameTime;
@@ -11,7 +12,7 @@ import settings.MatchSettings.GameTime;
 public class MatchManager {
 	private LogicGame gameLogic;
 	private BoardGUI currentBoardGUI;
-	String resourcesPath="standard";
+	public String resourcesPath="standard";
 	GameTime timeSettings;
 	public PlayerType players[];
 	public Difficulty difficulty;
@@ -51,4 +52,17 @@ public class MatchManager {
 	{
 		return gameLogic;
 	}
+
+    
+    public void onGameEnded(PlayerColor winner, int score, int time)
+    {
+    	//salva il nuovo record
+    	currentBoardGUI.printEndedMatch(winner, score);//apri la gui che mostra i risultati
+    }
+    
+    //chiamami quando vuoi passare alla prossima partita
+    public void startNextMatch()
+    {
+    	
+    }
 }

@@ -30,6 +30,7 @@ import javax.swing.JPanel;
 import javax.swing.border.LineBorder;
 
 import board.BoardPosition;
+import logic.MatchManager;
 //import player.PlayerColor;
 import piece.Cell;
 import piece.Piece;
@@ -308,5 +309,11 @@ public class BoardGUI extends JFrame
         	}
     	}
 		return null;
+    }
+    
+    //apro una  gui di scala dove mostro i risultati e se è ora di andare alla prossima partita (chiamando matchmanager.startNextMatch())
+    public void printEndedMatch(PlayerColor winner, int score)
+    {
+    	close();
     }
 }
