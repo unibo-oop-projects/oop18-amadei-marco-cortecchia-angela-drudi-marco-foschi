@@ -1,10 +1,6 @@
 package logic;
 
 import java.net.MalformedURLException;
-import java.util.concurrent.TimeUnit;
-
-import javax.swing.Timer;
-
 import ai.exceptions.StockfishInitException;
 import settings.MatchSettings.GameTime;
 

@@ -222,7 +222,7 @@ public class LogicGame implements StrategyLogicGame{
 		pieceDoMove.clear();
 		updateListDoMove();
 
-		StartTurn();
+		startTurn();
 	}
 
 	@Override
@@ -242,7 +242,7 @@ public class LogicGame implements StrategyLogicGame{
 				pieceDoMove.clear();
 				updateListDoMove();
 				
-				StartTurn();
+				startTurn();
 			}						
 		} catch (Exception e) {
 			System.out.println("DoMove had an error!");
