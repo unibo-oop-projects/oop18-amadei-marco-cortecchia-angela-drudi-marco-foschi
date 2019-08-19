@@ -7,6 +7,8 @@ import javax.swing.JTextArea;
 
 import Sound.Audio;
 
+import java.awt.Color;
+
 import javax.swing.Box;
 
 
@@ -29,6 +31,7 @@ public class EndGameGUI extends JFrame{
 	 * @param gui the current chessboard gui
 	 */
 	public EndGameGUI(String winnerPlayerName, int winnerPlayerScore, boolean nextPhase ,BoardGUI gui) {
+		       
 		playerName = new JTextArea("Vincitore: "+winnerPlayerName);
 		playerScore =  new JTextArea("Punteggio: "+ String.valueOf(winnerPlayerScore));
 		nextOperationButton = new JButton(nextPhase? "Continua a giocare" : "Chiudi" );
@@ -45,6 +48,10 @@ public class EndGameGUI extends JFrame{
 		mainPanel.add(playerScore);
 		mainPanel.add(new Box(3));
 		mainPanel.add(nextOperationButton);
+
+		mainPanel.setOpaque(true);
+		mainPanel.setBackground(Color.GRAY);
+		mainPanel.setForeground(Color.BLACK);
 
 		
 		this.add(mainPanel);

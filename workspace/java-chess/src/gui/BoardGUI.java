@@ -36,6 +36,7 @@ import logic.MatchScore;
 import piece.Cell;
 import piece.Piece;
 import player.PlayerColor;
+import settings.SettingImpl;
 import settings.Translations;
 
 public class BoardGUI extends JFrame
@@ -207,7 +208,7 @@ public class BoardGUI extends JFrame
     
     private void openHelp()
     {
-    	System.out.println("No");
+    	new HelpGUI();
     }
     
     private void onCellPressed(BoardPosition bPosition)
@@ -232,15 +233,18 @@ public class BoardGUI extends JFrame
         		List<BoardPosition> moves = matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getPossibleMoves(matchManager.getGameLogic().getChessBoard());
         		if (moves!=null)
         		{
-            		for (int i=0; i<moves.size(); i++)
-            		{
-            			int xpos=moves.get(i).getX();
-            			int ypos=moves.get(i).getY();
-            			if (xpos<0 || ypos<0 || xpos>=maxI || ypos>=maxJ)
-            				continue;
-                		celle[xpos][ypos].setBackground(Color.YELLOW);
-                		celle[xpos][ypos].setForeground(Color.WHITE);
-            		}
+        			if (SettingImpl.globalSettings.isHintEnabled)
+        			{
+                		for (int i=0; i<moves.size(); i++)
+                		{
+                			int xpos=moves.get(i).getX();
+                			int ypos=moves.get(i).getY();
+                			if (xpos<0 || ypos<0 || xpos>=maxI || ypos>=maxJ)
+                				continue;
+                    		celle[xpos][ypos].setBackground(Color.YELLOW);
+                    		celle[xpos][ypos].setForeground(Color.WHITE);
+                		}
+        			}
         		}
         		else
         		{
@@ -275,7 +279,7 @@ public class BoardGUI extends JFrame
         		}
         		if (!isPossibleMove)
         		{
-        			System.out.println("Non posso muovermi qui!");
+   				 	new WarningGUI("Questo pezzo non può muoversi li!");
             		lastSelectedCell=null;
         			return;
         		}

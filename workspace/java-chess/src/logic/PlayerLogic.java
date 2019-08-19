@@ -5,6 +5,7 @@ import java.util.*;
 import Sound.Audio;
 import board.BoardPosition;
 import board.GenericBoard;
+import gui.WarningGUI;
 import piece.Cell;
 import piece.King;
 import piece.Piece;
@@ -173,20 +174,19 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 
 		 //controllo se sono accettabili i valori presi
 		 if(checkCanMoveThere && !overBoard(myPosition,nextPosition)) {
-			 System.out.println("Out of bounds!");
+			 new WarningGUI("Questo pezzo non può muoversi li!");
 			 return false;
 		 }
 		 
 		 //non ha selezionato una pedina da spostare
 		 if(!searchCell(newChessBoard,myPosition).getPiece().isPresent()) {
-			 System.out.println("non hai selezionato la pedina");
+			 new WarningGUI("Nessuna pedina selezionata!");
 			 return false;
 			 
 		 }
 		 //controllo se ÃƒÂ¨ il mio turno
 		 if(!myTurn(searchCell(newChessBoard,myPosition))) {
-			 System.out.println("Not my turn");
-			 System.out.println(gameLogic.getCurrentPlayerColor()+" "+searchCell(newChessBoard,myPosition).getPiece().get().getOwner());
+			 	new WarningGUI("Attendi il tuo turno!");
 			  return false;
 		  }		 
 
@@ -205,14 +205,14 @@ public class PlayerLogic implements StrategyPlayerLogic{
 				 }
 			 }
 			 if(!isInsideList) {
-				 System.out.println("non posso fare questa mossa con questo pezzo: "+selectedCell.getPiece().get().getPossibleMoves(gameLogic.chessBoard)+" contains "+nextPosition);
+				 new WarningGUI("Questo pezzo non può muoversi li!");
 				 return false;
 			 }
 		 }
 		 
 		 //check -> Dopo aver fatto quella mossa, sarei ancora in scacco?
 		 if(checkCanMoveThere &&  check(myPosition,nextPosition,searchCell(newChessBoard,myPosition).getPiece().get().getOwner())) {
-			 System.out.println("Dopo questa mossa, il re sarebbe in scacco!");
+			 	new WarningGUI("Dopo questa mossa, il re sarebbe in scacco!");
 			 //METTERE QUI MESSAGE BOX
 			 return false;
 		 }
@@ -275,7 +275,6 @@ public class PlayerLogic implements StrategyPlayerLogic{
 			 if(pezzoMosso instanceof King )
 				 ((King) pezzoMosso).markIsFirst();
 			 
-			 //printBoard(newChessBoard);
 
 			 return true; //ho fatto lo spostamento
 			 
