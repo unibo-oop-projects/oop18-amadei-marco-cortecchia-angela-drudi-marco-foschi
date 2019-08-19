@@ -9,7 +9,6 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 import piece.Cell;
-import piece.King;
 import piece.Piece;
 import piece.Queen;
 import piece.Rook;
@@ -47,21 +46,21 @@ class BoardTest {
 		bp = new BoardPosition( "a", 1);
 		
 		p = b.getPieceAt(bp);
-		assertFalse(p.isEmpty());
+		assertFalse(!p.isPresent());
 		assertTrue(p.get() instanceof Rook );
 		assertEquals(p.get().getOwner(), PlayerColor.WHITE );
 		
 		//pezzo regine bianca
 		bp = new BoardPosition( "d", 1);
 		p = b.getPieceAt(bp);
-		assertFalse(p.isEmpty());
+		assertFalse( !p.isPresent() );
 		assertTrue(p.get() instanceof Queen );
 		assertEquals(p.get().getOwner(), PlayerColor.WHITE );
 	
 		//pezzo regine niera
 		bp = new BoardPosition( "d", 8);
 		p = b.getPieceAt(bp);
-		assertFalse(p.isEmpty());
+		assertFalse( !p.isPresent() );
 		assertTrue(p.get() instanceof Queen );
 		assertEquals(p.get().getOwner(), PlayerColor.BLACK );
 	
@@ -70,6 +69,7 @@ class BoardTest {
 	
 	//questi due test falliscono ancora perche 
 	//credo non ci sono le mosse per alcuni pezzi
+	@SuppressWarnings("deprecation")
 	@Test
 	void checkCheckFirstRound() throws Exception{
 		StandardBoard b = new StandardBoard();
@@ -85,13 +85,13 @@ class BoardTest {
 					
 	}
 	
+	@SuppressWarnings("deprecation")
 	@Test
 	void checkStaleMateInStdBoard() throws Exception{
 		GenericBoard b = new GenericBoard(BoardSchema.buildBoardStandard());
 		//siccome nessuno ha mosso nulla
 		assertFalse(b.matchIsInStaleMate());		
 	}
-	
 	
 	@Test
 	void checkPositionToStringConversion() throws Exception{
@@ -103,6 +103,7 @@ class BoardTest {
 		
 	}	
 	
+	@SuppressWarnings("deprecation")
 	@Test
 	void checkInitialStringification() throws Exception{
 		StandardBoard b = new StandardBoard();
