@@ -9,9 +9,11 @@ public class SettingImpl implements Setting {
 	public String name;
 	public int width;
 	public int height;
-	public boolean isHintEnabled = false;
-	public boolean isTimeEnable = false;
+	public boolean isHintEnabled = true;
+	public boolean isAudioEnabled = true;
 	public boolean showHis = false;
+	
+	public static SettingImpl globalSettings=new SettingImpl();//Marco
 	
 	
 	public CurrentLanguage currLang(final CurrentLanguage lang) {
@@ -63,11 +65,11 @@ public class SettingImpl implements Setting {
 	public String setPlayerName(final String username) {
 		return this.name = username;
 	}
-
+/*
 	@Override
 	public boolean timeEnabled(boolean enable) {
 		return this.isTimeEnable = enable;
-	}
+	}*/
 
 	@Override
 	public boolean showHistory(boolean enable) {

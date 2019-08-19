@@ -55,7 +55,9 @@ public interface Setting {
 	
 	Colors setColor();
 	
+	/*
 	boolean timeEnabled(boolean enable);
+	*/
 	
 	boolean showHistory(boolean enable);
 	

@@ -48,12 +48,11 @@ public class Time implements Runnable {
 		this.logic=logic;
 	}
 	
-	public void start() {
-		thread.run();
-	}
+
+	/*
 	public void stop() {
 		currentTime=0;		
-	}
+	}*/
 	
 	public void setIgnoreTimer() {
 		this.ignoreChangeRounder=true;
@@ -80,15 +79,25 @@ public class Time implements Runnable {
 		return maxTime-getCurrentTime();
 	}
 	
+	public boolean isActive()
+	{
+		return maxTime>0;
+	}
+	
 	@Override
 	public void run() {
-		
+		if (isActive())
+		{
 			try {
 				
 				for(int i=0;i<maxTime;i++) {
 					//mi sleepa per un secodno
 					currentTime++;
 					Thread.sleep(1000);
+					if(this.ignoreChangeRounder)
+						break;
+					else
+						System.out.println("Remaining time: "+getTimeInversed());
 				}
 				if(!this.ignoreChangeRounder){
 					logic.changeRounders();//cambio forzatamente 
@@ -98,7 +107,8 @@ public class Time implements Runnable {
 			} catch (InterruptedException | MalformedURLException | StockfishInitException e) {
 				
 				e.printStackTrace();
-			}					
+			}
+		}					
 	}
 	
 }

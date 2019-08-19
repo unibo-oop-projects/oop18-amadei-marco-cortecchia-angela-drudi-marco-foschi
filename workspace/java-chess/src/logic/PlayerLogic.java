@@ -2,6 +2,7 @@ package logic;
 
 import java.util.*;
 
+import Sound.Audio;
 import board.BoardPosition;
 import board.GenericBoard;
 import piece.Cell;
@@ -290,7 +291,10 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 searchCell(boardState,from).setPiece(Optional.empty());
 		 //usedChessboard.setBoard(boardState);
 		 if (updateGUI)
+		 {
 			 gameLogic.matchManager.getCurrentBoardGUI().UpdateGUI();
+			 Audio.playSound("src\\clips\\move_01.wav");
+		 }
 	 }
 
 }

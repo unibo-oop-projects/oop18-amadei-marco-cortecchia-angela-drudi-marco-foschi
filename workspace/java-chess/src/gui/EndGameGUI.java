@@ -4,6 +4,9 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
+
+import Sound.Audio;
+
 import javax.swing.Box;
 
 
@@ -30,6 +33,7 @@ public class EndGameGUI extends JFrame{
 		playerScore =  new JTextArea("Punteggio: "+ String.valueOf(winnerPlayerScore));
 		nextOperationButton = new JButton(nextPhase? "Continua a giocare" : "Chiudi" );
 		nextOperationButton.addActionListener( evt -> {
+			Audio.playSound("src\\clips\\button_01.wav");
 			gui.OnEndGameGUIClosed();
 	    	setVisible(false);
 	    	Thread.currentThread().interrupt();

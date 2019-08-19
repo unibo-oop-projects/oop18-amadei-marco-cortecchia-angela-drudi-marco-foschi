@@ -66,6 +66,8 @@ public class LogicGame implements StrategyLogicGame{
 		if (timer!=null)
 			timer.setIgnoreTimer();
 		timer=new Time(matchManager.timeSettings,this);
+		new Thread(timer).start();
+		//timer.run();
 	}
 
 	private PlayerColor getOpponent() {
@@ -183,6 +185,8 @@ public class LogicGame implements StrategyLogicGame{
 			return;
 		}
 		
+		if (matchManager.getCurrentBoardGUI()!=null)
+			matchManager.getCurrentBoardGUI().UpdateGUI();	
 		
 		playerTurn=false;
 		if (matchManager.players[getCurrentPlayer()].isAi)
@@ -222,7 +226,7 @@ public class LogicGame implements StrategyLogicGame{
 		pieceDoMove.clear();
 		updateListDoMove();
 
-		StartTurn();
+		startTurn();
 	}
 
 	@Override
@@ -242,7 +246,7 @@ public class LogicGame implements StrategyLogicGame{
 				pieceDoMove.clear();
 				updateListDoMove();
 				
-				StartTurn();
+				startTurn();
 			}						
 		} catch (Exception e) {
 			System.out.println("DoMove had an error!");

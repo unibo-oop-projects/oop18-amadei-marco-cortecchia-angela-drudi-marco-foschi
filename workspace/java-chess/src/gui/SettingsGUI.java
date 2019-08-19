@@ -15,6 +15,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
 
+import Sound.Audio;
 import settings.*;
 
 public class SettingsGUI extends JFrame
@@ -117,21 +118,17 @@ public class SettingsGUI extends JFrame
 	
 	private void EnableHints(boolean _enabled)
 	{
-		System.out.println("METTERE VERE SETTINGS QUI SOTTO - "+_enabled);
-		SettingImpl sett= new SettingImpl();
-		sett.hintsEnabled(_enabled);
+		SettingImpl.globalSettings.isHintEnabled=_enabled;
 	}
 	
 	private void EnableSounds(boolean _enabled)
 	{
-		System.out.println("METTERE VERE SETTINGS QUI SOTTO + AGGIUNGERE SettingImpl.soundsEnabled(bool) - "+_enabled);
-		//SettingImpl sett= new SettingImpl();
-		//sett.soundsEnabled(_enabled);
+		SettingImpl.globalSettings.isAudioEnabled=_enabled;
 	}
     
     private void SaveAndClose()
     {
-    	System.out.println("Settings saved!");
+		Audio.playSound("src\\clips\\button_01.wav");
     	setVisible(false); //you can't see me!
     }
     

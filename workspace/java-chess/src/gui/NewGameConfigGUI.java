@@ -11,6 +11,7 @@ import java.io.File;
 
 import javax.swing.*;
 
+import Sound.Audio;
 import logic.MatchManager;
 import logic.PlayerType;
 import settings.MatchSettings;
@@ -244,6 +245,8 @@ public class NewGameConfigGUI extends JFrame
 
     private void StartNewGame() throws Exception
     {
+		Audio.playSound("src\\clips\\button_01.wav");
+		
     	System.out.println("New game started!");
     	PlayerType players[]=new PlayerType[] {new PlayerType(isPlayer1AI.isSelected(),playerName1.getText()),new PlayerType(isPlayer2AI.isSelected(),playerName2.getText())};
     	
@@ -259,6 +262,7 @@ public class NewGameConfigGUI extends JFrame
     
     private void Back()
     {
+		Audio.playSound("src\\clips\\button_01.wav");
     	Close();
     }
     private void Close()

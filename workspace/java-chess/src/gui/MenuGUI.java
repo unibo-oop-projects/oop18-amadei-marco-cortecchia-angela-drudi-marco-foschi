@@ -1,5 +1,8 @@
 package gui;
 
+import javax.sound.sampled.LineUnavailableException;
+import javax.sound.sampled.UnsupportedAudioFileException;
+
 /**
  * Marco Amadei
  * 10/03/2018
@@ -8,10 +11,14 @@ package gui;
  */
 
 import javax.swing.*;
+
+import Sound.Audio;
+
 import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.Insets;/*
+import java.awt.Insets;
+import java.io.IOException;/*
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;*/
 
@@ -100,6 +107,8 @@ public class MenuGUI extends JFrame{
 	
 	private void OpenSettingsGUI()
 	{
+		Audio.playSound("src\\clips\\button_01.wav");
+		
 		if (openedSettings!=null)
 		{
 			openedSettings.OpenSettings();
@@ -112,12 +121,14 @@ public class MenuGUI extends JFrame{
     
     private void CreateNewGame()
     {
+		Audio.playSound("src\\clips\\button_01.wav");
     	new NewGameConfigGUI();
     }
 
     
     private void WatchStatistics()
     {
+		Audio.playSound("src\\clips\\button_01.wav");
     	/*
     	 CIAO 
     	 QUESTA FUNZIONE E' TUTTA TUA
