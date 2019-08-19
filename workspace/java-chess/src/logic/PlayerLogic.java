@@ -289,7 +289,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 searchCell(boardState,to).getPiece().get().setPosition(to);
 		 searchCell(boardState,from).setPiece(Optional.empty());
 		 //usedChessboard.setBoard(boardState);
-		 if (updateGUI)
+		 if (updateGUI && gameLogic.matchManager!=null && gameLogic.matchManager.getCurrentBoardGUI()!=null)
 		 {
 			 gameLogic.matchManager.getCurrentBoardGUI().UpdateGUI();
 			 Audio.playSound("src\\clips\\move_01.wav");
