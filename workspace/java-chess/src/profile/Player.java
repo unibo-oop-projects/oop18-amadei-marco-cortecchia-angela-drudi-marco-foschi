@@ -1,22 +1,16 @@
 package profile;
 
-import settings.GlobalSettings;
-import settings.GameSettings.Difficulty;
-import settings.GameSetting.Difficulty;
+import logic.MatchScore;
+import java.util.*;
+import settings.MatchSettings.Difficulty;;
 
 public interface Player {
 	
-	string getName();
+	Difficulty getDiff();
 	
-	DIfficulty getDiff();
+	MatchScore getScore();
 	
-	int getPoints();
+	String getWinner();
 	
-	int getNMoves();
-	
-	boolean getVictory();
-	
-	//TODO Data getTime(); //per prendere il giorno e l'orario della partita
-	
-	//TODO metodo per prendere il tempo impiegato nella partita
+	Date getDate();
 }
