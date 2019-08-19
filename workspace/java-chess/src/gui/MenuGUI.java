@@ -95,7 +95,7 @@ public class MenuGUI extends JFrame{
     
 	
 	private void OpenSettingsGUI(){
-		Audio.playSound("src\\clips\\button_01.wav");
+		Audio.playSound("/clips/button_01.wav");
 		
 		if (openedSettings!=null){
 			openedSettings.OpenSettings();
@@ -107,14 +107,14 @@ public class MenuGUI extends JFrame{
 	}
     
     private void CreateNewGame(){
-		Audio.playSound("src\\clips\\button_01.wav");
+		Audio.playSound("/clips/button_01.wav");
     	new NewGameConfigGUI();
     }
 
     
     private void WatchStatistics()
     {
-		Audio.playSound("src\\clips\\button_01.wav");
+		Audio.playSound("/clips/button_01.wav");
     	/*
     	 CIAO 
     	 QUESTA FUNZIONE E' TUTTA TUA

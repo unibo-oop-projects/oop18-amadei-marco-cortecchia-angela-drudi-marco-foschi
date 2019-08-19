@@ -263,7 +263,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 if (updateGUI && gameLogic.matchManager!=null && gameLogic.matchManager.getCurrentBoardGUI()!=null)
 		 {
 			 gameLogic.matchManager.getCurrentBoardGUI().UpdateGUI();
-			 Audio.playSound("src\\clips\\move_01.wav");
+				Audio.playSound("/clips/move_01.wav");
 		 }
 	 }
 

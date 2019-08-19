@@ -11,6 +11,7 @@ import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.Test;
 
+import Sound.Audio;
 import ai.StockfishClient;
 import ai.enums.*;
 import ai.exceptions.StockfishInitException;
@@ -28,7 +29,8 @@ class AIGeneralChecks {
 	@Test
 	void testInitialPosition() throws InterruptedException, StockfishInitException {
 		StockfishClient client = new StockfishClient.Builder()
-		        .setPath("src\\ai\\engine\\")
+        		.setPath(getClass().getResource("/ai/engine").getFile())
+		        //.setPath("src\\ai\\engine\\")//questo spacca tutto per me
 		        .setOption(Option.Skill_Level, 3) // Stockfish skill level 0-20
 		        .setVariant(Variant.BMI2)
 		        .build();

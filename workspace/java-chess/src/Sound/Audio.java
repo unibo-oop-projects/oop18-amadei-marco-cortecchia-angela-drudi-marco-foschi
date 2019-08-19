@@ -37,7 +37,7 @@ public class Audio  {
 		if (GlobalSettingsImpl.isAudioEnabled)
 		{
 			try {
-				playSoundFrompath(path);
+				playSoundFrompath(GlobalSettingsImpl.globalSettings.getClass().getResource(path).getFile());
 			} catch (Exception e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();

@@ -120,8 +120,8 @@ public class SettingsGUI extends JFrame
 	}
     
     private void SaveAndClose()	{
-    	
-		Audio.playSound("src\\clips\\button_01.wav");
+
+		Audio.playSound("/clips/button_01.wav");
     	setVisible(false); //you can't see me!
     }
     

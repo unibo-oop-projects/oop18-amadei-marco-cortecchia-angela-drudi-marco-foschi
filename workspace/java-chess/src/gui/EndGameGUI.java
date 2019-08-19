@@ -36,7 +36,7 @@ public class EndGameGUI extends JFrame{
 		playerScore =  new JTextArea("Punteggio: "+ String.valueOf(winnerPlayerScore));
 		nextOperationButton = new JButton(nextPhase? "Continua a giocare" : "Chiudi" );
 		nextOperationButton.addActionListener( evt -> {
-			Audio.playSound("src\\clips\\button_01.wav");
+			Audio.playSound("/clips/button_01.wav");
 			gui.OnEndGameGUIClosed();
 	    	setVisible(false);
 	    	Thread.currentThread().interrupt();
