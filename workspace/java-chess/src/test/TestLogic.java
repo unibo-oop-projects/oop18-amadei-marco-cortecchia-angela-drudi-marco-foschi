@@ -17,7 +17,12 @@ import player.PlayerColor;
 import settings.MatchSettings.Difficulty;
 import settings.MatchSettings.GameMode;
 import settings.MatchSettings.GameTime;
-
+/**
+ * 
+ * Foschi Riccardo
+ * Vari metodi pre-fissati
+ * Scopo vari test
+ */
 class TestLogic {
 
 	
@@ -58,7 +63,10 @@ class TestLogic {
 		new GenericBoard(BoardSchema.buildBoard(chessBoard));
 		new GenericBoard(BoardSchema.buildBoard(normalBoard));
 	}
-	
+	/**
+	 * 
+	 * test per verificare chessMate
+	 */
 	@Test
 	void TestChessMate() throws Exception {
 		GenericBoard gb =  new GenericBoard(BoardSchema.buildBoard(chessMateBoard));

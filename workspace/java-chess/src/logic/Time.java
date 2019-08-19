@@ -45,10 +45,6 @@ public class Time implements Runnable {
 	}
 	
 
-	/*
-	public void stop() {
-		currentTime=0;		
-	}*/
 	
 	public void setIgnoreTimer() {
 		this.ignoreChangeRounder=true;

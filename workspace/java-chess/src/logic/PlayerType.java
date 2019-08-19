@@ -1,6 +1,6 @@
 package logic;
 /*
- * Amadei Marco
+ * 
  * 
  * Questa classe serve a tenere traccia in fase di creazione della partita le informazioni dei player 
  * che hanno joinato la partita

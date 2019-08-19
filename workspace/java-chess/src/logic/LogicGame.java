@@ -23,7 +23,7 @@ public class LogicGame implements StrategyLogicGame{
 	
 	private int turno=0;
 	
-	//public static PlayerColor currentPlayer;//giocatore che deve fare la mossa
+	
 	
 	public  Set<Piece>eat=new HashSet<>();//sono i pezzi mangiati di tutti i giocatori
 	
@@ -58,7 +58,7 @@ public class LogicGame implements StrategyLogicGame{
 	public void changeRounders() {
 		turno++;
 		resetTimer();
-		//currentPlayer=getOpponent();
+		
 	}
 	
 	public void resetTimer(){
@@ -66,7 +66,7 @@ public class LogicGame implements StrategyLogicGame{
 			timer.setIgnoreTimer();
 		timer=new Time(matchManager.timeSettings,this);
 		new Thread(timer).start();
-		//timer.run();
+		
 	}
 	
 	public void OnRemainingTimeUpdated(int time)	{
