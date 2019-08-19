@@ -17,7 +17,7 @@ public class MatchManager {
 	GameTime timeSettings;
 	public PlayerType players[];
 	public Difficulty difficulty;
-	
+	 
 	int maxMatches=1;
 	int currentMatch=0;
 	
