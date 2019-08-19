@@ -60,7 +60,7 @@ public class AIInterface {
 		int aIskill=3;
 		switch (difficulty) {
 			case easy: 
-				aIskill=6; break;
+				aIskill=4; break;
 			case hard:
 				aIskill=18; break;
 			case normal:
@@ -70,7 +70,7 @@ public class AIInterface {
 		StockfishClient client = new StockfishClient.Builder()
 		        .setPath("src\\ai\\engine\\")
 		        .setOption(Option.Skill_Level, aIskill) // Stockfish skill level 0-20
-		        .setVariant(Variant.BMI2)
+		        .setVariant(Variant.POPCNT)
 		        .build();
 		Query query = new Query.Builder(QueryType.Best_Move)
 		        .setFen(boardToString).setDepth(6)
