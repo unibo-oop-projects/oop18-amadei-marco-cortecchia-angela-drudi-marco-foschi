@@ -8,7 +8,9 @@ import board.GenericBoard;
 import gui.WarningGUI;
 import piece.Cell;
 import piece.King;
+import piece.Pawn;
 import piece.Piece;
+import piece.Queen;
 import piece.Rook;
 import player.PlayerColor;
 
@@ -197,21 +199,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 
 			
 		 if(!isOccupiedByMe(selectedCell.getPiece().get().getOwner(),searchCell(newChessBoard,nextPosition))) {
-			 
-			 //se Ã¨ presente un pezzo dell avversario lo mangio
-			 if(searchCell(newChessBoard,nextPosition).getPiece().isPresent()) {
-				 
-				 //inserisco il pezzo mangiato nella mia lista di pezzi mangiati
-				 gameLogic.eat.add(searchCell(newChessBoard,nextPosition).getPiece().get());
-				 
-				 
-				 gameLogic.pieceDoMove.remove(searchCell(newChessBoard,nextPosition));
-				 
-				 //se voglio eliminare il pezzo
-				 searchCell(newChessBoard,nextPosition).setPiece(null);						 							 
-			 }
-
-				
+			 registerEatAt(newChessBoard,nextPosition);
 			 //Fixato spostamento effettivo
 		
 
@@ -254,16 +242,33 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 
 	 }
 	 
-	 void MovePiece(ArrayList<ArrayList<Cell>> boardState,BoardPosition from, BoardPosition to, boolean updateGUI)
+	 //registra un pedino ad una determinata cella come mangiato
+	 void registerEatAt(ArrayList<ArrayList<Cell>> board,BoardPosition position)
 	 {
+		 //se Ã¨ presente un pezzo dell avversario lo mangio
+		 if(searchCell(board,position).getPiece().isPresent()) {
+			 //inserisco il pezzo mangiato nella mia lista di pezzi mangiati
+			 gameLogic.eat.add(searchCell(board,position).getPiece().get());
+			 gameLogic.pieceDoMove.remove(searchCell(board,position));
+			 //se voglio eliminare il pezzo
+			 searchCell(board,position).setPiece(null);						 							 
+		 }
+	 }
+	 
+	 void MovePiece(ArrayList<ArrayList<Cell>> boardState,BoardPosition from, BoardPosition to, boolean updateGUI) {
 		 searchCell(boardState,to).setPiece(searchCell(boardState,from).getPiece());
 		 searchCell(boardState,to).getPiece().get().setPosition(to);
 		 searchCell(boardState,from).setPiece(Optional.empty());
 		 //usedChessboard.setBoard(boardState);
-		 if (updateGUI && gameLogic.matchManager!=null && gameLogic.matchManager.getCurrentBoardGUI()!=null)
-		 {
+		 if (updateGUI && gameLogic.matchManager!=null && gameLogic.matchManager.getCurrentBoardGUI()!=null){
 			 gameLogic.matchManager.getCurrentBoardGUI().UpdateGUI();
 				Audio.playSound("/clips/move_01.wav");
+		 }
+		 //trasforma pedini in regine
+		 Piece p = searchCell(boardState,to).getPiece().get();
+		 if (p instanceof Pawn && (p.getOwner()==PlayerColor.WHITE && p.getPosition().getX()==7 || p.getOwner()==PlayerColor.BLACK && p.getPosition().getX()==0 )){
+			 searchCell(boardState,to).setPiece(Optional.of(new Queen(p.getOwner(),to)));
+			 searchCell(boardState,to).getPiece().get().setPosition(to);
 		 }
 	 }
 

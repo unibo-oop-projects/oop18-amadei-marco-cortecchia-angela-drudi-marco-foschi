@@ -178,9 +178,8 @@ public class LogicGame implements StrategyLogicGame{
 	
 	public boolean isPlayerTurn()
 	{
-		return playerTurn;
+		return !matchManager.players[getCurrentPlayer()].isAi;
 	}
-	boolean playerTurn=false;
 	public void startTurn() throws MalformedURLException, StockfishInitException, InterruptedException
 	{	
 		if(checkMate()) {
@@ -191,15 +190,9 @@ public class LogicGame implements StrategyLogicGame{
 		if (matchManager.getCurrentBoardGUI()!=null)
 			matchManager.getCurrentBoardGUI().UpdateGUI();	
 		
-		playerTurn=false;
 		if (matchManager.players[getCurrentPlayer()].isAi)
 		{
 			AiDoMove();
-		}
-		else
-		{
-			playerTurn=true;
-			return;
 		}
 	}
 	
@@ -215,6 +208,7 @@ public class LogicGame implements StrategyLogicGame{
 		AIInterface ai = new AIInterface();
 		Move move =ai.calculateMove(chessBoard,getCurrentPlayerColor(), matchManager.difficulty, whiteCanShortCastle, whiteCanLongCastle, blackCanShortCastle, blackCanLongCastle, null,turno);
 		
+		logic.registerEatAt(chessBoard.getBoardState(), move.getTo());
 		logic.MovePiece(chessBoard.getBoardState(),move.getFrom(),move.getTo(),true);
 		//se tocca ancora alla IA richiama questa
 

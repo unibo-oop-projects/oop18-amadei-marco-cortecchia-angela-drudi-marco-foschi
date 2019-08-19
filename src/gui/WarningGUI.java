@@ -7,6 +7,8 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import Sound.Audio;
+
 public class WarningGUI extends JFrame{
 	
 	
@@ -20,6 +22,7 @@ public class WarningGUI extends JFrame{
 	JPanel panel= new JPanel();
 	
 	ActionListener ac = (e)->{
+		Audio.playSound("/clips/button_01.wav");
 		this.setVisible(false);
 	};
 	public WarningGUI(String text) {

@@ -101,7 +101,7 @@ public class Translations {
 						throw new IllegalStateException();
 					}
 
-			case "bishop":
+			case "Bishop.png":
 				switch(language) {
 				case ITALIAN:
 					return "Alfiere";
@@ -117,7 +117,7 @@ public class Translations {
 					throw new IllegalStateException();
 				}
 				
-			case "king":
+			case "King.png":
 				switch(language) {
 				case ITALIAN:
 					return "Re";
@@ -133,7 +133,7 @@ public class Translations {
 					throw new IllegalStateException();
 				}
 				
-			case "queen":
+			case "Queen.png":
 				switch(language) {
 				case ITALIAN:
 					return "Regina";
@@ -149,7 +149,7 @@ public class Translations {
 					throw new IllegalStateException();
 				}
 				
-			case "knight":
+			case "Knight.png":
 				switch(language) {
 				case ITALIAN:
 					return "Cavallo";
@@ -165,7 +165,7 @@ public class Translations {
 					throw new IllegalStateException();
 				}
 				
-			case "rook":
+			case "Rook.png":
 				switch(language) {
 				case ITALIAN:
 					return "Torre";
@@ -181,7 +181,7 @@ public class Translations {
 					throw new IllegalStateException();
 				}
 				
-			case "pawn":
+			case "Pawn.png":
 				switch(language) {
 				case ITALIAN:
 					return "Pedone";

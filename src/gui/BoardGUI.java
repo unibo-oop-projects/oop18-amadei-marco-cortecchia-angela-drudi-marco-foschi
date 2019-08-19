@@ -45,6 +45,7 @@ public class BoardGUI extends JFrame
     private JButton close=new JButton("Surrender");
     private JLabel turno = new JLabel("<html><font color='yellow'>Turno</font><font color='red'><br>Player 1");
     private JLabel time = new JLabel("<html><font color='white'></font>");
+    private JLabel eatList = new JLabel("<html><font color='yellow'></font>");
     
     private BoardPosition lastSelectedCell=null;
 
@@ -114,9 +115,14 @@ public class BoardGUI extends JFrame
         MainPanel.add(turno,constraints);
 
         //tempo
+        constraints.gridx = 1;
+        constraints.gridy = 1;
+        MainPanel.add(time,constraints);
+
+        //eatList
         constraints.gridx = 2;
         constraints.gridy = 0;
-        MainPanel.add(time,constraints);
+        MainPanel.add(eatList,constraints);
         
         
         //FRAME OPTIONS
@@ -154,6 +160,7 @@ public class BoardGUI extends JFrame
                     setSprite(celle[i][j],null);
         	}
         }
+        updateEatList();
     }
     
     private void close()
@@ -330,5 +337,15 @@ public class BoardGUI extends JFrame
     {
     	matchManager.NextMatch();
     	close();
+    }
+    
+    public void updateEatList(){
+    	String eatListText=matchManager.getGameLogic().eat.size()>0? "<html><font color='yellow'>Eat List</font>":"";
+    	for (Piece p: matchManager.getGameLogic().eat)
+    	{
+    		String colorStart=p.getOwner()==PlayerColor.WHITE?"<font color='white'>":"<font color='black'>";
+    		eatListText+="<br>>"+colorStart+Translations.getTranslation(p.getIcon())+"</font>";
+    	}
+    	eatList.setText(eatListText);
     }
 }
