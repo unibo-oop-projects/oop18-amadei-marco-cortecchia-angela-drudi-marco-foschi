@@ -7,13 +7,12 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
+ 
 import ai.AIInterface;
 import ai.Move;
 import ai.exceptions.StockfishInitException;
 import board.BoardPosition;
 import board.GenericBoard;
-import board.StandardBoard;
 import logic.MatchManager;
 import piece.*;
 import player.PlayerColor;
@@ -31,12 +30,13 @@ public class LogicGame implements StrategyLogicGame{
 	//sono tutte le mosse possibili da ogni pezzo
 	public  Map<Piece,List<BoardPosition>>pieceDoMove=new HashMap<>();
 	
-	public StandardBoard chessBoard;//la mia scacchiera
+	public GenericBoard chessBoard;//la mia scacchiera
 	
 	PlayerLogic logic;
 	MatchManager matchManager;
 	
 	public boolean gameEnded=false;
+	Time timer;
 	
 	
 	
@@ -57,7 +57,20 @@ public class LogicGame implements StrategyLogicGame{
 	@Override
 	public void changeRounders() {
 		turno++;
+		resetTimer();
 		//currentPlayer=getOpponent();
+	}
+	
+	public void resetTimer(){
+		if (timer!=null)
+			timer.setIgnoreTimer();
+		timer=new Time(matchManager.timeSettings,this);
+		new Thread(timer).start();
+		//timer.run();
+	}
+	
+	public void OnRemainingTimeUpdated(int time)	{
+		matchManager.getCurrentBoardGUI().updateRemainingTime(time);
 	}
 
 	private PlayerColor getOpponent() {
@@ -132,19 +145,20 @@ public class LogicGame implements StrategyLogicGame{
 		 else return null;
 	}
 	
-	public StandardBoard getChessBoard() {
+	public GenericBoard getChessBoard() {
 		return chessBoard;
 	}
 	
-	public void setChessBoard(StandardBoard chessBoard) {
+	public void setChessBoard(GenericBoard chessBoard) {
 		 this.chessBoard=chessBoard;
-			updateListDoMove();
+		updateListDoMove();
 	}
 	
 	public void StartGame()
 	{
 		try {
-			StartTurn();
+			resetTimer();
+			startTurn();
 		} catch (MalformedURLException | StockfishInitException | InterruptedException e) {
 			e.printStackTrace();
 		}
@@ -167,13 +181,15 @@ public class LogicGame implements StrategyLogicGame{
 		return playerTurn;
 	}
 	boolean playerTurn=false;
-	public void StartTurn() throws MalformedURLException, StockfishInitException, InterruptedException
+	public void startTurn() throws MalformedURLException, StockfishInitException, InterruptedException
 	{	
 		if(checkMate()) {
 			endGame(win());
 			return;
 		}
 		
+		if (matchManager.getCurrentBoardGUI()!=null)
+			matchManager.getCurrentBoardGUI().UpdateGUI();	
 		
 		playerTurn=false;
 		if (matchManager.players[getCurrentPlayer()].isAi)
@@ -213,7 +229,7 @@ public class LogicGame implements StrategyLogicGame{
 		pieceDoMove.clear();
 		updateListDoMove();
 
-		StartTurn();
+		startTurn();
 	}
 
 	@Override
@@ -233,7 +249,7 @@ public class LogicGame implements StrategyLogicGame{
 				pieceDoMove.clear();
 				updateListDoMove();
 				
-				StartTurn();
+				startTurn();
 			}						
 		} catch (Exception e) {
 			System.out.println("DoMove had an error!");

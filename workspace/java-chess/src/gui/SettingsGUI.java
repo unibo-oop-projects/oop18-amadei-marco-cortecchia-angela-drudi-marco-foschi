@@ -1,12 +1,5 @@
 package gui;
 
-/**
- * Marco Amadei
- * 16/03/2018
- * 
- * SettingsGUI: Classe per gestire tramite interfaccia GUI le impostazioni
- */
-
 import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -15,6 +8,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
 
+import Sound.Audio;
 import settings.*;
 
 public class SettingsGUI extends JFrame
@@ -110,35 +104,29 @@ public class SettingsGUI extends JFrame
         setVisible(true);
     }
     
-	private void OnLanguageChanged(String newLanguage)
-    {
+	private void OnLanguageChanged(String newLanguage)	{
+		
     	Translations.setlanguage(Translations.Language.valueOf(newLanguage));
     }
 	
-	private void EnableHints(boolean _enabled)
-	{
-		//TODO
-		System.out.println("METTERE VERE SETTINGS QUI SOTTO - "+_enabled);
-		GlobalSettingsImpl sett= new GlobalSettingsImpl();
-		sett.hintsEnabled(_enabled);
+	private void EnableHints(boolean _enabled)	{
+		
+		settings.GlobalSettingsImpl.isHintEnabled = _enabled;
 	}
 	
-	private void EnableSounds(boolean _enabled)
-	{
-		//TODO
-		System.out.println("METTERE VERE SETTINGS QUI SOTTO + AGGIUNGERE SettingImpl.soundsEnabled(bool) - "+_enabled);
-		//SettingImpl sett= new SettingImpl();
-		//sett.soundsEnabled(_enabled);
+	private void EnableSounds(boolean _enabled)	{
+		
+		settings.GlobalSettingsImpl.isAudioEnabled = _enabled;
 	}
     
-    private void SaveAndClose()
-    {
-    	System.out.println("Settings saved!");
+    private void SaveAndClose()	{
+    	
+		Audio.playSound("src\\clips\\button_01.wav");
     	setVisible(false); //you can't see me!
     }
     
-    public void OpenSettings()
-    {
+    public void OpenSettings()	{
+    	
     	setVisible(true);
     }
 }

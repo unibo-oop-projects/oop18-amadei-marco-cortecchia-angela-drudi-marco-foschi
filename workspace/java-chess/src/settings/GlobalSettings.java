@@ -9,10 +9,18 @@ public interface GlobalSettings {
 		SPANISH,
 		FRENCH;
 	}
-
+	
 	CurrentLanguage setLanguage();
 	
-	String setPlayerName(String username);
+	enum Difficulty{
+		EASY,
+		MEDIUM,
+		HARD;
+	}
+	
+	Difficulty setDifficulty();
+	
+	boolean hintsEnabled(boolean enable);
 	
 	enum PieceSet{ //customizza le pedine in base al set scelto??
 		BISHOP,
@@ -22,14 +30,35 @@ public interface GlobalSettings {
 		ROOK,
 		PAWN;
 	}
-
-	boolean hintsEnabled(boolean enable);
 	
-	boolean soundsEnabled();
+	//boolean soundsEnabled();
+	
+	String setPlayerName(String username);
+	
+	enum Mode{
+		ONEVSONE,
+		FOURPLAYERS
+	}
+	
+	Mode setGameMode();
+	
+	enum Colors{
+		WHITE,
+		BLACK,
+		BLUE,
+		YELLOW,
+		ORANGE,
+		RED,
+		LIGHTBLUE,
+		PINK;
+	}
+	
+	Colors setColor();
+	
 	
 	boolean timeEnabled(boolean enable);
-	
+
 	boolean showHistory(boolean enable);
-	
-	void setBoardDimension(int width, int height);
+
+	boolean soundsEnabled(boolean enable);
 }

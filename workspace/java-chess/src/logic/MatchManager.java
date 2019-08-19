@@ -1,5 +1,6 @@
 package logic;
 
+import board.GenericBoard;
 import board.StandardBoard;
 import gui.BoardGUI;
 import logic.LogicGame;
@@ -16,7 +17,7 @@ public class MatchManager {
 	GameTime timeSettings;
 	public PlayerType players[];
 	public Difficulty difficulty;
-	
+	 
 	int maxMatches=1;
 	int currentMatch=0;
 	
@@ -44,7 +45,7 @@ public class MatchManager {
 		return currentBoardGUI;
 	}
 	
-	public StandardBoard getBoard(){
+	public GenericBoard getBoard(){
 		return gameLogic.getChessBoard();
 	}
 	

@@ -4,13 +4,13 @@ import settings.MatchSettings.Difficulty;
 
 public class UserImpl implements User {
 	 
-	public static String username;
+	public String username;
 	public static Difficulty difficulty;
-	public static ColorPlayer color;
+	public ColorPlayer color;
 	
 	public UserImpl(final String name, final Difficulty diff, final ColorPlayer color) {
 		this.username = name;
-		this.difficulty = diff;
+		UserImpl.difficulty = diff;
 		this.color = color;
 	}
 	
@@ -19,7 +19,7 @@ public class UserImpl implements User {
 	}
 	 
 	public Difficulty getDifficulty() {
-		return this.difficulty;
+		return UserImpl.difficulty;
 	}
 	 
 	public ColorPlayer getColor() {

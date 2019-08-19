@@ -6,6 +6,7 @@ import java.util.Optional;
 import piece.Piece;
 import player.PlayerColor;
 
+@Deprecated
 public interface Board {
 	
 	public Optional<PlayerColor> getPieceColorAtPosition(BoardPosition bp);

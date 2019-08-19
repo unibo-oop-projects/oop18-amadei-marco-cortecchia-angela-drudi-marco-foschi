@@ -1,13 +1,9 @@
 package gui;
 
-/**
- * Marco Amadei
- * 10/03/2018
- * 
- * MenuGui: Classe per gestire tramite interfaccia GUI il menu principale di Java Chess
- */
-
 import javax.swing.*;
+
+import Sound.Audio;
+
 import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -26,11 +22,10 @@ public class MenuGUI extends JFrame{
     private JButton settings = new JButton("Settings");
     private JButton statistics = new JButton("Statistics");
     private JButton closeAll = new JButton("Close");
-    private JLabel up_title = new JLabel("<html><font color='yellow'>Java Chess</font><font color='red'> - Development Build</font>");
+    private JLabel up_title = new JLabel("<html><h1><font color='white'>Java Chess</h1></font>");
     
     //variabili di supporto
 	static SettingsGUI openedSettings=null;
-	static StatisticsGUI openedStatistics = null;
     
     
     public MenuGUI(){
@@ -100,20 +95,26 @@ public class MenuGUI extends JFrame{
     
 	
 	private void OpenSettingsGUI(){
+		Audio.playSound("src\\clips\\button_01.wav");
 		
 		if (openedSettings!=null){
 			openedSettings.OpenSettings();
-		}else{
+		}
+		else
+		{
 			openedSettings=new SettingsGUI();
 		}
 	}
     
-    private void CreateNewGame() {
+    private void CreateNewGame(){
+		Audio.playSound("src\\clips\\button_01.wav");
     	new NewGameConfigGUI();
     }
 
     
-    private void WatchStatistics() {
+    private void WatchStatistics()
+    {
+		Audio.playSound("src\\clips\\button_01.wav");
     	/*
     	 CIAO 
     	 QUESTA FUNZIONE E' TUTTA TUA
@@ -121,11 +122,5 @@ public class MenuGUI extends JFrame{
     	 ESSA SODDISFERA' OGNI TUO DESIDERIO
     	 BASTA SOLO CHE GLIELO CHIEDI
     	 */
-    	
-    	if(openedStatistics!=null) {
-    		openedStatistics.OpenStatistics();
-    	}else {
-    		openedStatistics=new StatisticsGUI();
-    	}
     }
 }

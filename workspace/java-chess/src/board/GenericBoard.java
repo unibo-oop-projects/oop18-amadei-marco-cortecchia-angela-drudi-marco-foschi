@@ -17,6 +17,8 @@ import piece.Queen;
 import piece.Rook;
 import player.PlayerColor;
 
+
+@SuppressWarnings("deprecation")
 public class GenericBoard implements Board{
 	
 	private Integer numColumns;
@@ -82,7 +84,6 @@ public class GenericBoard implements Board{
 		
 		
 		
-		
 		//CAMPO
 		fen[0] = "";
 		
@@ -95,7 +96,7 @@ public class GenericBoard implements Board{
 				
 				Optional<Piece> p = cell.getPiece();
 				if(p.isPresent()) {
-					String pieceRappresentation = this.pieceToString(p.get(), p.get().getOwner());
+					String pieceRappresentation = pieceToString(p.get(), p.get().getOwner());
 					fen[0] = fen[0].concat(emptyCellFound == 0 ? "": String.valueOf(emptyCellFound)).concat(pieceRappresentation);
 					emptyCellFound =0;
 				}else {
@@ -216,22 +217,9 @@ public class GenericBoard implements Board{
 	 */
 	@Deprecated
 	public void movePiece(BoardPosition from, BoardPosition to) throws Exception {
-		//controllare che il pezzo ci sia
-		/*ArrayList<Cell> rowFrom = this.boardState.get(from.getX());
-		Cell opFrom = rowFrom.get(from.getY());
-		if (opFrom.getPiece().isEmpty()) throw new Exception("no piece in this position");
-		
-		//prendere il pezzo dalla cella
-		Piece p = opFrom.getPiece().get();
-		opFrom.setPiece(Optional.empty());
-		
-		//trapiantarlo nella nuova posizione
-		ArrayList<Cell> rowTo = this.boardState.get(to.getX());
-		Cell opTo = rowTo.get(to.getY());
-		opTo.setPiece(Optional.of(p));*/
 		
 		Optional<Piece> pieceToMove = this.boardState.get(from.getX()).get(from.getY()).getPiece();
-		if(pieceToMove.isEmpty()) throw new Exception("no piece in this position");
+		if(!pieceToMove.isPresent()) throw new Exception("no piece in this position");
 		
 		movesDone++;
 		pieceToMove.get().setPosition(to);
@@ -259,20 +247,7 @@ public class GenericBoard implements Board{
 		return this.boardState.get(row);
 	}
 	
-	
-	/*
-	public Cell[][] getCellMatrix(){
-		Cell cells[][] = new Cell[numColumns][numRows];
-		for (int i=0; i< numColumns; i++)
-		{
-			for (int j=0; j< numRows; j++)
-			{
-				cells[i][j]=this.boardState.get(i).get(j);
-			}
-		}
-		return cells;
-	}*/
-	
+		
 	
 	//#############
 	// private 
@@ -313,29 +288,39 @@ public class GenericBoard implements Board{
 	//controlla che un giocaore abbia ancora abbastanza pezzi per dare scacco matto
 	private boolean playersHasMinimumPiecesSet(ArrayList<Piece> playerPieceList) {
 		// se c'è uno di questo set nei pezzi del user allora si puo andare avanti
-		ArrayList<Piece> minPieceList1 = new ArrayList<>() { {
+		ArrayList<Piece> minPieceList1 = new ArrayList<Piece>() {
+			private static final long serialVersionUID = 1L;
+		{
 			add( new King());
 			add( new Knight());
 			add( new Bishop());
 		} };
 		
-		ArrayList<Piece> minPieceList2 = new ArrayList<>() { {
+		ArrayList<Piece> minPieceList2 = new ArrayList<Piece>() { 
+			private static final long serialVersionUID = 1L;
+		{
 			add( new King());
 			add( new Bishop());
 			add( new Bishop());
 		} };
 		
-		ArrayList<Piece> minPieceList3 = new ArrayList<>() { {
+		ArrayList<Piece> minPieceList3 = new ArrayList<Piece>() {
+			private static final long serialVersionUID = 1L;
+		{
 			add( new King());
 			add( new Rook());
 		} };
 			
-		ArrayList<Piece> minPieceList4 = new ArrayList<>() { {
+		ArrayList<Piece> minPieceList4 = new ArrayList<Piece>() {
+			private static final long serialVersionUID = 1L;
+		{
 			add( new King());
 			add( new Queen());
 		} };
 			
-		ArrayList<Piece> minPieceList5 = new ArrayList<>() { {
+		ArrayList<Piece> minPieceList5 = new ArrayList<Piece>() { 
+			private static final long serialVersionUID = 1L;
+		{
 			add( new King());
 			add( new Knight());
 			add( new Knight());
@@ -343,7 +328,8 @@ public class GenericBoard implements Board{
 		} };
 		
 		//la lista delle liste
-		ArrayList<ArrayList<Piece>> minPieceLists = new ArrayList<>() {
+		ArrayList<ArrayList<Piece>> minPieceLists = new ArrayList<ArrayList<Piece>>() {
+			private static final long serialVersionUID = 1L;
 			{
 				add(minPieceList1);
 				add(minPieceList2);
@@ -354,7 +340,7 @@ public class GenericBoard implements Board{
 		};
 		
 		for(ArrayList<Piece> minPieceList : minPieceLists)
-			if (playerPieceList.containsAll(minPieceLists))
+			if (playerPieceList.containsAll(minPieceList))
 				// se ha anche solo uno dei set mi basta
 				return true;
 			
@@ -412,7 +398,7 @@ public class GenericBoard implements Board{
 		for(ArrayList<Cell> r : this.boardState) {
 			for(Cell c : r) {
 				String pieceString = null;
-				if(c.getPiece().isEmpty()) {
+				if(!c.getPiece().isPresent()) {
 					pieceString = "--";
 				}
 				else {
