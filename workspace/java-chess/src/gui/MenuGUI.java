@@ -30,7 +30,7 @@ public class MenuGUI extends JFrame{
     private JButton settings = new JButton("Settings");
     private JButton statistics = new JButton("Statistics");
     private JButton closeAll = new JButton("Close");
-    private JLabel up_title = new JLabel("<html><font color='yellow'>Java Chess</font><font color='red'> - Development Build</font>");
+    private JLabel up_title = new JLabel("<html><h1><font color='white'>Java Chess</h1></font>");
     
     //variabili di supporto
 	static SettingsGUI openedSettings=null;
