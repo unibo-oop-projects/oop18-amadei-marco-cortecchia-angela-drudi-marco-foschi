@@ -4,6 +4,7 @@ import java.io.Serializable;
 
 public class MatchScore implements Serializable {
 
+	private static final long serialVersionUID = 1L;
 	String player1;
 	String player2;
 	private final int score1;
