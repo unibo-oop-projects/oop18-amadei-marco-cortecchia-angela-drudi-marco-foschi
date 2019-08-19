@@ -26,6 +26,32 @@ public class Translations {
 		{
 			default:
 				return "wrong-id";
+
+			case "help1":
+				switch(language) {
+				case ITALIAN:
+					return "<html>Clicca su una tua pedina e ti appariranno dei suggerimenti di possibili<br>"
+							+ " mosse evidenziando le celle in giallo, successivamente cliccando su<br>"
+							+ " una delle celle evidenziate in giallo la pedina si spostera in quella cella.</html>";
+				case ENGLISH:
+					return "<html>Click on one of your pawns and you will see suggestions of possible moves<br>"
+							+ " by highlighting the cells in yellow, then clicking on one of the cells<br>"
+							+ " highlighted in yellow the pawn will move into that cell.</html>";
+				case GERMAN:
+					return "<html>Klicken Sie auf einen Ihrer Bauern, und Sie sehen Vorschläge für mögliche Züge<br>"
+							+ ", indem Sie die Zellen gelb markieren. Klicken Sie anschließend auf eine der<br>"
+							+ " gelb markierten Zellen, um den Bauern in diese Zelle zu bewegen.</html>";
+				case SPANISH:
+					return "<html>Haga clic en uno de sus peones y verá sugerencias de posibles movimientos<br>"
+							+ " resaltando las celdas en amarillo, luego haciendo clic en una de las celdas<br>"
+							+ " resaltadas en amarillo, el peón se moverá a esa celda.</html>";
+				case FRENCH:
+					return "<html>Cliquez sur l'un de vos pions et vous verrez des suggestions de mouvements<br>"
+							+ " possibles en mettant en surbrillance les cellules en jaune, puis en cliquant<br>"
+							+ " sur l'une des cellules surlignées en jaune, le pion se déplacera dans cette cellule.</html>";
+				default:
+					throw new IllegalStateException();
+				}
 				
 			case "checkMate":
 				switch(language) {
