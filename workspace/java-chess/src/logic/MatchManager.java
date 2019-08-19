@@ -1,5 +1,6 @@
 package logic;
 
+import board.GenericBoard;
 import board.StandardBoard;
 import gui.BoardGUI;
 import logic.LogicGame;
@@ -44,7 +45,7 @@ public class MatchManager {
 		return currentBoardGUI;
 	}
 	
-	public StandardBoard getBoard(){
+	public GenericBoard getBoard(){
 		return gameLogic.getChessBoard();
 	}
 	

@@ -13,7 +13,6 @@ import ai.Move;
 import ai.exceptions.StockfishInitException;
 import board.BoardPosition;
 import board.GenericBoard;
-import board.StandardBoard;
 import logic.MatchManager;
 import piece.*;
 import player.PlayerColor;
@@ -31,7 +30,7 @@ public class LogicGame implements StrategyLogicGame{
 	//sono tutte le mosse possibili da ogni pezzo
 	public  Map<Piece,List<BoardPosition>>pieceDoMove=new HashMap<>();
 	
-	public StandardBoard chessBoard;//la mia scacchiera
+	public GenericBoard chessBoard;//la mia scacchiera
 	
 	PlayerLogic logic;
 	MatchManager matchManager;
@@ -146,11 +145,11 @@ public class LogicGame implements StrategyLogicGame{
 		 else return null;
 	}
 	
-	public StandardBoard getChessBoard() {
+	public GenericBoard getChessBoard() {
 		return chessBoard;
 	}
 	
-	public void setChessBoard(StandardBoard chessBoard) {
+	public void setChessBoard(GenericBoard chessBoard) {
 		 this.chessBoard=chessBoard;
 		updateListDoMove();
 	}
