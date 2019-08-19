@@ -1,47 +1,91 @@
 package ai;
 
+import java.lang.reflect.InvocationTargetException;
+import java.net.MalformedURLException;
+
+import javax.swing.SwingUtilities;
+import javax.swing.SwingWorker;
+
 import ai.enums.Option;
 import ai.enums.Query;
 import ai.enums.QueryType;
 import ai.enums.Variant;
 import ai.exceptions.StockfishInitException;
+import board.BoardPosition;
 import board.GenericBoard;
 import player.PlayerColor;
 import settings.MatchSettings.Difficulty;
 
+
 public class AIInterface {
 
-	public void CalculateMove(GenericBoard board, PlayerColor color, Difficulty difficulty) throws StockfishInitException
-	{
-		String boardToString=board.stringifyStateForAI1v1(color, false, false, false, false,null,1);
-		System.out.println(boardToString);
+	
+	/**
+	 * 
+	 * @param board on which to calculate the move
+	 * @param color of the player that has to be moved
+	 * @param difficulty that the ai has to use
+	 * @param whiteCanShortCastle - true if the white can still short castle
+	 * @param whiteCanLongCastle - true if the white can still long castle
+	 * @param blackCanShortCastle - true if the black can still short castle
+	 * @param blackCanLongCastle - true if the black can still long castle
+	 * @param behindCaptureEnPassant - the BoardPosition behind a pawn that has just done its double step, null else
+	 * @param numberOfMoves - conted from 0 incremented every time a player moves
+	 * @return a couple of BoardPosition(s) from/to
+	 * @throws StockfishInitException
+	 * @throws MalformedURLException
+	 * @throws InterruptedException
+	 */
+	public Move calculateMove(
+			GenericBoard board, 
+			PlayerColor color, 
+			Difficulty difficulty, 
+			boolean whiteCanShortCastle,
+			boolean whiteCanLongCastle,
+			boolean blackCanShortCastle,
+			boolean blackCanLongCastle,
+			BoardPosition behindCaptureEnPassant,
+			int numberOfMoves) throws StockfishInitException, MalformedURLException, InterruptedException{
 		
-		int AIskill=0;
-		switch (difficulty)
-		{
-			case easy:
-				AIskill=3;
-				break;
+
+		AIThinkingFrame aitf = new AIThinkingFrame();
+		aitf.showDelayAndDestroyARandomGifThread(3).start();
+		
+		String boardToString = board.stringifyStateForAI1v1(
+				color,
+				whiteCanShortCastle, whiteCanLongCastle, 
+				blackCanShortCastle, blackCanLongCastle,
+				behindCaptureEnPassant,numberOfMoves);
+		
+		int aIskill=3;
+		switch (difficulty) {
+			case easy: 
+				aIskill=6; break;
 			case hard:
-				AIskill=18;
-				break;
+				aIskill=18; break;
 			case normal:
-				AIskill=10;
-				break;
+				aIskill=10; break;
 		}
 		
-		StockfishClientMK2 client = new StockfishClientMK2.Builder()
-		        .setPath("workspace/java-chess/src/ai/engine/")
-		        .setOption(Option.Skill_Level, AIskill) // Stockfish skill level 0-20
+		StockfishClient client = new StockfishClient.Builder()
+		        .setPath("src\\ai\\engine\\")
+		        .setOption(Option.Skill_Level, aIskill) // Stockfish skill level 0-20
 		        .setVariant(Variant.BMI2)
 		        .build();
-		
 		Query query = new Query.Builder(QueryType.Best_Move)
-		        .setFen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")
-		        .setDepth(12)
+		        .setFen(boardToString).setDepth(6)
 		        .build();
 		
-		Move move = StockfishClientMK2.convertStringToMove(client.thinkOfAMove(query));
-		System.out.println(move.toString());
+		
+		
+
+
+
+		
+		
+		
+
+		
+		return StockfishClient.convertStringToMove(client.thinkOfAMove(query));
 	}
 }

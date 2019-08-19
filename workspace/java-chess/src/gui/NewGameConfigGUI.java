@@ -9,17 +9,9 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JComboBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JSpinner;
-import javax.swing.JTextField;
-import javax.swing.SpinnerNumberModel;
+import javax.swing.*;
 
+import logic.MatchManager;
 import logic.PlayerType;
 import settings.MatchSettings;
 import settings.MatchSettings.GameMode;
@@ -258,9 +250,10 @@ public class NewGameConfigGUI extends JFrame
     	Difficulty diff=Difficulty.values()[difficultyDD.getSelectedIndex()];
     	GameMode gmode=GameMode.values()[gameModeDD.getSelectedIndex()];
     	GameTime gtime=GameTime.values()[timeDD.getSelectedIndex()];
+    	int numOfMatches=(int)matchNumber.getValue();
     	String skinDirectory=MatchSettings.getSkinFolders()[skinsDD.getSelectedIndex()].getName();
 
-    	new MatchManager(diff,gmode,skinDirectory, gtime,players);
+    	new MatchManager(diff,gmode,skinDirectory, gtime,players,numOfMatches);
     	Close();
     }
     

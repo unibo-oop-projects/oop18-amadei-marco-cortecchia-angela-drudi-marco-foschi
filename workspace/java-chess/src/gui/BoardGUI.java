@@ -9,15 +9,12 @@ package gui;
  */
 
 import java.awt.Color;
-import java.util.ArrayList;
 import java.util.List;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
-import java.awt.Image;
 import java.awt.Insets;
-import java.awt.Window;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -33,7 +30,9 @@ import javax.swing.JPanel;
 import javax.swing.border.LineBorder;
 
 import board.BoardPosition;
+import logic.MatchManager;
 //import player.PlayerColor;
+import logic.MatchScore;
 import piece.Cell;
 import piece.Piece;
 import player.PlayerColor;
@@ -50,7 +49,7 @@ public class BoardGUI extends JFrame
 	private static final long serialVersionUID = 1L;
     private JButton[][] celle;
     private JButton help=new JButton("Help");
-    private JButton close=new JButton("Close");
+    private JButton close=new JButton("Surrender");
     private JLabel turno = new JLabel("<html><font color='yellow'>Turno</font><font color='red'><br>Player 1");
     
     private BoardPosition lastSelectedCell=null;
@@ -65,7 +64,8 @@ public class BoardGUI extends JFrame
 
         //SETUP MAIN PANEL
         JPanel MainPanel = new JPanel(new GridBagLayout());
-        MainPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createEtchedBorder(), "<html><font color='white'>Singleplayer"));
+        String gameNum = "Match "+matchManager.getMatchNumberInfo();
+        MainPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createEtchedBorder(), "<html><font color='white'>"+gameNum));
         GridBagConstraints constraints = new GridBagConstraints();
         MainPanel.setOpaque(true);
         MainPanel.setBackground(Color.GRAY);
@@ -109,7 +109,7 @@ public class BoardGUI extends JFrame
         //close button
         close.setBackground(Color.WHITE);
         close.setForeground(Color.BLACK);
-        close.addActionListener(e -> {close();});
+        close.addActionListener(e -> {matchManager.onGameEnded(null, new MatchScore(" - ", 0, " - ", 0), 0);});
         constraints.gridx = maxI+1;
         constraints.gridy = maxJ/2;
         MainPanel.add(close,constraints);
@@ -132,13 +132,14 @@ public class BoardGUI extends JFrame
     
     public void UpdateGUI()
     {
-    	turno.setText("<html><font color='yellow'>"+Translations.getTranslation("turn")+"</font><font color='red'><br>"+matchManager.players[matchManager.getGameLogic().getCurrentPlayer()].nickname);
+    	String currentColor=matchManager.getGameLogic().getCurrentPlayerColor()==PlayerColor.BLACK?"<font color='black'>BLACK</font>":"<font color='white'>WHITE</font>";
+    	turno.setText("<html><font color='yellow'>"+Translations.getTranslation("turn")+"</font><font color='red'><br>"+matchManager.players[matchManager.getGameLogic().getCurrentPlayer()].nickname+"<br>"+currentColor);
 		Cell cells[][]=matchManager.getBoard().getCellMatrix();
         for (int i=0; i< maxI; i++)
         {
         	for (int j=0; j<maxJ; j++)//crea in base a comè la scacchiera e a quali pezzi ci sono
         	{
-        		Optional cell=cells[i][j].getPiece();
+        		Optional<Piece> cell=cells[i][j].getPiece();
         		if (cell.isPresent())
         		{
         			Piece piece=(Piece) cell.get();
@@ -154,7 +155,6 @@ public class BoardGUI extends JFrame
     private void close()
     {
     	setVisible(false);
-    	System.out.println("Termina partita");
     	Thread.currentThread().interrupt();
     }
     
@@ -201,12 +201,18 @@ public class BoardGUI extends JFrame
     
     private void onCellPressed(BoardPosition bPosition)
     {
+    	if (!matchManager.getGameLogic().isPlayerTurn())
+    	{
+    		System.out.println("E' il turno della IA!");
+    		return;
+    	}
+    	
     	int x=bPosition.getX();
     	int y=bPosition.getY();
     	if (lastSelectedCell==null)
     	{
     		//se ho selezionato un pezzo ed è mio
-    		if (matchManager.getBoard().getCellMatrix()[x][y].getPiece().isPresent() && matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getOwner()!=matchManager.getGameLogic().getCurrentPlayerColor())
+    		if (matchManager.getBoard().getCellMatrix()[x][y].getPiece().isPresent() && matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getOwner()==matchManager.getGameLogic().getCurrentPlayerColor())
     		{
         		lastSelectedCell=new BoardPosition(x,y);
         		celle[x][y].setBackground(Color.RED);
@@ -215,7 +221,6 @@ public class BoardGUI extends JFrame
         		List<BoardPosition> moves = matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getPossibleMoves(matchManager.getGameLogic().getChessBoard());
         		if (moves!=null)
         		{
-            		System.out.println("Mosse disponibili: "+moves.size());
             		for (int i=0; i<moves.size(); i++)
             		{
             			int xpos=moves.get(i).getX();
@@ -248,7 +253,6 @@ public class BoardGUI extends JFrame
     		List<BoardPosition> moves = matchManager.getBoard().getCellMatrix()[lastSelectedCell.getX()][lastSelectedCell.getY()].getPiece().get().getPossibleMoves(matchManager.getGameLogic().getChessBoard());
     		if (moves!=null)
     		{
-        		System.out.println("Mosse disponibili: "+moves.size());
         		for (int i=0; i<moves.size(); i++)
         		{
         			if (moves.get(i).getX()== x && moves.get(i).getY()==y)
@@ -265,23 +269,9 @@ public class BoardGUI extends JFrame
         			return;
         		}
     		}
-    		
-    		System.out.println("METTERE CONTEGGIO MOSSE QUI");
-    		/*
-    		if (<mossa is OK>)
-    		{
-    			<sposta e se necessario mangia pedine>
-    			*/
-				/*try {
-					matchManager.getBoard().movePiece(lastSelectedCell, new BoardPosition(x,y));
-				} catch (Exception e) {
-					e.printStackTrace();
-				}*/
-    			matchManager.getGameLogic().DoMove(lastSelectedCell, new BoardPosition(x,y));
-    			matchManager.getGameLogic().changeRounders();
-    			/*
-    		}
-    		*/
+
+			matchManager.getGameLogic().DoMove(lastSelectedCell, new BoardPosition(x,y),true);
+			
         	lastSelectedCell=null;
     		UpdateGUI();
     	}
@@ -321,5 +311,17 @@ public class BoardGUI extends JFrame
         	}
     	}
 		return null;
+    }
+    
+    //apro una  gui di scala dove mostro i risultati e se è ora di andare alla prossima partita (chiamando matchmanager.startNextMatch())
+    public void printEndedMatch(String winner, int score, boolean wasLastmatch)
+    {
+		//System.out.println("ha vinto "+winner);
+    	new EndGameGUI(winner, score, !wasLastmatch,this).setVisible(true);;
+    }
+    public void OnEndGameGUIClosed()
+    {
+    	matchManager.NextMatch();
+    	close();
     }
 }

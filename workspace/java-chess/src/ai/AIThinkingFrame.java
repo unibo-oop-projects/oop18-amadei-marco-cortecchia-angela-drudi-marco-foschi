@@ -1,4 +1,4 @@
-package board;
+package ai;
 
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
@@ -46,7 +46,7 @@ public class AIThinkingFrame extends JFrame {
 	}
 	
 	public AIThinkingFrame() {	
-        mainPanel.add(testo);
+        //mainPanel.add(testo);
                 
 		this.add(mainPanel);
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -54,11 +54,23 @@ public class AIThinkingFrame extends JFrame {
 	}
 	
 
-	
+	public Thread showDelayAndDestroyARandomGifThread(int delay) throws InterruptedException, MalformedURLException {
+		return new Thread() {
+			public void run() {
+				try{
+					loadRandomGif();
+					mainPanel.add(gifComponent);
+					showDelayDestroy(delay);
+					mainPanel.remove(gifComponent);
+				}catch(Exception e) {}
+			}
+		};
+
+	}
 	public void showDelayAndDestroyARandomGif(int delay) throws InterruptedException, MalformedURLException {
 		loadRandomGif();
 		mainPanel.add(gifComponent);
-		showDelayDestroy(3);
+		showDelayDestroy(delay);
 		mainPanel.remove(gifComponent);
 	}
 	

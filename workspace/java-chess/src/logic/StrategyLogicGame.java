@@ -16,6 +16,6 @@ public interface StrategyLogicGame {
 			
 	int getScore(PlayerColor color);// restituisce il punteggio in base alle pedine mangiate
 	
-	void DoMove(BoardPosition myPosition,BoardPosition nextPosition);// se ho mosso disabilito le celle degli altri giocatori 
+	void DoMove(BoardPosition myPosition,BoardPosition nextPosition,boolean checkCanMoveThere);// se ho mosso disabilito le celle degli altri giocatori 
 		
 }

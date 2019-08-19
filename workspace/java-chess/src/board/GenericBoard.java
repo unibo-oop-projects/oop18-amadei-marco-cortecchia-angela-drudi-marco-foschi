@@ -1,22 +1,13 @@
 package board;
 
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.lang.reflect.Array;
-
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import org.hamcrest.core.IsInstanceOf;
-
-import piece.AbstractPiece;
 import piece.Bishop;
 import piece.Cell;
 import piece.King;
@@ -60,7 +51,7 @@ public class GenericBoard implements Board{
 	 */
 	public Optional<PlayerColor> getPieceColorAtPosition(BoardPosition bp) {
 		Optional<Piece> op = this.getPieceAt(bp);
-		if (op.isEmpty()) return Optional.empty();
+		if (!op.isPresent()) return Optional.empty();
 		else return Optional.of(op.get().getOwner());
 	}
 	
@@ -413,6 +404,46 @@ public class GenericBoard implements Board{
 		
 		return pieces;
 	}
+
+	
+	
+	private String getStringification4v4() {
+		String stringification = "";
+		for(ArrayList<Cell> r : this.boardState) {
+			for(Cell c : r) {
+				String pieceString = null;
+				if(c.getPiece().isEmpty()) {
+					pieceString = "--";
+				}
+				else {
+					String l = c.getPiece().get().toString().toUpperCase() ;
+					int n = c.getPiece().get().getOwner().getNum();
+					pieceString= l+String.valueOf(n);
+				}
+				stringification = stringification.concat(pieceString);
+			}
+			stringification = stringification.concat("/");
+		}
+		return stringification;
+	}
+	
+	public ArrayList<ArrayList<Cell>> copyStateByValue() throws Exception {
+		ArrayList<ArrayList<Cell>> copiedBoard = BoardSchema.buildBoard(this.getStringification4v4());
+		for (int i=0; i<copiedBoard.size(); i++)
+		{
+			for (int j=0; j< copiedBoard.get(i).size(); j++)
+			{
+				Cell oldCell=this.boardState.get(i).get(j);
+				Cell newCell=copiedBoard.get(i).get(j);
+				if (oldCell.getPiece().isPresent() && oldCell.getPiece().get() instanceof King  && !((King)oldCell.getPiece().get()).getIsFirst())
+				{
+					((King)newCell.getPiece().get()).markIsFirst();
+				}
+			}
+		}
+		return copiedBoard;
+	}
+	
 	
 
 	//#############
@@ -430,6 +461,11 @@ public class GenericBoard implements Board{
 		return boardState;
 	}
 
+	public void setBoard(ArrayList<ArrayList<Cell>> newChessBoard) {
+		this.boardState = newChessBoard;
+		this.setColumnsAndRows();
+	}
+	
 
 
 

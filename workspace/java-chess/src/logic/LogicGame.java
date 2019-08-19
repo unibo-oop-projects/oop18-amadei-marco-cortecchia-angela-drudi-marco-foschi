@@ -1,29 +1,24 @@
 package logic;
 
+import java.net.MalformedURLException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 
+import ai.AIInterface;
+import ai.Move;
+import ai.exceptions.StockfishInitException;
 import board.BoardPosition;
+import board.GenericBoard;
 import board.StandardBoard;
-import piece.Bishop;
-import piece.Cell;
-import piece.CellImpl;
-import piece.King;
-import piece.Knight;
-import piece.Pawn;
-import piece.Piece;
-import piece.Queen;
-import piece.Rook;
+import logic.MatchManager;
+import piece.*;
 import player.PlayerColor;
 
 public class LogicGame implements StrategyLogicGame{
-	
-	
 	
 	private int numberplayer;//numero i giocatori con cui voglio fare la partita(2,3,4,5,6 ecc
 	
@@ -31,28 +26,32 @@ public class LogicGame implements StrategyLogicGame{
 	
 	//public static PlayerColor currentPlayer;//giocatore che deve fare la mossa
 	
-	public static Set<Piece>eat=new HashSet<>();//sono i pezzi mangiati di tutti i giocatori
+	public  Set<Piece>eat=new HashSet<>();//sono i pezzi mangiati di tutti i giocatori
 	
 	//sono tutte le mosse possibili da ogni pezzo
-	public static Map<Piece,List<BoardPosition>>pieceDoMove=new HashMap<>();
+	public  Map<Piece,List<BoardPosition>>pieceDoMove=new HashMap<>();
 	
-	public static StandardBoard chessBoard;//la mia scacchiera
+	public StandardBoard chessBoard;//la mia scacchiera
 	
 	PlayerLogic logic;
+	MatchManager matchManager;
+	
+	public boolean gameEnded=false;
 	
 	
 	
-	public LogicGame(int numeroGiocatoriRichiesti) {
+	public LogicGame(int numeroGiocatoriRichiesti, MatchManager manager) {
 		
 		if (numeroGiocatoriRichiesti<=1) {
 			
-			//mi deve dare un eccezione perchè non si puo avere solo un giocatore 
+			//mi deve dare un eccezione perchÃ¨ non si puo avere solo un giocatore 
 			System.out.println("Error, min 2");
 			throw new IllegalArgumentException();
 		}
 		this.numberplayer=numeroGiocatoriRichiesti;
-		logic=new PlayerLogic();
-		
+		logic=new PlayerLogic(this);
+		this.matchManager=manager;
+
 	}
 
 	@Override
@@ -68,15 +67,57 @@ public class LogicGame implements StrategyLogicGame{
 			return PlayerColor.WHITE;
 					
 	}
-	//se non ci sono pezzi che posso muovere del mio colore vuol dire che ho perso
+	//se � in scacco e nessuna mossa possibile lo libera dallo scacco, � scacco matto
 	@Override
-	public boolean checkMate() {
-		
-		for(Piece a: pieceDoMove.keySet()) {
-			if(a.getOwner()==getCurrentPlayerColor())
+	public boolean checkMate(){
+		if (chessBoard==null) 
+			return false;
+		try {
+			if (!logic.chess(chessBoard.copyStateByValue(), getCurrentPlayerColor()))//se non � in scacco allora non � in scacco matto
 				return false;
+
+			ArrayList<ArrayList<Cell>> boardCopy= chessBoard.copyStateByValue();
+			for(ArrayList<Cell>a:boardCopy) {
+				for(Cell b:a ) //per ogni cella
+				{
+					if(b.getPiece().isPresent() && b.getPiece().get().getOwner()==getCurrentPlayerColor())//se c� una pedina ed � del giocatore a cui tocca
+					{
+						for (BoardPosition pos: b.getPiece().get().getPossibleMoves(new GenericBoard(boardCopy)))//per ogni mossa possibile della pedina esaminata
+						{
+							if (!logic.check(b.getPiece().get().getPosition(), pos, getCurrentPlayerColor()))//se questa mossa mi salverebbe
+								return false;//non sono in scacco matto
+						}
+					}
+				}
+			}
+			return true;//nessuna mossa che mi puo salvare trovata allora sono in scacco matto
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
 		}
-		return true;
+
+	}
+	
+	//return the final result
+	private MatchScore getGameScore()
+	{
+		return new MatchScore(matchManager.players[0].nickname, getScore(PlayerColor.values()[0]), matchManager.players[1].nickname, getScore(PlayerColor.values()[1]));
+		
+	}
+	private int getGameTime()
+	{
+		return 0;
+	}
+	
+	//thanos
+	private void endGame(PlayerColor winner)
+	{
+		if (!gameEnded)
+		{
+			gameEnded=true;
+			matchManager.onGameEnded(winner, getGameScore(), getGameTime());
+		}
 	}
 
 	@Override
@@ -97,6 +138,16 @@ public class LogicGame implements StrategyLogicGame{
 	
 	public void setChessBoard(StandardBoard chessBoard) {
 		 this.chessBoard=chessBoard;
+			updateListDoMove();
+	}
+	
+	public void StartGame()
+	{
+		try {
+			StartTurn();
+		} catch (MalformedURLException | StockfishInitException | InterruptedException e) {
+			e.printStackTrace();
+		}
 	}
 	
 	
@@ -104,31 +155,88 @@ public class LogicGame implements StrategyLogicGame{
 	public int getScore(PlayerColor color) {// non ho la classe pezzo
 		int score=0;
 		for(Piece a:eat) {
-			if(a.getOwner()==color)
+			if(a.getOwner()!=color)
 				score=score+a.getScore();
 		}
 		return score;		
 	}
+	
+	
+	public boolean isPlayerTurn()
+	{
+		return playerTurn;
+	}
+	boolean playerTurn=false;
+	public void StartTurn() throws MalformedURLException, StockfishInitException, InterruptedException
+	{	
+		if(checkMate()) {
+			endGame(win());
+			return;
+		}
+		
+		
+		playerTurn=false;
+		if (matchManager.players[getCurrentPlayer()].isAi)
+		{
+			AiDoMove();
+		}
+		else
+		{
+			playerTurn=true;
+			return;
+		}
+	}
+	
+	public void AiDoMove() throws MalformedURLException, StockfishInitException, InterruptedException
+	{
+		BoardPosition whiteKingPosition= logic.isKing(chessBoard.getBoardState(), PlayerColor.WHITE);
+		BoardPosition blackKingPosition= logic.isKing(chessBoard.getBoardState(), PlayerColor.BLACK);
+		boolean blackCanShortCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(blackKingPosition).get()).canShortCastle(chessBoard):false;
+		boolean blackCanLongCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(blackKingPosition).get()).canLongCastle(chessBoard):false;
+		boolean whiteCanShortCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(whiteKingPosition).get()).canShortCastle(chessBoard):false;
+		boolean whiteCanLongCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(whiteKingPosition).get()).canLongCastle(chessBoard):false;
+		
+		AIInterface ai = new AIInterface();
+		Move move =ai.calculateMove(chessBoard,getCurrentPlayerColor(), matchManager.difficulty, whiteCanShortCastle, whiteCanLongCastle, blackCanShortCastle, blackCanLongCastle, null,turno);
+		
+		logic.MovePiece(chessBoard.getBoardState(),move.getFrom(),move.getTo(),true);
+		//se tocca ancora alla IA richiama questa
+
+		if(checkMate()) {
+			endGame(win());
+			return;
+		}
+
+
+		changeRounders();
+		//dopo aver cambiato il turno aggiorno le possibili mosse di tutti i giocatori
+		pieceDoMove.clear();
+		updateListDoMove();
+
+		StartTurn();
+	}
 
 	@Override
-	public void DoMove(BoardPosition myPosition, BoardPosition nextPosition) {
+	public void DoMove(BoardPosition myPosition, BoardPosition nextPosition, boolean checkCanMoveThere) {
 		boolean m=false;
 		try {
+			m=logic.move(myPosition, nextPosition,checkCanMoveThere);
+			//se Ã¨ giusto mi cambia turno
+			if(m) {
 				if(checkMate()) {
-					System.out.println("ha vinto il giocatore "+win().toString());
+					endGame(win());
+					return;
 				}
-				else{
-					m=logic.move(myPosition, nextPosition);
-					//se è giusto mi cambia turno
-					if(m) {
-						changeRounders();
-						//dopo aver cambiato il turno aggiorno le possibili mosse di tutti i giocatori
-						pieceDoMove.clear();
-						updateListDoMove();
-					}
-				}						
+
+				changeRounders();
+				//dopo aver cambiato il turno aggiorno le possibili mosse di tutti i giocatori
+				pieceDoMove.clear();
+				updateListDoMove();
+				
+				StartTurn();
+			}						
 		} catch (Exception e) {
-			System.out.println("ERROR");
+			System.out.println("DoMove had an error!");
 			e.printStackTrace();
 		}
 		
@@ -138,7 +246,7 @@ public class LogicGame implements StrategyLogicGame{
 		for(Cell[] a:chessBoard.getCellMatrix()) {
 			for(Cell b:a) {
 				if(b.getPiece().isPresent())
-					pieceDoMove.put(b.getPiece().get(),b.getPiece().get().getPossibleMoves(chessBoard, b.getBoardPosition()));
+					pieceDoMove.put(b.getPiece().get(),b.getPiece().get().getPossibleMoves(chessBoard));
 			}
 		}
 		
@@ -155,8 +263,6 @@ public class LogicGame implements StrategyLogicGame{
 	
 	public int getCurrentTurn()
 	{		
-		return turn+1;
+		return turno+1;
 	}
 }
-
-
