@@ -37,6 +37,7 @@ public class LogicGame implements StrategyLogicGame{
 	MatchManager matchManager;
 	
 	public boolean gameEnded=false;
+	Time timer;
 	
 	
 	
@@ -57,7 +58,14 @@ public class LogicGame implements StrategyLogicGame{
 	@Override
 	public void changeRounders() {
 		turno++;
+		resetTimer();
 		//currentPlayer=getOpponent();
+	}
+	
+	public void resetTimer(){
+		if (timer!=null)
+			timer.setIgnoreTimer();
+		timer=new Time(matchManager.timeSettings,this);
 	}
 
 	private PlayerColor getOpponent() {
@@ -138,13 +146,14 @@ public class LogicGame implements StrategyLogicGame{
 	
 	public void setChessBoard(StandardBoard chessBoard) {
 		 this.chessBoard=chessBoard;
-			updateListDoMove();
+		updateListDoMove();
 	}
 	
 	public void StartGame()
 	{
 		try {
-			StartTurn();
+			resetTimer();
+			startTurn();
 		} catch (MalformedURLException | StockfishInitException | InterruptedException e) {
 			e.printStackTrace();
 		}
@@ -167,7 +176,7 @@ public class LogicGame implements StrategyLogicGame{
 		return playerTurn;
 	}
 	boolean playerTurn=false;
-	public void StartTurn() throws MalformedURLException, StockfishInitException, InterruptedException
+	public void startTurn() throws MalformedURLException, StockfishInitException, InterruptedException
 	{	
 		if(checkMate()) {
 			endGame(win());
