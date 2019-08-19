@@ -51,6 +51,7 @@ public class BoardGUI extends JFrame
     private JButton help=new JButton("Help");
     private JButton close=new JButton("Surrender");
     private JLabel turno = new JLabel("<html><font color='yellow'>Turno</font><font color='red'><br>Player 1");
+    private JLabel time = new JLabel("<html><font color='white'></font>");
     
     private BoardPosition lastSelectedCell=null;
 
@@ -110,7 +111,7 @@ public class BoardGUI extends JFrame
         close.setBackground(Color.WHITE);
         close.setForeground(Color.BLACK);
         close.addActionListener(e -> {matchManager.onGameEnded(null, new MatchScore(" - ", 0, " - ", 0), 0);});
-        constraints.gridx = maxI+1;
+        constraints.gridx = 2;
         constraints.gridy = maxJ/2;
         MainPanel.add(close,constraints);
 
@@ -118,6 +119,11 @@ public class BoardGUI extends JFrame
         constraints.gridx = 0;
         constraints.gridy = 0;
         MainPanel.add(turno,constraints);
+
+        //tempo
+        constraints.gridx = 2;
+        constraints.gridy = 0;
+        MainPanel.add(time,constraints);
         
         
         //FRAME OPTIONS
@@ -128,6 +134,11 @@ public class BoardGUI extends JFrame
         setVisible(true);
         
         UpdateGUI();
+    }
+    
+    public void updateRemainingTime(int rtime)
+    {
+        time.setText("<html><center><font color='white'>Remaining Time<br>"+rtime+"</font></center>");
     }
     
     public void UpdateGUI()

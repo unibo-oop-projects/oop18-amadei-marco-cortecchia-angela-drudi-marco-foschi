@@ -69,6 +69,10 @@ public class LogicGame implements StrategyLogicGame{
 		new Thread(timer).start();
 		//timer.run();
 	}
+	
+	public void OnRemainingTimeUpdated(int time)	{
+		matchManager.getCurrentBoardGUI().updateRemainingTime(time);
+	}
 
 	private PlayerColor getOpponent() {
 		if(getCurrentPlayer()==PlayerColor.WHITE.getNum())

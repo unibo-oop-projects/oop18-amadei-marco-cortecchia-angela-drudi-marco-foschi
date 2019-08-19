@@ -97,7 +97,7 @@ public class Time implements Runnable {
 					if(this.ignoreChangeRounder)
 						break;
 					else
-						System.out.println("Remaining time: "+getTimeInversed());
+						logic.OnRemainingTimeUpdated(getTimeInversed());
 				}
 				if(!this.ignoreChangeRounder){
 					logic.changeRounders();//cambio forzatamente 
