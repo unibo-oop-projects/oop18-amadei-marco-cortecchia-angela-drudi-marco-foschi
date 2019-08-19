@@ -84,6 +84,7 @@ public class MatchManager {
     		gameLogic=new LogicGame(players.length,this);
     		try {
 				gameLogic.setChessBoard(new StandardBoard());
+				gameLogic.StartGame();
 			} catch (Exception e) {
 				e.printStackTrace();
 			}

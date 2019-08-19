@@ -52,11 +52,6 @@ public class LogicGame implements StrategyLogicGame{
 		logic=new PlayerLogic(this);
 		this.matchManager=manager;
 
-		try {
-			StartTurn();
-		} catch (MalformedURLException | StockfishInitException | InterruptedException e) {
-			e.printStackTrace();
-		}
 	}
 
 	@Override
@@ -144,6 +139,15 @@ public class LogicGame implements StrategyLogicGame{
 	public void setChessBoard(StandardBoard chessBoard) {
 		 this.chessBoard=chessBoard;
 			updateListDoMove();
+	}
+	
+	public void StartGame()
+	{
+		try {
+			StartTurn();
+		} catch (MalformedURLException | StockfishInitException | InterruptedException e) {
+			e.printStackTrace();
+		}
 	}
 	
 	
