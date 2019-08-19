@@ -1,13 +1,5 @@
 package gui;
 
-/**
- * Marco Amadei
- * 16/03/2018
- * 
- * BoardGUI: Classe standard overiddabile per generare vari tipi di GUI (2 players, 4 players ecc...).
- * Di base disegna una StandardBoard.
- */
-
 import java.awt.Color;
 import java.util.List;
 import java.awt.Dimension;
@@ -36,7 +28,7 @@ import logic.MatchScore;
 import piece.Cell;
 import piece.Piece;
 import player.PlayerColor;
-import settings.SettingImpl;
+import settings.GlobalSettingsImpl;
 import settings.Translations;
 
 public class BoardGUI extends JFrame
@@ -81,7 +73,7 @@ public class BoardGUI extends JFrame
        celle=new JButton[maxI][maxJ];
         for (int i=0; i< maxI; i++)
         {
-        	for (int j=0; j<maxJ; j++)//crea in base a comè la scacchiera e a quali pezzi ci sono
+        	for (int j=0; j<maxJ; j++)//crea in base a comï¿½ la scacchiera e a quali pezzi ci sono
         	{
         		celle[i][j]=new JButton("");//Creare cella in base a tipo di cella che sta effettivamente nella scacchiera
         		celle[i][j].addActionListener(e -> {onCellPressed(findButton( e.getSource() ));});
@@ -149,7 +141,7 @@ public class BoardGUI extends JFrame
 		Cell cells[][]=matchManager.getBoard().getCellMatrix();
         for (int i=0; i< maxI; i++)
         {
-        	for (int j=0; j<maxJ; j++)//crea in base a comè la scacchiera e a quali pezzi ci sono
+        	for (int j=0; j<maxJ; j++)//crea in base a comï¿½ la scacchiera e a quali pezzi ci sono
         	{
         		Optional<Piece> cell=cells[i][j].getPiece();
         		if (cell.isPresent())
@@ -223,7 +215,7 @@ public class BoardGUI extends JFrame
     	int y=bPosition.getY();
     	if (lastSelectedCell==null)
     	{
-    		//se ho selezionato un pezzo ed è mio
+    		//se ho selezionato un pezzo ed ï¿½ mio
     		if (matchManager.getBoard().getCellMatrix()[x][y].getPiece().isPresent() && matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getOwner()==matchManager.getGameLogic().getCurrentPlayerColor())
     		{
         		lastSelectedCell=new BoardPosition(x,y);
@@ -233,7 +225,7 @@ public class BoardGUI extends JFrame
         		List<BoardPosition> moves = matchManager.getBoard().getCellMatrix()[x][y].getPiece().get().getPossibleMoves(matchManager.getGameLogic().getChessBoard());
         		if (moves!=null)
         		{
-        			if (SettingImpl.globalSettings.isHintEnabled)
+        			if (settings.GlobalSettingsImpl.isHintEnabled)
         			{
                 		for (int i=0; i<moves.size(); i++)
                 		{
@@ -279,7 +271,7 @@ public class BoardGUI extends JFrame
         		}
         		if (!isPossibleMove)
         		{
-   				 	new WarningGUI("Questo pezzo non può muoversi li!");
+   				 	new WarningGUI("Questo pezzo non puï¿½ muoversi li!");
             		lastSelectedCell=null;
         			return;
         		}
@@ -328,7 +320,7 @@ public class BoardGUI extends JFrame
 		return null;
     }
     
-    //apro una  gui di scala dove mostro i risultati e se è ora di andare alla prossima partita (chiamando matchmanager.startNextMatch())
+    //apro una  gui di scala dove mostro i risultati e se ï¿½ ora di andare alla prossima partita (chiamando matchmanager.startNextMatch())
     public void printEndedMatch(String winner, int score, boolean wasLastmatch)
     {
 		//System.out.println("ha vinto "+winner);

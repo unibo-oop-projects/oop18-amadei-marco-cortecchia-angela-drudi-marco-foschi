@@ -1,6 +1,6 @@
 package settings;
 
-public class SettingImpl implements Setting {
+public class GlobalSettingsImpl implements GlobalSettings {
 
 	public CurrentLanguage lang;
 	public Mode m;
@@ -9,11 +9,12 @@ public class SettingImpl implements Setting {
 	public String name;
 	public int width;
 	public int height;
-	public boolean isHintEnabled = true;
-	public boolean isAudioEnabled = true;
+	public static boolean isHintEnabled = true;
+	public static boolean isAudioEnabled = true;
+	public boolean isTimeEnabled = true;
 	public boolean showHis = false;
 	
-	public static SettingImpl globalSettings=new SettingImpl();//Marco
+	public static GlobalSettingsImpl globalSettings = new GlobalSettingsImpl();
 	
 	
 	public CurrentLanguage currLang(final CurrentLanguage lang) {
@@ -55,31 +56,24 @@ public class SettingImpl implements Setting {
 		return this.isHintEnabled = enable;
 	}
 
-//	@Override
-//	public boolean soundsEnabled() {
-//		// TODO Auto-generated method stub
-//		return false;
-//	}
+	@Override
+	public boolean soundsEnabled(boolean enable) {
+		// TODO Auto-generated method stub
+		return false;
+	}
 
 	@Override
 	public String setPlayerName(final String username) {
 		return this.name = username;
 	}
-/*
+	
 	@Override
 	public boolean timeEnabled(boolean enable) {
-		return this.isTimeEnable = enable;
-	}*/
+		return this.isTimeEnabled = enable;
+	}
 
 	@Override
 	public boolean showHistory(boolean enable) {
-		return this.showHis = enable;
+		return this.showHis = enable;	
 	}
-
-	@Override
-	public void setBoardDimension(int width, int height) {
-		this.width = width;
-		this.height = height;
-	}
-
 }

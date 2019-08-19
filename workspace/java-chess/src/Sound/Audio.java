@@ -1,7 +1,6 @@
 package Sound;
 import java.io.File; 
 import java.io.IOException; 
-import java.util.Scanner; 
   
 import javax.sound.sampled.AudioInputStream; 
 import javax.sound.sampled.AudioSystem; 
@@ -9,9 +8,7 @@ import javax.sound.sampled.Clip;
 import javax.sound.sampled.LineUnavailableException; 
 import javax.sound.sampled.UnsupportedAudioFileException;
 
-import settings.SettingImpl; 
-
-
+import settings.GlobalSettingsImpl; 
 
 public class Audio  {
 
@@ -37,7 +34,7 @@ public class Audio  {
 	
 	public static void playSound(String path){
 
-		if (SettingImpl.globalSettings.isAudioEnabled)
+		if (GlobalSettingsImpl.isAudioEnabled)
 		{
 			try {
 				playSoundFrompath(path);
@@ -64,7 +61,7 @@ public class Audio  {
     public void play()  
     { 
         //start the clip 
-		if (SettingImpl.globalSettings.isAudioEnabled)
+		if (GlobalSettingsImpl.isAudioEnabled)
         clip.start(); 
     } 
 	

@@ -1,6 +1,6 @@
 package settings;
 
-public interface Setting {
+public interface GlobalSettings {
 
 	enum CurrentLanguage{
 		ITALIAN,
@@ -55,13 +55,10 @@ public interface Setting {
 	
 	Colors setColor();
 	
-	/*
+	
 	boolean timeEnabled(boolean enable);
-	*/
-	
+
 	boolean showHistory(boolean enable);
-	
-	void setBoardDimension(int width, int height);
-	
-	
+
+	boolean soundsEnabled(boolean enable);
 }

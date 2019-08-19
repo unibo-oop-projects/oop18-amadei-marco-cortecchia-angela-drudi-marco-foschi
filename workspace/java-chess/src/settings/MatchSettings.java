@@ -34,12 +34,14 @@ public class MatchSettings
         ClassLoader loader = Thread.currentThread().getContextClassLoader();
         URL url = loader.getResource(resources_path);
         String path = url.getPath();
-    	
+       
+        
 		File[] directories = new File(path).listFiles(new FileFilter() {
 		    public boolean accept(File file) {
 		        return file.isDirectory();
 		    }
 		});
+		
 		
 		return directories;
 	}

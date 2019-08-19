@@ -1,13 +1,5 @@
 package gui;
 
-
-/**
- * Marco Amadei
- * 10/03/2018
- * 
- * MenuGui: Classe per gestire tramite interfaccia GUI il menu principale di Java Chess
- */
-
 import javax.swing.*;
 
 import Sound.Audio;
@@ -102,12 +94,10 @@ public class MenuGUI extends JFrame{
     }
     
 	
-	private void OpenSettingsGUI()
-	{
+	private void OpenSettingsGUI(){
 		Audio.playSound("src\\clips\\button_01.wav");
 		
-		if (openedSettings!=null)
-		{
+		if (openedSettings!=null){
 			openedSettings.OpenSettings();
 		}
 		else
@@ -116,8 +106,7 @@ public class MenuGUI extends JFrame{
 		}
 	}
     
-    private void CreateNewGame()
-    {
+    private void CreateNewGame(){
 		Audio.playSound("src\\clips\\button_01.wav");
     	new NewGameConfigGUI();
     }

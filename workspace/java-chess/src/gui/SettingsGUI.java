@@ -1,12 +1,5 @@
 package gui;
 
-/**
- * Marco Amadei
- * 16/03/2018
- * 
- * SettingsGUI: Classe per gestire tramite interfaccia GUI le impostazioni
- */
-
 import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -111,29 +104,29 @@ public class SettingsGUI extends JFrame
         setVisible(true);
     }
     
-	private void OnLanguageChanged(String newLanguage)
-    {
+	private void OnLanguageChanged(String newLanguage)	{
+		
     	Translations.setlanguage(Translations.Language.valueOf(newLanguage));
     }
 	
-	private void EnableHints(boolean _enabled)
-	{
-		SettingImpl.globalSettings.isHintEnabled=_enabled;
+	private void EnableHints(boolean _enabled)	{
+		
+		settings.GlobalSettingsImpl.isHintEnabled = _enabled;
 	}
 	
-	private void EnableSounds(boolean _enabled)
-	{
-		SettingImpl.globalSettings.isAudioEnabled=_enabled;
+	private void EnableSounds(boolean _enabled)	{
+		
+		settings.GlobalSettingsImpl.isAudioEnabled = _enabled;
 	}
     
-    private void SaveAndClose()
-    {
+    private void SaveAndClose()	{
+    	
 		Audio.playSound("src\\clips\\button_01.wav");
     	setVisible(false); //you can't see me!
     }
     
-    public void OpenSettings()
-    {
+    public void OpenSettings()	{
+    	
     	setVisible(true);
     }
 }

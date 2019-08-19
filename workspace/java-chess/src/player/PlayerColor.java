@@ -20,7 +20,4 @@ public enum PlayerColor {
 	public String getTxt() {
 		return txt;
 	}
-	
-	
-
 }

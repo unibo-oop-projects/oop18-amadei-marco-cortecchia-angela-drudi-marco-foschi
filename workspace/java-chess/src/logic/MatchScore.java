@@ -1,7 +1,10 @@
 package logic;
 
-public class MatchScore {
+import java.io.Serializable;
 
+public class MatchScore implements Serializable {
+
+	private static final long serialVersionUID = 1L;
 	String player1;
 	String player2;
 	private final int score1;
@@ -17,7 +20,16 @@ public class MatchScore {
 	public int finalScore1() {
 		return score1;
 	}
+	
 	public int finalScore2() {
 		return score2;
+	}
+	
+	public String player1() {
+		return player1;
+	}
+	
+	public String player2() {
+		return player2;
 	}
 }
