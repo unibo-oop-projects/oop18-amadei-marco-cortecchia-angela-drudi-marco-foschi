@@ -15,6 +15,7 @@ import settings.Translations;
 
 public class HelpGUI extends JFrame{
 	
+	private static final long serialVersionUID = 1L;
 	private JButton close;
 	private JPanel layout;
 	private JLabel text;
