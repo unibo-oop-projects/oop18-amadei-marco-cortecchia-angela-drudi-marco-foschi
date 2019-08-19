@@ -1,72 +1,43 @@
 package profile;
 
-import java.io.File;
-import java.io.FileWriter;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
-
-import player.UserImpl;
-import settings.GlobalSettings;
-import settings.GlobalSettingsImpl;
-import profile.Player;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import profile.PlayerImpl;
 
-public class HistoryImpl implements History {
+public class HistoryImpl implements History, Serializable {
 
+	private static final long serialVersionUID = 1L;
+	public List<PlayerImpl> matches = new ArrayList<>();
 	
-	//implementa o estende classe serializable
-	
-	//SALVARE DATI UTENTE SU FILE E POI TROVARE UN MODO DI CARICARLI RICREANDO UN "PROFILO UTENTE"
-	
-	//TODO LISTA DI OGGETTI, I CUI OGGETTI SONO FILE CON LE INFO DEL GIOCO FINITO 
-	
-	
-	static String path = "C:/History.txt";
-	private int maxRead = 5000;
-	
-	
-	public HistoryImpl() {
-		try {
-			createMyFile();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}	
+	public void addMatch(PlayerImpl scores) { //TODO dovrei prendere solo le vittorie nella ranking
+		matches.add(scores); 
+	}
+
+	public void serialize() throws IOException {
+		FileOutputStream fos = new FileOutputStream("History");
+		ObjectOutputStream oos = new ObjectOutputStream(fos);
+		oos.writeObject(this);
+		oos.close();
+		fos.close();
 	}
 	
-	//TODO EVENTUALLY REMOVE SYSOUT S METHODS IN THE TRY-CATCH
-	
-	public boolean createMyFile() throws IOException {
-		File file = new File(path);
-		if(file.exists() || file.createNewFile()) {
-			FileWriter fw = new FileWriter(path);
-			return true;
-		}
-		else {
-			System.out.println("An error occurred creating file " + path);
-			return false;
-		}
+	public static HistoryImpl deserialize() throws ClassNotFoundException, IOException {
+		FileInputStream fis = new FileInputStream("History");
+		ObjectInputStream ois = new ObjectInputStream(fis);
+		HistoryImpl history = (HistoryImpl) ois.readObject();
+		fis.close();
+		ois.close();
+		return history;
 	}
 	
-	public void writeOnFile() throws IOException{
-		if(createMyFile()) {
-			try {
-				File file = new File(path);
-				FileWriter fw = new FileWriter(file);
-				fw.write("-Player: " + UserImpl.username + "\n\t-Points: " + PlayerImpl.points + "\n\t-Number of moves: " 
-						+ PlayerImpl.nMoves + "\n\t-Difficulty: " + PlayerImpl.diff + "\n\t-Victory: " + PlayerImpl.victory + "\n\n\n");
-				//TODO in fw.write mancano i dati riguardanti a giorno, orario e durata partita
-				fw.flush();
-				fw.close();
-			} catch(IOException e){
-				e.printStackTrace();
-			}
-		}else {
-			System.out.println("An error occurred.");
-		}
-	}	
+	public void deleteHistory() throws ClassNotFoundException, IOException {
+		this.matches.clear();
+		this.serialize();
+	}
 }
-
-//TODO METODO PER CANCELLARE STORICO
-
-
-//objectoutputstream 
-//

@@ -4,7 +4,11 @@ import java.io.IOException;
 
 public interface History {
 
-	boolean createMyFile() throws IOException;
+	void addMatch(PlayerImpl scores);
 	
-	void writeOnFile() throws IOException;
+	void deleteHistory() throws ClassNotFoundException, IOException;
+	
+//	boolean createMyFile() throws IOException;
+//	
+//	void writeOnFile() throws IOException;
 }
