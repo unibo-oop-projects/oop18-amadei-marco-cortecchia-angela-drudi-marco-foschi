@@ -1,4 +1,4 @@
-package profile;
+package test;
 
 import static org.junit.jupiter.api.Assertions.*;
 import java.io.IOException;
@@ -6,6 +6,8 @@ import java.util.Date;
 
 import org.junit.jupiter.api.Test;
 import logic.MatchScore;
+import profile.HistoryImpl;
+import profile.PlayerImpl;
 
 class TestHistoryImpl {
 
