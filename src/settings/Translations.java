@@ -482,11 +482,11 @@ public class Translations {
 				case ENGLISH:
 					return "Keep playing";
 				case GERMAN:
-					return "";
+					return "Weiterspielen";
 				case SPANISH:
-					return "";
+					return "Seguir jugando";
 				case FRENCH:
-					return "";
+					return "Continuer à jouer";
 				default: throw new IllegalStateException();
 				}
 				
