@@ -35,28 +35,28 @@ public class Translations {
 
 			case "help1":
 				switch(language) {
-				case ITALIAN:
-					return "<html>Clicca su una tua pedina e ti appariranno dei suggerimenti di possibili<br>"
-							+ " mosse evidenziando le celle in giallo, successivamente cliccando su<br>"
-							+ " una delle celle evidenziate in giallo la pedina si spostera in quella cella.</html>";
-				case ENGLISH:
-					return "<html>Click on one of your pawns and you will see suggestions of possible moves<br>"
-							+ " by highlighting the cells in yellow, then clicking on one of the cells<br>"
-							+ " highlighted in yellow the pawn will move into that cell.</html>";
-				case GERMAN:
-					return "<html>Klicken Sie auf einen Ihrer Bauern, und Sie sehen Vorschläge für mögliche Züge<br>"
-							+ ", indem Sie die Zellen gelb markieren. Klicken Sie anschließend auf eine der<br>"
-							+ " gelb markierten Zellen, um den Bauern in diese Zelle zu bewegen.</html>";
-				case SPANISH:
-					return "<html>Haga clic en uno de sus peones y verá sugerencias de posibles movimientos<br>"
-							+ " resaltando las celdas en amarillo, luego haciendo clic en una de las celdas<br>"
-							+ " resaltadas en amarillo, el peón se moverá a esa celda.</html>";
-				case FRENCH:
-					return "<html>Cliquez sur l'un de vos pions et vous verrez des suggestions de mouvements<br>"
-							+ " possibles en mettant en surbrillance les cellules en jaune, puis en cliquant<br>"
-							+ " sur l'une des cellules surlignées en jaune, le pion se déplacera dans cette cellule.</html>";
-				default:
-					throw new IllegalStateException();
+					case ITALIAN:
+						return "<html>Clicca su una tua pedina e ti appariranno dei suggerimenti di possibili<br>"
+								+ " mosse evidenziando le celle in giallo, successivamente cliccando su<br>"
+								+ " una delle celle evidenziate in giallo la pedina si spostera in quella cella.</html>";
+					case ENGLISH:
+						return "<html>Click on one of your pawns and you will see suggestions of possible moves<br>"
+								+ " by highlighting the cells in yellow, then clicking on one of the cells<br>"
+								+ " highlighted in yellow the pawn will move into that cell.</html>";
+					case GERMAN:
+						return "<html>Klicken Sie auf einen Ihrer Bauern, und Sie sehen Vorschläge für mögliche Züge<br>"
+								+ ", indem Sie die Zellen gelb markieren. Klicken Sie anschließend auf eine der<br>"
+								+ " gelb markierten Zellen, um den Bauern in diese Zelle zu bewegen.</html>";
+					case SPANISH:
+						return "<html>Haga clic en uno de sus peones y verá sugerencias de posibles movimientos<br>"
+								+ " resaltando las celdas en amarillo, luego haciendo clic en una de las celdas<br>"
+								+ " resaltadas en amarillo, el peón se moverá a esa celda.</html>";
+					case FRENCH:
+						return "<html>Cliquez sur l'un de vos pions et vous verrez des suggestions de mouvements<br>"
+								+ " possibles en mettant en surbrillance les cellules en jaune, puis en cliquant<br>"
+								+ " sur l'une des cellules surlignées en jaune, le pion se déplacera dans cette cellule.</html>";
+					default:
+						throw new IllegalStateException();
 				}
 				
 			case "checkMate":
@@ -109,51 +109,51 @@ public class Translations {
 					
 			case "Statistics":
 				switch(language){
-				case ITALIAN:
-					return "Dati statistici";
-				case ENGLISH:
-					return "Statistics";
-				case GERMAN:
-					return "Statistiken";
-				case SPANISH:
-					return "datos estadísticos";
-				case FRENCH:
-					return "Statistiques";
-				default:
-					throw new IllegalStateException();
+					case ITALIAN:
+						return "Dati statistici";
+					case ENGLISH:
+						return "Statistics";
+					case GERMAN:
+						return "Statistiken";
+					case SPANISH:
+						return "Datos estadísticos";
+					case FRENCH:
+						return "Statistiques";
+					default:
+						throw new IllegalStateException();
 				}
 				
 			case "statistics_title":
 				switch(language){
-				case ITALIAN:
-					return "Statistiche";
-				case ENGLISH:
-					return "Statistics";
-				case GERMAN:
-					return "Statistiken";
-				case SPANISH:
-					return "datos estadísticos";
-				case FRENCH:
-					return "Statistiques";
-				default:
-					throw new IllegalStateException();
+					case ITALIAN:
+						return "Statistiche";
+					case ENGLISH:
+						return "Statistics";
+					case GERMAN:
+						return "Statistiken";
+					case SPANISH:
+						return "datos estadísticos";
+					case FRENCH:
+						return "Statistiques";
+					default:
+						throw new IllegalStateException();
 				}
 					
 
 			case "Bishop.png":
 				switch(language) {
-				case ITALIAN:
-					return "Alfiere";
-				case ENGLISH:
-					return "Bishop";
-				case GERMAN:
-					return "Läufer";
-				case SPANISH:
-					return "Perón";
-				case FRENCH:
-					return "Pion";
-				default:
-					throw new IllegalStateException();
+					case ITALIAN:
+						return "Alfiere";
+					case ENGLISH:
+						return "Bishop";
+					case GERMAN:
+						return "Läufer";
+					case SPANISH:
+						return "Perón";
+					case FRENCH:
+						return "Pion";
+					default:
+						throw new IllegalStateException();
 				}
 				
 			case "King.png":
@@ -363,22 +363,6 @@ public class Translations {
 				default:
 					throw new IllegalStateException();
 				}
-			
-			case "statistics":
-					switch(language) {
-					case ITALIAN:
-						return "Statistiche";
-					case ENGLISH:
-						return "Statistics";
-					case GERMAN:
-						return "";
-					case SPANISH:
-						return "";
-					case FRENCH:
-						return "";
-					default:
-						throw new IllegalStateException();
-				}
 					
 			case "close":
 				switch(language) {
@@ -387,11 +371,11 @@ public class Translations {
 					case ENGLISH:
 						return "Close";
 					case GERMAN:
-						return "";
+						return "Schließen";
 					case SPANISH:
-						return "";
+						return "Cerrar";
 					case FRENCH:
-						return "";
+						return "Fermer";
 					default:
 						throw new IllegalStateException();
 				}
@@ -765,7 +749,7 @@ public class Translations {
 			}
 				
 			case "timesettings":
-					switch(language) {
+				switch(language) {
 					case ITALIAN:
 						return "Cronometro";
 					case ENGLISH:
@@ -778,13 +762,13 @@ public class Translations {
 						return "Chronom�tre";
 					default:
 						throw new IllegalStateException();
-					}
+				}
 					
 			case "skinpack":
 					return "Skin Pack";
 					
-		case "player1name":
-					switch(language) {
+			case "player1name":
+				switch(language) {
 					case ITALIAN:
 						return "Nome Giocatore 1";
 					case ENGLISH:
@@ -797,23 +781,24 @@ public class Translations {
 						return "Nom joueur 1";
 					default:
 						throw new IllegalStateException();
-					}
+				}
 
-		case "back":
-			switch(language) {
-			case ITALIAN:
-				return "Indietro";
-			case ENGLISH:
-				return "Back";
-			case GERMAN:
-				return "Zur�ck";
-			case SPANISH:
-				return "Atr�s";
-			case FRENCH:
-				return "Retour";
-			default:
-				throw new IllegalStateException();
-			}
+			case "back":
+				switch(language) {
+				case ITALIAN:
+					return "Indietro";
+				case ENGLISH:
+					return "Back";
+				case GERMAN:
+					return "Zurück";
+				case SPANISH:
+					return "Atrás";
+				case FRENCH:
+					return "Retour";
+				default:
+					throw new IllegalStateException();
+				}
+			
 			case "player2name":
 				switch(language) {
 				case ITALIAN:
@@ -829,8 +814,8 @@ public class Translations {
 				default:
 					throw new IllegalStateException();
 				}
-		case "isai":
-					switch(language) {
+			case "isai":
+				switch(language) {
 					case ITALIAN:
 						return "E' IA";
 					case ENGLISH:
@@ -843,23 +828,24 @@ public class Translations {
 						return "Est l'IA";
 					default:
 						throw new IllegalStateException();
-					}
+				}
 
-		case "matches":
-			switch(language) {
-			case ITALIAN:
-				return "Partite";
-			case ENGLISH:
-				return "Matches";
-			case GERMAN:
-				return "Streichh�lzer";
-			case SPANISH:
-				return "Cerillas";
-			case FRENCH:
-				return "Allumettes";
-			default:
-				throw new IllegalStateException();
-			}
+			case "matches":
+				switch(language) {
+					case ITALIAN:
+						return "Partite";
+					case ENGLISH:
+						return "Matches";
+					case GERMAN:
+						return "Streichhölzer";
+					case SPANISH:
+						return "Cerillas";
+					case FRENCH:
+						return "Allumettes";
+					default:
+						throw new IllegalStateException();
+				}
+				
 			case "white":
 				switch(language) {
 					case ITALIAN:
@@ -926,53 +912,53 @@ public class Translations {
 						throw new IllegalStateException();
 				}
 
-				case "eatlist":
-					switch(language) {
-						case ITALIAN:
-							return "Lista Mangiate";
-						case ENGLISH:
-							return "Eat List";
-						case GERMAN:
-							return "Eated Liste";
-						case SPANISH:
-							return "Lista comido";
-						case FRENCH:
-							return "Liste mang�";
-						default:
-							throw new IllegalStateException();
-					}
+			case "eatlist":
+				switch(language) {
+					case ITALIAN:
+						return "Lista Mangiate";
+					case ENGLISH:
+						return "Eat List";
+					case GERMAN:
+						return "Eated Liste";
+					case SPANISH:
+						return "Lista comido";
+					case FRENCH:
+						return "Liste mang�";
+					default:
+						throw new IllegalStateException();
+				}
 
-					case "hintsenabled":
-						switch(language) {
-							case ITALIAN:
-								return "Abilita Aiuti";
-							case ENGLISH:
-								return "Hints Enabled";
-							case GERMAN:
-								return "Hilfe aktivieren";
-							case SPANISH:
-								return "Habilitar ayuda";
-							case FRENCH:
-								return "Activer l'aide";
-							default:
-								throw new IllegalStateException();
-						}
+			case "hintsenabled":
+				switch(language) {
+					case ITALIAN:
+						return "Abilita Aiuti";
+					case ENGLISH:
+						return "Hints Enabled";
+					case GERMAN:
+						return "Hilfe aktivieren";
+					case SPANISH:
+						return "Habilitar ayuda";
+					case FRENCH:
+						return "Activer l'aide";
+					default:
+						throw new IllegalStateException();
+				}
 
-						case "soundsenabled":
-							switch(language) {
-								case ITALIAN:
-									return "Abilita Suoni";
-								case ENGLISH:
-									return "Sounds Enabled";
-								case GERMAN:
-									return "Sounds Aktiviert";
-								case SPANISH:
-									return "Sonidos Habilitados";
-								case FRENCH:
-									return "Sons Activ�s";
-								default:
-									throw new IllegalStateException();
-							}
+			case "soundsenabled":
+				switch(language) {
+					case ITALIAN:
+						return "Abilita Suoni";
+					case ENGLISH:
+						return "Sounds Enabled";
+					case GERMAN:
+						return "Sounds Aktiviert";
+					case SPANISH:
+						return "Sonidos Habilitados";
+					case FRENCH:
+						return "Sons Activ�s";
+					default:
+						throw new IllegalStateException();
+				}
 
 			case "clear":
 				switch(language) {
@@ -988,7 +974,7 @@ public class Translations {
 						return "Effacer l'historique";
 					default:
 						throw new IllegalStateException();
-					}
+				}
 
 			case "nohistory":
 				switch(language) {
@@ -1004,7 +990,7 @@ public class Translations {
 						return "Aucun historique trouv�";
 					default:
 						throw new IllegalStateException();
-					}
+				}
 		}
 	}
 }

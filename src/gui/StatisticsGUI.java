@@ -26,7 +26,6 @@ public class StatisticsGUI extends JFrame{
 	private JButton clear = new JButton("Clear");
 	private JLabel title = new JLabel("\"<html><font color='yellow'>Statistics</font><font color='red'></font>\"");
 	private JButton showHistory = new JButton("history");
-	
 	JPanel MainPanel;
 	
 	public StatisticsGUI() {
@@ -71,12 +70,11 @@ public class StatisticsGUI extends JFrame{
         setVisible(true);
 	}
 	
+	/**
+	 * method to open a new JPanel with the history of the matches
+	 */
 	private void ShowHistory() {
-		//TODO robe
 		try {
-
-			System.out.println("Entra");
-			
 			this.remove(MainPanel);
 			
 			//MAIN PANEL SETUP
@@ -90,8 +88,6 @@ public class StatisticsGUI extends JFrame{
 			
 			constraints.anchor = GridBagConstraints.CENTER;
 			constraints.insets = new Insets(10, 10, 10, 10);
-			
-			System.out.println("Inizia a disegnare");
 			
 			int height=0;
 			
@@ -155,6 +151,9 @@ public class StatisticsGUI extends JFrame{
 		}
 	}
 	
+	/**
+	 * method to close the panel of the statistics
+	 */
 	private void closeStatistics() {
 		setVisible(false);
 	}

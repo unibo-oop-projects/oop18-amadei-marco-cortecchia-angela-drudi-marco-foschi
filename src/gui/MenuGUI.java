@@ -58,7 +58,7 @@ public class MenuGUI extends JFrame{
         statistics.addActionListener(e -> {WatchStatistics();});
         statistics.setBackground(Color.WHITE);
         statistics.setForeground(Color.BLACK);
-        new TextToTranslationJButton(statistics,"statistics");
+        new TextToTranslationJButton(statistics,"Statistics");
         constraints.gridx = 1;
         constraints.gridy = 2;
         MainPanel.add(statistics,constraints);
