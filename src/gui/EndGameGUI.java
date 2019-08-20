@@ -13,6 +13,7 @@ import javax.swing.Box;
 
 
 import ai.ColumnLayout;
+import settings.Translations;
 
 public class EndGameGUI extends JFrame{
 
@@ -21,6 +22,8 @@ public class EndGameGUI extends JFrame{
 	private JPanel mainPanel = new JPanel(new ColumnLayout());
 	private JTextArea playerName;
 	private JTextArea playerScore;
+	private JTextArea winner;
+	private JTextArea score;
 	private JButton nextOperationButton;
 	
 	/**
@@ -31,10 +34,13 @@ public class EndGameGUI extends JFrame{
 	 * @param gui the current chessboard gui
 	 */
 	public EndGameGUI(String winnerPlayerName, int winnerPlayerScore, boolean nextPhase ,BoardGUI gui) {
-		       
-		playerName = new JTextArea("Vincitore: "+winnerPlayerName);
-		playerScore =  new JTextArea("Punteggio: "+ String.valueOf(winnerPlayerScore));
-		nextOperationButton = new JButton(nextPhase? "Continua a giocare" : "Chiudi" );
+		
+		String winnerTradotto= Translations.getTranslation("Winner");
+		playerName = new JTextArea(winnerTradotto+ ": " + winnerPlayerName);
+		String scoreTradotto = Translations.getTranslation("score");
+		playerScore = new JTextArea(scoreTradotto+ ": " + String.valueOf(winnerPlayerScore));
+		
+		nextOperationButton = new JButton(nextPhase? "keep playing" : "close" );
 		nextOperationButton.addActionListener( evt -> {
 			Audio.playSound("/clips/button_01.wav");
 			gui.OnEndGameGUIClosed();

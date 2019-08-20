@@ -475,6 +475,21 @@ public class Translations {
 					throw new IllegalStateException();
 				}
 			
+			case "keep playing":
+				switch (language) {
+				case ITALIAN:
+					return "Continua a giocare";
+				case ENGLISH:
+					return "Keep playing";
+				case GERMAN:
+					return "";
+				case SPANISH:
+					return "";
+				case FRENCH:
+					return "";
+				default: throw new IllegalStateException();
+				}
+				
 			case "score":
 				switch(language) {
 				case ITALIAN:
@@ -684,6 +699,22 @@ public class Translations {
 					throw new IllegalStateException();
 				}
 				
+			case "Winner":
+				switch(language) {
+				case ITALIAN:
+					return "Vincitore";
+				case ENGLISH:
+					return "Winner";
+				case GERMAN:
+					return "Gewinner";
+				case SPANISH:
+					return "Ganador";
+				case FRENCH:
+					return "Gagnant";
+				default:
+					throw new IllegalStateException();
+				}
+				
 			case "Time":
 				switch(language) {
 				case ITALIAN:
@@ -725,7 +756,7 @@ public class Translations {
 				case GERMAN:
 					return "Dimension";
 				case SPANISH:
-					return "Dimensi�n";
+					return "Dimensión";
 				case FRENCH:
 					return "Dimension";
 				default:
@@ -735,7 +766,7 @@ public class Translations {
 			case "difficulty":
 				switch(language) {
 				case ITALIAN:
-					return "Difficolta'";
+					return "Difficoltà";
 				case ENGLISH:
 					return "Difficulty";
 				case GERMAN:
@@ -743,7 +774,7 @@ public class Translations {
 				case SPANISH:
 					return "Dificultad";
 				case FRENCH:
-					return "Difficult�";
+					return "Difficulté";
 				default:
 					throw new IllegalStateException();
 			}
@@ -757,9 +788,9 @@ public class Translations {
 					case GERMAN:
 						return "Stoppuhr";
 					case SPANISH:
-						return "Cron�grafo";
+						return "Cronógrafo";
 					case FRENCH:
-						return "Chronom�tre";
+						return "Chronométre";
 					default:
 						throw new IllegalStateException();
 				}
@@ -905,7 +936,7 @@ public class Translations {
 					case GERMAN:
 						return "Kapitulation";
 					case SPANISH:
-						return "Rendici�n";
+						return "Rendición";
 					case FRENCH:
 						return "Abandon";
 					default:
@@ -923,7 +954,7 @@ public class Translations {
 					case SPANISH:
 						return "Lista comido";
 					case FRENCH:
-						return "Liste mang�";
+						return "Liste mangé";
 					default:
 						throw new IllegalStateException();
 				}
@@ -955,7 +986,7 @@ public class Translations {
 					case SPANISH:
 						return "Sonidos Habilitados";
 					case FRENCH:
-						return "Sons Activ�s";
+						return "Sons Activés";
 					default:
 						throw new IllegalStateException();
 				}
@@ -967,7 +998,7 @@ public class Translations {
 					case ENGLISH:
 						return "Delete Hitory";
 					case GERMAN:
-						return "Verlauf l�schen";
+						return "Verlauf löschen";
 					case SPANISH:
 						return "Borrar historial";
 					case FRENCH:
@@ -983,11 +1014,11 @@ public class Translations {
 					case ENGLISH:
 						return "No history found";
 					case GERMAN:
-						return "Keine Geschichte gefundenVerlauf l�schen";
+						return "Keine Geschichte gefunden";
 					case SPANISH:
-						return "No se encontr� historia";
+						return "No se encontré historia";
 					case FRENCH:
-						return "Aucun historique trouv�";
+						return "Aucun historique trouvé";
 					default:
 						throw new IllegalStateException();
 				}
