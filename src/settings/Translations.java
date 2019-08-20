@@ -277,22 +277,6 @@ public class Translations {
 					throw new IllegalStateException();
 				}
 				
-			case "difficulty":
-				switch(language) {
-				case ITALIAN:
-					return "DifficoltÃ ";
-				case ENGLISH:
-					return "Difficulty";
-				case GERMAN:
-					return "Schwierigkeit";
-				case SPANISH:
-					return "Difficultad";
-				case FRENCH:
-					return "DifficulttÃ©";
-				default:
-					throw new IllegalStateException();
-				}
-				
 			case "rematch":
 				switch(language) {
 				case ITALIAN:
@@ -716,14 +700,241 @@ public class Translations {
 				case ENGLISH:
 					return "Dimension";
 				case GERMAN:
-					return "";
+					return "Dimension";
 				case SPANISH:
-					return "";
+					return "Dimensión";
 				case FRENCH:
-					return "";
+					return "Dimension";
 				default:
 					throw new IllegalStateException();
 				}
+
+			case "difficulty":
+				switch(language) {
+				case ITALIAN:
+					return "Difficolta'";
+				case ENGLISH:
+					return "Difficulty";
+				case GERMAN:
+					return "Schwierigkeit";
+				case SPANISH:
+					return "Dificultad";
+				case FRENCH:
+					return "Difficulté";
+				default:
+					throw new IllegalStateException();
+			}
+				
+			case "timesettings":
+					switch(language) {
+					case ITALIAN:
+						return "Cronometro";
+					case ENGLISH:
+						return "Time Settings";
+					case GERMAN:
+						return "Stoppuhr";
+					case SPANISH:
+						return "Cronógrafo";
+					case FRENCH:
+						return "Chronomètre";
+					default:
+						throw new IllegalStateException();
+					}
+					
+			case "skinpack":
+					return "Skin Pack";
+					
+		case "player1name":
+					switch(language) {
+					case ITALIAN:
+						return "Nome Giocatore 1";
+					case ENGLISH:
+						return "Player 1 Name";
+					case GERMAN:
+						return "Name Spieler 1";
+					case SPANISH:
+						return "Nombre jugador 1";
+					case FRENCH:
+						return "Nom joueur 1";
+					default:
+						throw new IllegalStateException();
+					}
+
+		case "back":
+			switch(language) {
+			case ITALIAN:
+				return "Indietro";
+			case ENGLISH:
+				return "Back";
+			case GERMAN:
+				return "Zurück";
+			case SPANISH:
+				return "Atrás";
+			case FRENCH:
+				return "Retour";
+			default:
+				throw new IllegalStateException();
+			}
+			case "player2name":
+				switch(language) {
+				case ITALIAN:
+					return "Nome Giocatore 2";
+				case ENGLISH:
+					return "Player 2 Name";
+				case GERMAN:
+					return "Name Spieler 2";
+				case SPANISH:
+					return "Nombre jugador 2";
+				case FRENCH:
+					return "Nom joueur 2";
+				default:
+					throw new IllegalStateException();
+				}
+		case "isai":
+					switch(language) {
+					case ITALIAN:
+						return "E' IA";
+					case ENGLISH:
+						return "Is AI";
+					case GERMAN:
+						return "Ist AI";
+					case SPANISH:
+						return "Es AI";
+					case FRENCH:
+						return "Est l'IA";
+					default:
+						throw new IllegalStateException();
+					}
+
+		case "matches":
+			switch(language) {
+			case ITALIAN:
+				return "Partite";
+			case ENGLISH:
+				return "Matches";
+			case GERMAN:
+				return "Streichhölzer";
+			case SPANISH:
+				return "Cerillas";
+			case FRENCH:
+				return "Allumettes";
+			default:
+				throw new IllegalStateException();
+			}
+			case "white":
+				switch(language) {
+					case ITALIAN:
+						return "BIANCHI";
+					case ENGLISH:
+						return "WHITE";
+					case GERMAN:
+						return "WEISS";
+					case SPANISH:
+						return "BLANCO";
+					case FRENCH:
+						return "BLANC";
+					default:
+						throw new IllegalStateException();
+				}
+
+			case "black":
+				switch(language) {
+					case ITALIAN:
+						return "NERI";
+					case ENGLISH:
+						return "BLACK";
+					case GERMAN:
+						return "SCHWARZ";
+					case SPANISH:
+						return "NEGRO";
+					case FRENCH:
+						return "NOIRE";
+					default:
+						throw new IllegalStateException();
+				}
+
+
+			case "remainingtime":
+				switch(language) {
+					case ITALIAN:
+						return "Tempo Rimanente";
+					case ENGLISH:
+						return "Remaining Time";
+					case GERMAN:
+						return "Verbleibende Zeit";
+					case SPANISH:
+						return "Tiempo restante";
+					case FRENCH:
+						return "Temps restant";
+					default:
+						throw new IllegalStateException();
+				}	
+
+
+			case "surrender":
+				switch(language) {
+					case ITALIAN:
+						return "Arrenditi";
+					case ENGLISH:
+						return "Surrender";
+					case GERMAN:
+						return "Kapitulation";
+					case SPANISH:
+						return "Rendición";
+					case FRENCH:
+						return "Abandon";
+					default:
+						throw new IllegalStateException();
+				}
+
+				case "eatlist":
+					switch(language) {
+						case ITALIAN:
+							return "Lista Mangiate";
+						case ENGLISH:
+							return "Eat List";
+						case GERMAN:
+							return "Eated Liste";
+						case SPANISH:
+							return "Lista comido";
+						case FRENCH:
+							return "Liste mangé";
+						default:
+							throw new IllegalStateException();
+					}
+
+					case "hintsenabled":
+						switch(language) {
+							case ITALIAN:
+								return "Abilita Aiuti";
+							case ENGLISH:
+								return "Hints Enabled";
+							case GERMAN:
+								return "Hilfe aktivieren";
+							case SPANISH:
+								return "Habilitar ayuda";
+							case FRENCH:
+								return "Activer l'aide";
+							default:
+								throw new IllegalStateException();
+						}
+
+						case "soundsenabled":
+							switch(language) {
+								case ITALIAN:
+									return "Abilita Suoni";
+								case ENGLISH:
+									return "Sounds Enabled";
+								case GERMAN:
+									return "Sounds Aktiviert";
+								case SPANISH:
+									return "Sonidos Habilitados";
+								case FRENCH:
+									return "Sons Activés";
+								default:
+									throw new IllegalStateException();
+							}
+
 		}
 	}
 }

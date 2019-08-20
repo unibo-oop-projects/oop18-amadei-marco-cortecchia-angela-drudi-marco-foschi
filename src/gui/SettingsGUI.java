@@ -79,7 +79,7 @@ public class SettingsGUI extends JFrame
 
         //enable hints 
         hintsEnabled.addActionListener(e -> {EnableHints(hintsEnabled.isSelected());});
-        //new TextTotranslationJCheckBox(hintsEnabled,"hintsEnabled");
+        new TextTotranslationJCheckBox(hintsEnabled,"hintsenabled");
         constraints.gridx = 0;
         constraints.gridy = 3;
         hintsEnabled.setBackground(Color.WHITE);
@@ -89,7 +89,7 @@ public class SettingsGUI extends JFrame
 
         //enable sounds 
         soundsEnabled.addActionListener(e -> {EnableSounds(soundsEnabled.isSelected());});
-        //new TextTotranslationJCheckBox(soundsEnabled,"soundEnabled");
+        new TextTotranslationJCheckBox(soundsEnabled,"soundsenabled");
         constraints.gridx = 0;
         constraints.gridy = 4;
         soundsEnabled.setBackground(Color.WHITE);

@@ -100,6 +100,7 @@ public class BoardGUI extends JFrame
         constraints.gridx = 0;
         constraints.gridy = maxJ/2;
         MainPanel.add(help,constraints);
+        new TextToTranslationJButton(help, "help");
         
         //close button
         close.setBackground(Color.WHITE);
@@ -108,6 +109,7 @@ public class BoardGUI extends JFrame
         constraints.gridx = 2;
         constraints.gridy = maxJ/2;
         MainPanel.add(close,constraints);
+        new TextToTranslationJButton(close, "surrender");
 
         //turno
         constraints.gridx = 0;
@@ -116,7 +118,7 @@ public class BoardGUI extends JFrame
 
         //tempo
         constraints.gridx = 1;
-        constraints.gridy = 1;
+        constraints.gridy = maxJ/2;
         MainPanel.add(time,constraints);
 
         //eatList
@@ -137,12 +139,12 @@ public class BoardGUI extends JFrame
     
     public void updateRemainingTime(int rtime)
     {
-        time.setText("<html><center><font color='white'>Remaining Time<br>"+rtime+"</font></center>");
+        time.setText("<html><center><font color='white'>"+Translations.getTranslation("remainingtime")+"<br>"+rtime+"</font></center>");
     }
     
     public void UpdateGUI()
     {
-    	String currentColor=matchManager.getGameLogic().getCurrentPlayerColor()==PlayerColor.BLACK?"<font color='black'>BLACK</font>":"<font color='white'>WHITE</font>";
+    	String currentColor=matchManager.getGameLogic().getCurrentPlayerColor()==PlayerColor.BLACK?"<font color='black'>"+Translations.getTranslation("black")+"</font>":"<font color='white'>"+Translations.getTranslation("white")+"</font>";
     	turno.setText("<html><font color='yellow'>"+Translations.getTranslation("turn")+"</font><font color='red'><br>"+matchManager.players[matchManager.getGameLogic().getCurrentPlayer()].nickname+"<br>"+currentColor);
 		Cell cells[][]=matchManager.getBoard().getCellMatrix();
         for (int i=0; i< maxI; i++)
@@ -340,7 +342,7 @@ public class BoardGUI extends JFrame
     }
     
     public void updateEatList(){
-    	String eatListText=matchManager.getGameLogic().eat.size()>0? "<html><font color='yellow'>Eat List</font>":"";
+    	String eatListText=matchManager.getGameLogic().eat.size()>0? "<html><font color='yellow'>"+Translations.getTranslation("eatlist")+"</font>":"";
     	for (Piece p: matchManager.getGameLogic().eat)
     	{
     		String colorStart=p.getOwner()==PlayerColor.WHITE?"<font color='white'>":"<font color='black'>";

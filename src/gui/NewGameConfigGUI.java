@@ -17,6 +17,7 @@ import logic.PlayerType;
 import settings.MatchSettings;
 import settings.MatchSettings.GameMode;
 import settings.MatchSettings.GameTime;
+import settings.Translations;
 import settings.MatchSettings.Difficulty;
 
 public class NewGameConfigGUI extends JFrame
@@ -27,7 +28,6 @@ public class NewGameConfigGUI extends JFrame
     private JButton close = new JButton("Back");
     private JLabel up_title = new JLabel("<html><font color='yellow'>New Game</font><font color='red'></font>");
     private JComboBox<String> difficultyDD= new JComboBox<>();
-    private JComboBox<String> gameModeDD= new JComboBox<>();
     private JComboBox<String> skinsDD= new JComboBox<>();
     private JComboBox<String> timeDD= new JComboBox<>();
     private JTextField playerName1=new JTextField();
@@ -43,7 +43,7 @@ public class NewGameConfigGUI extends JFrame
         //SETUP MAIN PANEL
         JPanel MainPanel = new JPanel(new GridBagLayout());
         MainPanel.setBorder(BorderFactory.createTitledBorder(
-                BorderFactory.createEtchedBorder(), "<html><font color='white'>New Game"));
+                BorderFactory.createEtchedBorder(), "<html><font color='white'>"+Translations.getTranslation("newgame")));
         GridBagConstraints constraints = new GridBagConstraints();
         MainPanel.setOpaque(true);
         MainPanel.setBackground(Color.GRAY);
@@ -52,17 +52,11 @@ public class NewGameConfigGUI extends JFrame
         constraints.anchor = GridBagConstraints.CENTER;
         constraints.insets = new Insets(10, 10, 10, 10);
 
-        //TITLE
-        constraints.gridx = 1;
-        constraints.gridy = 0;
-        new TextToTranslationJLabel(up_title,"newgame");
-        MainPanel.add(up_title,constraints);
-        up_title.setForeground(Color.white);
-
         //DIFFICULTY
         constraints.gridx = 0;
         constraints.gridy = 1;
         JLabel label1=new JLabel("Difficulty");
+        new TextToTranslationJLabel(label1, "difficulty");
         label1.setForeground(Color.white);
         MainPanel.add(label1,constraints);
         //new TextToTranslationJLabel(label1,"difficulty");
@@ -82,33 +76,11 @@ public class NewGameConfigGUI extends JFrame
         MainPanel.add(difficultyDD,constraints);
 
 
-        //GAMEMODE
-        constraints.gridx = 0;
-        constraints.gridy = 2;
-        JLabel label2=new JLabel("Game mode");
-        label2.setForeground(Color.white);
-        MainPanel.add(label2,constraints);
-        //new TextToTranslationJLabel(label2,"gamemode");
-        //SETUP GAMEMODE SCROLL DOWN
-        for (MatchSettings.GameMode diff : MatchSettings.GameMode.values()) 
-        	gameModeDD.addItem(diff.toString());
-        ActionListener al2 = new ActionListener(){
-            @Override
-            public void actionPerformed(ActionEvent e) {
-            }
-        };
-        gameModeDD.addActionListener(al2);
-        gameModeDD.setBackground(Color.WHITE);
-        gameModeDD.setForeground(Color.BLACK);
-        constraints.gridx = 1;
-        constraints.gridy = 2;
-        MainPanel.add(gameModeDD,constraints);
-
-
         //SKINS
         constraints.gridx = 0;
-        constraints.gridy = 3;
+        constraints.gridy = 2;
         JLabel label3=new JLabel("Skin pack");
+        new TextToTranslationJLabel(label3, "skinpack");
         label3.setForeground(Color.white);
         MainPanel.add(label3,constraints);
         //new TextToTranslationJLabel(label3,"skinpack");
@@ -125,14 +97,15 @@ public class NewGameConfigGUI extends JFrame
         skinsDD.setBackground(Color.WHITE);
         skinsDD.setForeground(Color.BLACK);
         constraints.gridx = 1;
-        constraints.gridy = 3;
+        constraints.gridy = 2;
         MainPanel.add(skinsDD,constraints);
 
 
         //TIME
         constraints.gridx = 0;
-        constraints.gridy = 4;
+        constraints.gridy = 3;
         JLabel label4=new JLabel("Time settings");
+        new TextToTranslationJLabel(label4, "timesettings");
         label4.setForeground(Color.white);
         MainPanel.add(label4,constraints);
         //new TextToTranslationJLabel(label4,"timesettings");
@@ -148,7 +121,7 @@ public class NewGameConfigGUI extends JFrame
         timeDD.setBackground(Color.WHITE);
         timeDD.setForeground(Color.BLACK);
         constraints.gridx = 1;
-        constraints.gridy = 4;
+        constraints.gridy = 3;
         MainPanel.add(timeDD,constraints);
         
         JLabel label;
@@ -156,13 +129,14 @@ public class NewGameConfigGUI extends JFrame
         
         //>>>player 1
         constraints.gridx = 0;
-        constraints.gridy = 5;
+        constraints.gridy = 4;
         label=new JLabel("Player 1 Name");
+        new TextToTranslationJLabel(label, "player1name");
         label.setForeground(Color.white);
         MainPanel.add(label,constraints);
 
         constraints.gridx = 1;
-        constraints.gridy = 5;
+        constraints.gridy = 4;
         playerName1=new JTextField();
         playerName1.setText("Game Host");
         playerName1.setSize(dim);
@@ -170,21 +144,23 @@ public class NewGameConfigGUI extends JFrame
         MainPanel.add(playerName1,constraints);
         
         constraints.gridx = 2;
-        constraints.gridy = 5;
+        constraints.gridy = 4;
         isPlayer1AI=new JCheckBox("Is AI");
+        new TextTotranslationJCheckBox(isPlayer1AI, "isai");
         isPlayer1AI.setSelected(false);
         //isPlayer1AI.setForeground(Color.white);
         MainPanel.add(isPlayer1AI,constraints);
         
         //>>>player 2
         constraints.gridx = 0;
-        constraints.gridy = 6;
+        constraints.gridy = 5;
         label=new JLabel("Player 2 Name");
+        new TextToTranslationJLabel(label, "player2name");
         label.setForeground(Color.white);
         MainPanel.add(label,constraints);
 
         constraints.gridx = 1;
-        constraints.gridy = 6;
+        constraints.gridy = 5;
         playerName2=new JTextField();
         playerName2.setSize(dim);
         playerName2.setText("Opponent");
@@ -192,21 +168,23 @@ public class NewGameConfigGUI extends JFrame
         MainPanel.add(playerName2,constraints);
         
         constraints.gridx = 2;
-        constraints.gridy = 6;
+        constraints.gridy = 5;
         isPlayer2AI=new JCheckBox("Is AI");
+        new TextTotranslationJCheckBox(isPlayer2AI, "isai");
         isPlayer2AI.setSelected(true);
         //isPlayer2AI.setForeground(Color.white);
         MainPanel.add(isPlayer2AI,constraints);
         
         //matches
         constraints.gridx = 0;
-        constraints.gridy = 7;
+        constraints.gridy = 6;
         label=new JLabel("Matches");
+        new TextToTranslationJLabel(label, "matches");
         label.setForeground(Color.white);
         MainPanel.add(label,constraints);
 
         constraints.gridx = 1;
-        constraints.gridy = 7;
+        constraints.gridy = 6;
         matchNumber=new JSpinner(new SpinnerNumberModel(1, 1, 10, 1));
         matchNumber.setForeground(Color.white);
         MainPanel.add(matchNumber,constraints);
@@ -221,7 +199,7 @@ public class NewGameConfigGUI extends JFrame
 		}});
         new TextToTranslationJButton(newGame,"newgame");
         constraints.gridx = 1;
-        constraints.gridy = 8;
+        constraints.gridy = 7;
         newGame.setBackground(Color.WHITE);
         newGame.setForeground(Color.BLACK);
         MainPanel.add(newGame,constraints);
@@ -229,9 +207,9 @@ public class NewGameConfigGUI extends JFrame
         
         //close button
         close.addActionListener(e -> {Back();});
-        //new TextToTranslationJButton(close,"back");
+        new TextToTranslationJButton(close,"back");
         constraints.gridx = 0;
-        constraints.gridy = 8;
+        constraints.gridy = 7;
         close.setBackground(Color.WHITE);
         close.setForeground(Color.BLACK);
         MainPanel.add(close,constraints);
@@ -251,12 +229,11 @@ public class NewGameConfigGUI extends JFrame
     	PlayerType players[]=new PlayerType[] {new PlayerType(isPlayer1AI.isSelected(),playerName1.getText()),new PlayerType(isPlayer2AI.isSelected(),playerName2.getText())};
     	
     	Difficulty diff=Difficulty.values()[difficultyDD.getSelectedIndex()];
-    	GameMode gmode=GameMode.values()[gameModeDD.getSelectedIndex()];
     	GameTime gtime=GameTime.values()[timeDD.getSelectedIndex()];
     	int numOfMatches=(int)matchNumber.getValue();
     	String skinDirectory=MatchSettings.getSkinFolders()[skinsDD.getSelectedIndex()].getName();
 
-    	new MatchManager(diff,gmode,skinDirectory, gtime,players,numOfMatches);
+    	new MatchManager(diff,GameMode.standard,skinDirectory, gtime,players,numOfMatches);
     	Close();
     }
     
