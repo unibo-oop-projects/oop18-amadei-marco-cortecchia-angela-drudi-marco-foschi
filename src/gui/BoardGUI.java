@@ -47,8 +47,8 @@ public class BoardGUI extends JFrame
     
     private BoardPosition lastSelectedCell=null;
 
-    int maxI=8;//usare gamelogic.board.getX()
-    int maxJ=8;//usare gamelogic.board.getY()
+    int maxI=8;
+    int maxJ=8;
     
     public BoardGUI(MatchManager matchManager){
         super("Java Chess");//chiama costruttore di base
