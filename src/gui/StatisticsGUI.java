@@ -23,9 +23,7 @@ public class StatisticsGUI extends JFrame{
 
 	private JButton close = new JButton("Close");
 	private JLabel title = new JLabel("\"<html><font color='yellow'>Statistics</font><font color='red'></font>\"");
-	JCheckBox showHistory = new JCheckBox("show history");
-	JCheckBox showRanking = new JCheckBox("show ranking");
-	
+	private JButton showHistory = new JButton("show history");
 	
 	public StatisticsGUI() {
 		super("java chess"); //chiama costruttore di base
@@ -58,15 +56,22 @@ public class StatisticsGUI extends JFrame{
 		close.setForeground(Color.BLACK);
 		MainPanel.add(close,constraints);
 		
+		//FRAME OPTIONS
+        this.setResizable(false);
+        add(MainPanel);
+        setSize(800, 600);
+        pack();
+        setVisible(true);
+		
 		//SHOW HISTORY
 		showHistory.addActionListener(e -> {ShowHistory();});
-		//new TextToTranslationJCheckBox(showHistory,"History");
+		new TextToTranslationJButton(showHistory,"History");
 		constraints.gridx = 0;
 		constraints.gridy = 4;
 		showHistory.setBackground(Color.WHITE);
 		showHistory.setForeground(Color.BLACK);
 		MainPanel.add(showHistory,constraints);
-		showHistory.setSelected(true); //MUST OPEN METHOD ShowHistory
+		showHistory.setSelected(true); //CONTROLLARE PERCHE' IL BOTTONE RIMANE BLU 
 //		
 //		//SHOW RANKING
 //		showRanking.addActionListener(e -> {ShowHistory(showHistory.isSelected());});
