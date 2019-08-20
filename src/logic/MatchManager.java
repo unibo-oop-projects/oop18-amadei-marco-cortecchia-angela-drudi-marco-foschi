@@ -110,5 +110,7 @@ public class MatchManager {
 		rank.addMatch(playerScore);
     	System.out.println("Sto salvando "+rank.matches.size()+" matches");
 		rank.serialize();
+		
+		System.out.println(HistoryImpl.deserialize().matches.size()+" <- riletto");
     }
 }

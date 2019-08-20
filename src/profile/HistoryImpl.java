@@ -35,7 +35,7 @@ public class HistoryImpl implements History, Serializable {
 	public static HistoryImpl deserialize() throws ClassNotFoundException, IOException {
 		try
 		{
-			FileInputStream fis = new FileInputStream("History2");
+			FileInputStream fis = new FileInputStream("History");
 			ObjectInputStream ois = new ObjectInputStream(fis);
 			HistoryImpl history = (HistoryImpl) ois.readObject();
 			fis.close();
