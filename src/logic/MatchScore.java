@@ -1,6 +1,7 @@
 package logic;
 
 import java.io.Serializable;
+import java.util.Date;
 
 public class MatchScore implements Serializable {
 
@@ -9,12 +10,14 @@ public class MatchScore implements Serializable {
 	String player2;
 	private final int score1;
 	private final int score2;
+	Date date = new Date();
 	
-	public MatchScore(String p1,int score1,String p2,int score2) {
+	public MatchScore(String p1,int score1,String p2,int score2, Date date) {
 		this.player1=p1;
 		this.score1=score1;
 		this.player2=p2;
-		this.score2=score2;		
+		this.score2=score2;
+		this.date = date;
 	}
 	
 	public int finalScore1() {
@@ -31,5 +34,9 @@ public class MatchScore implements Serializable {
 	
 	public String player2() {
 		return player2;
+	}
+
+	public Date getDate() {
+		return date;
 	}
 }

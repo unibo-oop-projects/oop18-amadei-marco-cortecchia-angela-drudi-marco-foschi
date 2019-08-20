@@ -3,8 +3,9 @@ package profile;
 import settings.MatchSettings.Difficulty;
 
 import java.io.Serializable;
+import java.util.Date;
+
 import logic.MatchScore;
-import java.util.*;
 
 public class PlayerImpl implements Player, Serializable {
 
@@ -20,10 +21,6 @@ public class PlayerImpl implements Player, Serializable {
 	public Difficulty getDiff() {
 		return this.diff;
 	}
-	
-	public MatchScore getScore() {
-		return this.scores;
-	}
 
 	public String getWinner() {
 		if(scores.finalScore1() > scores.finalScore2()) {
@@ -32,9 +29,32 @@ public class PlayerImpl implements Player, Serializable {
 			return scores.player2();
 		}
 	}
+	
+	public String getLoser() {
+		if(scores.finalScore1() > scores.finalScore2()) {
+			return scores.player2();
+		}else {
+			return scores.player1();
+		}
+	}
+	
+	public int getWinnerScore() {
+		if(getWinner() == scores.player1()) {
+		return this.scores.finalScore1();
+		}else {
+			return this.scores.finalScore2();
+		}
+	}
+	
+	public int getLoserScore() {
+		if(getWinner() != scores.player1()) {
+			return scores.finalScore1();
+		}else {
+			return scores.finalScore2();
+		}
+	}
 
 	public Date getDate() {
-		Date date1 = new Date();
-		return date1;
+		return scores.getDate();
 	}
 }

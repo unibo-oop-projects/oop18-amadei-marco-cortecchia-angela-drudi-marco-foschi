@@ -1,13 +1,8 @@
 package profile;
 
-import java.io.BufferedWriter;
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
@@ -20,7 +15,7 @@ public class HistoryImpl implements History, Serializable {
 	private static final long serialVersionUID = 1L;
 	public List<PlayerImpl> matches = new ArrayList<>();
 	
-	public void addMatch(PlayerImpl scores) { //TODO dovrei prendere solo le vittorie nella ranking
+	public void addMatch(PlayerImpl scores) {
 		matches.add(scores); 
 	}
 

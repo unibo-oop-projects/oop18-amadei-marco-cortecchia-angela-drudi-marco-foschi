@@ -28,9 +28,6 @@ public class MenuGUI extends JFrame{
     public MenuGUI(){
         super("Java Chess");//chiama costruttore di base
         
-
-   
-        
         //SETUP MAIN PANEL
         JPanel MainPanel = new JPanel(new GridBagLayout());
         MainPanel.setBorder(BorderFactory.createTitledBorder(
