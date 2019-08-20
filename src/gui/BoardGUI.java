@@ -28,6 +28,7 @@ import logic.MatchScore;
 import piece.Cell;
 import piece.Piece;
 import player.PlayerColor;
+import settings.CrossPlatformResources;
 import settings.Translations;
 
 public class BoardGUI extends JFrame
@@ -318,14 +319,7 @@ public class BoardGUI extends JFrame
     	if (spriteName!=null)
     	{
         	String path="/resources/"+matchManager.resourcesPath+"/";
-        	try
-        	{
-            	return getClass().getResource(path+spriteName).getFile();
-        	}
-        	catch(Exception e)
-        	{
-        		System.out.println("CANNOT FIND SPRITE "+path+spriteName);
-        	}
+        	return CrossPlatformResources.getResourceFile(path+spriteName).getPath();
     	}
 		return null;
     }

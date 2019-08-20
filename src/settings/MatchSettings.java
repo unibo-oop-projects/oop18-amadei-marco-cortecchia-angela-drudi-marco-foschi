@@ -3,6 +3,7 @@ package settings;
 import java.io.File;
 import java.io.FileFilter;
 import java.net.URL;
+import java.util.jar.JarFile;
 
 public class MatchSettings 
 {	
@@ -27,25 +28,39 @@ public class MatchSettings
 		corvostudio
 	}
 	
-	public static File[] getSkinFolders()
+	//skin folders gia conosciute (per i JAR)
+	private static String[] knownJARSkinFolders=new String[] {"standard","golden"};
+	
+	public static String[] getSkinFolders()	{
+		if (CrossPlatformResources.isJAR())	{
+			return knownJARSkinFolders;
+		}
+		else{
+	    	String resources_path="/resources/";
+	    	
+	        /*ClassLoader loader = Thread.currentThread().getContextClassLoader();
+	        URL url = loader.getResource(resources_path);
+	        String path = url.getPath();*/
+	       
+			File[] directories = CrossPlatformResources.getResourceFile(resources_path).listFiles(new FileFilter() {
+			    public boolean accept(File file) {
+			        return file.isDirectory();
+			    }
+			});
+			
+			if (directories!=null)
+				System.out.println("Num of dirs: "+directories.length);
+			else
+				System.out.println("PORCODIO");
+
+			return DirectoriesToStrings(directories);
+		}
+	}
+	public static String[] DirectoriesToStrings(File[] files)
 	{
-    	String resources_path="/resources/";
-    	
-        /*ClassLoader loader = Thread.currentThread().getContextClassLoader();
-        URL url = loader.getResource(resources_path);
-        String path = url.getPath();*/
-       
-		File[] directories = CrossPlatformResources.getResourceFile(resources_path).listFiles(new FileFilter() {
-		    public boolean accept(File file) {
-		        return file.isDirectory();
-		    }
-		});
-		
-		if (directories!=null)
-			System.out.println("Num of dirs: "+directories.length);
-		else
-			System.out.println("PORCODIO");
-		
-		return directories;
+		String[] ret=new String[files.length];
+		for (int i=0; i<files.length; i++)
+			ret[i]=files[i].getName();
+		return ret;
 	}
 }

@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.URL;
-import java.util.Objects;
 
 public class CrossPlatformResources {
 	
@@ -38,11 +37,11 @@ public class CrossPlatformResources {
 		        throw new RuntimeException("Error: File " + file + " not found!");
 		    }
 
-			System.out.println("Carico da: "+file.getPath());
+			//System.out.println("Carico da: "+file.getPath());
 		return file;
 	}
 	
-	private static boolean isJAR(){
+	public static boolean isJAR(){
 		/*String protocol = new CrossPlatformResources().getClass().getResource("").getProtocol();
 		return Objects.equals(protocol, "jar");*/
 		String resourcePath=CrossPlatformResources.class.getResource("CrossPlatformResources.class").toString();
