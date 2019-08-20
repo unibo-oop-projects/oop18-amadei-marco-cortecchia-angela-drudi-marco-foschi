@@ -8,6 +8,7 @@ import javax.sound.sampled.Clip;
 import javax.sound.sampled.LineUnavailableException; 
 import javax.sound.sampled.UnsupportedAudioFileException;
 
+import settings.CrossPlatformResources;
 import settings.GlobalSettingsImpl; 
 
 /**
@@ -43,7 +44,8 @@ public class Audio  {
 		if (GlobalSettingsImpl.isAudioEnabled)
 		{
 			try {
-				playSoundFrompath(GlobalSettingsImpl.globalSettings.getClass().getResource(path).getFile());
+				File f = CrossPlatformResources.getResourceFile(path);
+				playSoundFromFile(f);
 			} catch (Exception e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
@@ -57,9 +59,9 @@ public class Audio  {
 	 * @throws Exception
 	 */
 	
-	static void playSoundFrompath(String path) throws Exception{
+	static void playSoundFromFile(File file) throws Exception{
 
-		AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(new File(path).getAbsoluteFile());
+		AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(file.getAbsoluteFile());
 		// create clip reference 
         Clip clip = AudioSystem.getClip();          
         // open audioInputStream to the clip 

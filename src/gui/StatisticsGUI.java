@@ -2,21 +2,21 @@ package gui;
 
 import java.awt.Color;
 import profile.HistoryImpl;
-import profile.PlayerImpl;
+//import profile.PlayerImpl;
 
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.io.IOException;
+//import java.util.Date;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
-import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import logic.MatchScore;
+//import logic.MatchScore;
 
 //import com.oracle.jrockit.jfr.Transition;
 
@@ -119,12 +119,12 @@ public class StatisticsGUI extends JFrame{
 			
 			int height=0;
 			
-
-//			HistoryImpl rank = new HistoryImpl();
+			//TODO DELETE THIS 4 LINES
+//			HistoryImpl history = new HistoryImpl();
+//			history.addMatch(new PlayerImpl(new MatchScore("x", 1, "y", 2, currentDate())));
+//			history.addMatch(new PlayerImpl(new MatchScore("t", 4, "z", 3, currentDate())));
+//			history.serialize();
 //			
-//			rank.addMatch(new PlayerImpl(new MatchScore("x", 1, "y", 2)));
-//			rank.addMatch(new PlayerImpl(new MatchScore("t", 4, "z", 3)));
-//			rank.serialize();
 			HistoryImpl hist =HistoryImpl.deserialize();	
 			
 			for (height=0; height<hist.matches.size(); height++){
@@ -133,7 +133,9 @@ public class StatisticsGUI extends JFrame{
 				constraints.gridx = 0;
 				constraints.gridy = height;
 				JLabel history_element= new JLabel();
-				history_element.setText("Winner: "+hist.matches.get(height).getWinner());
+				history_element.setText("Winner: "+hist.matches.get(height).getWinner()+" with " + hist.matches.get(height).getWinnerScore() + " points!"
+						+"The opponent was " + hist.matches.get(height).getLoser() + " he made " + hist.matches.get(height).getLoserScore() + " points." 
+						+ "\n\tDate of the game: " + hist.matches.get(height).getDate());
 				MainPanel.add(history_element,constraints);
 				title.setForeground(Color.white);
 				System.out.println("Height: "+height);
@@ -190,4 +192,10 @@ public class StatisticsGUI extends JFrame{
 	private void CloseStatistics() {
 		setVisible(false);
 	}
+	
+	//TODO DELETE THIS
+//	final Date currentDate() {
+//		Date currDate = new Date();
+//		return currDate;
+//	}
 }

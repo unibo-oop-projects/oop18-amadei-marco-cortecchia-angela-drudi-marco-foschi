@@ -1,6 +1,5 @@
 package profile;
 
-import logic.MatchScore;
 import java.util.*;
 import settings.MatchSettings.Difficulty;;
 
@@ -8,9 +7,13 @@ public interface Player {
 	
 	Difficulty getDiff();
 	
-	MatchScore getScore();
-	
 	String getWinner();
 	
+	int getWinnerScore();
+	
+	int getLoserScore();
+	
 	Date getDate();
+	
+	public String getLoser();
 }

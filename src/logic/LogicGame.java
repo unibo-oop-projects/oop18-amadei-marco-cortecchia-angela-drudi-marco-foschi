@@ -3,6 +3,7 @@ package logic;
 import java.net.MalformedURLException;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -143,7 +144,7 @@ public class LogicGame implements StrategyLogicGame{
 	
 	private MatchScore getGameScore()
 	{
-		return new MatchScore(matchManager.players[0].nickname, getScore(PlayerColor.values()[0]), matchManager.players[1].nickname, getScore(PlayerColor.values()[1]));
+		return new MatchScore(matchManager.players[0].nickname, getScore(PlayerColor.values()[0]), matchManager.players[1].nickname, getScore(PlayerColor.values()[1]),new Date());
 		
 	}
 	
