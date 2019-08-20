@@ -56,6 +56,3 @@ class TestHistoryImpl {
 		return currDate;
 	}
 }
-
-//asserttrue
-//assertequal delete match, deve funzionare 
