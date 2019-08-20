@@ -3,17 +3,11 @@ package gui;
 import javax.swing.*;
 
 import Sound.Audio;
-import profile.HistoryImpl;
 
 import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-/*
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;*/
-import java.io.FileInputStream;
-
 
 public class MenuGUI extends JFrame{
 
