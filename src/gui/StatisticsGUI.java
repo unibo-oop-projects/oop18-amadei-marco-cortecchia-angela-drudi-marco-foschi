@@ -2,23 +2,15 @@ package gui;
 
 import java.awt.Color;
 import profile.HistoryImpl;
-//import profile.PlayerImpl;
-
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.io.IOException;
-//import java.util.Date;
-
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
-//import logic.MatchScore;
-
-//import com.oracle.jrockit.jfr.Transition;
 
 import settings.Translations;
 
@@ -48,15 +40,6 @@ public class StatisticsGUI extends JFrame{
 		constraints.anchor = GridBagConstraints.CENTER;
 		constraints.insets = new Insets(10, 10, 10, 10);
 		
-		//TITLE
-//		constraints.gridx = 0;
-//		constraints.gridy = 0;
-//		new TextToTranslationJLabel(title, "Statistics");
-//		MainPanel.add(title,constraints);
-//		title.setForeground(Color.white);
-		
-
-		
 		//SHOW HISTORY
 		showHistory.addActionListener(e -> {ShowHistory();});
 		new TextToTranslationJButton(showHistory,"history");
@@ -68,7 +51,7 @@ public class StatisticsGUI extends JFrame{
 		showHistory.setSelected(true); //CONTROLLARE PERCHE' IL BOTTONE RIMANE BLU 
 		
 		//CLOSE BUTTON
-		close.addActionListener(e->{CloseStatistics();});
+		close.addActionListener(e->{closeStatistics();});
 		new TextToTranslationJButton(close, "close");
 		constraints.gridx = 0;
 		constraints.gridy = 2;
@@ -82,17 +65,6 @@ public class StatisticsGUI extends JFrame{
         //setSize(800, 600);
         pack();
         setVisible(true);
-//		
-//		//SHOW RANKING
-//		showRanking.addActionListener(e -> {ShowHistory(showHistory.isSelected());});
-//		//new TextToTranslationJCheckBox(showRanking,"Ranking");
-//		constraints.gridx = 0;
-//		constraints.gridy = 4;
-//		showRanking.setBackground(Color.WHITE);
-//		showRanking.setForeground(Color.BLACK);
-//		MainPanel.add(showRanking,constraints);
-//		showRanking.setSelected(true); //MUST OPEN METHOD ShowRanking
-//		
 	}
 	
 	private void ShowHistory() {
@@ -119,12 +91,6 @@ public class StatisticsGUI extends JFrame{
 			
 			int height=0;
 			
-			//TODO DELETE THIS 4 LINES
-//			HistoryImpl history = new HistoryImpl();
-//			history.addMatch(new PlayerImpl(new MatchScore("x", 1, "y", 2, currentDate())));
-//			history.addMatch(new PlayerImpl(new MatchScore("t", 4, "z", 3, currentDate())));
-//			history.serialize();
-//			
 			HistoryImpl hist =HistoryImpl.deserialize();	
 			
 			for (height=0; height<hist.matches.size(); height++){
@@ -134,16 +100,15 @@ public class StatisticsGUI extends JFrame{
 				constraints.gridy = height;
 				JLabel history_element= new JLabel();
 				history_element.setText("Winner: "+hist.matches.get(height).getWinner()+" with " + hist.matches.get(height).getWinnerScore() + " points!"
-						+"The opponent was " + hist.matches.get(height).getLoser() + " he made " + hist.matches.get(height).getLoserScore() + " points." 
+						+ "The opponent was " + hist.matches.get(height).getLoser() + " he made " + hist.matches.get(height).getLoserScore() + " points."
+						+ "Difficulty: " + hist.matches.get(height).getDiff()
 						+ "\n\tDate of the game: " + hist.matches.get(height).getDate());
 				MainPanel.add(history_element,constraints);
 				title.setForeground(Color.white);
 				System.out.println("Height: "+height);
 			}
 			
-			if (height>0)
-			{
-
+			if (height>0){
 				//CLEAR BUTTON
 				clear.addActionListener(e->{try {
 					hist.deleteHistory();
@@ -158,8 +123,7 @@ public class StatisticsGUI extends JFrame{
 				MainPanel.add(clear,constraints);
 				height++;
 			}
-			else
-			{
+			else{
 				new TextToTranslationJLabel(title, "nohistory");
 				constraints.gridx = 0;
 				constraints.gridy = height;
@@ -168,17 +132,15 @@ public class StatisticsGUI extends JFrame{
 				MainPanel.add(title,constraints);
 				height ++;
 			}
-			
 
 			//CLOSE BUTTON
-			close.addActionListener(e->{CloseStatistics();});
+			close.addActionListener(e->{closeStatistics();});
 			new TextToTranslationJButton(close, "close");
 			constraints.gridx = 0;
 			constraints.gridy = height;
 			close.setBackground(Color.WHITE);
 			close.setForeground(Color.BLACK);
 			MainPanel.add(close,constraints);
-			
 			
 			//FRAME OPTIONS
 	        add(MainPanel);
@@ -189,13 +151,7 @@ public class StatisticsGUI extends JFrame{
 		}
 	}
 	
-	private void CloseStatistics() {
+	private void closeStatistics() {
 		setVisible(false);
 	}
-	
-	//TODO DELETE THIS
-//	final Date currentDate() {
-//		Date currDate = new Date();
-//		return currDate;
-//	}
 }
