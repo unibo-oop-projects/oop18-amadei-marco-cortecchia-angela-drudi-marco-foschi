@@ -23,7 +23,7 @@ public class StatisticsGUI extends JFrame{
 
 	private JButton close = new JButton("Close");
 	private JLabel title = new JLabel("\"<html><font color='yellow'>Statistics</font><font color='red'></font>\"");
-	private JButton showHistory = new JButton("show history");
+	private JButton showHistory = new JButton("history");
 	
 	public StatisticsGUI() {
 		super("java chess"); //chiama costruttore di base
@@ -43,7 +43,7 @@ public class StatisticsGUI extends JFrame{
 		//TITLE
 		constraints.gridx = 0;
 		constraints.gridy = 0;
-		new TextToTranslationJLabel(title, "statistics");
+		new TextToTranslationJLabel(title, "Statistics");
 		MainPanel.add(title,constraints);
 		title.setForeground(Color.white);
 		
@@ -65,7 +65,7 @@ public class StatisticsGUI extends JFrame{
 		
 		//SHOW HISTORY
 		showHistory.addActionListener(e -> {ShowHistory();});
-		new TextToTranslationJButton(showHistory,"History");
+		new TextToTranslationJButton(showHistory,"history");
 		constraints.gridx = 0;
 		constraints.gridy = 4;
 		showHistory.setBackground(Color.WHITE);

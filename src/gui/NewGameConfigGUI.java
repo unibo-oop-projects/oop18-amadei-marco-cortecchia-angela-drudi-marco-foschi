@@ -181,6 +181,8 @@ public class NewGameConfigGUI extends JFrame
         	isPlayer1AI.setSelected(false);
         	isPlayer2AI.setEnabled(false);
         	isPlayer2AI.setSelected(false);
+        	isPlayer1AI.setVisible(false);
+        	isPlayer2AI.setVisible(false);
         }
         
         //matches

@@ -85,7 +85,7 @@ public class Translations {
 					throw new IllegalStateException();
 				}
 				
-				case "turn":
+			case "turn":
 					switch(language) {
 					case ITALIAN:
 						return "Turno";
@@ -100,6 +100,25 @@ public class Translations {
 					default:
 						throw new IllegalStateException();
 					}
+					
+			case "Statistics":
+				switch(language){
+				case ITALIAN:
+					return "Dati statistici";
+				case ENGLISH:
+					return "Statistics";
+				case GERMAN:
+					return "Statistiken";
+				case SPANISH:
+					return "datos estadÃ­sticos";
+				case FRENCH:
+					return "Statistiques";
+				default:
+					throw new IllegalStateException();
+					
+					
+				}
+					
 
 			case "Bishop.png":
 				switch(language) {
@@ -702,7 +721,7 @@ public class Translations {
 				case GERMAN:
 					return "Dimension";
 				case SPANISH:
-					return "Dimensión";
+					return "Dimensiï¿½n";
 				case FRENCH:
 					return "Dimension";
 				default:
@@ -720,7 +739,7 @@ public class Translations {
 				case SPANISH:
 					return "Dificultad";
 				case FRENCH:
-					return "Difficulté";
+					return "Difficultï¿½";
 				default:
 					throw new IllegalStateException();
 			}
@@ -734,9 +753,9 @@ public class Translations {
 					case GERMAN:
 						return "Stoppuhr";
 					case SPANISH:
-						return "Cronógrafo";
+						return "Cronï¿½grafo";
 					case FRENCH:
-						return "Chronomètre";
+						return "Chronomï¿½tre";
 					default:
 						throw new IllegalStateException();
 					}
@@ -767,9 +786,9 @@ public class Translations {
 			case ENGLISH:
 				return "Back";
 			case GERMAN:
-				return "Zurück";
+				return "Zurï¿½ck";
 			case SPANISH:
-				return "Atrás";
+				return "Atrï¿½s";
 			case FRENCH:
 				return "Retour";
 			default:
@@ -813,7 +832,7 @@ public class Translations {
 			case ENGLISH:
 				return "Matches";
 			case GERMAN:
-				return "Streichhölzer";
+				return "Streichhï¿½lzer";
 			case SPANISH:
 				return "Cerillas";
 			case FRENCH:
@@ -880,7 +899,7 @@ public class Translations {
 					case GERMAN:
 						return "Kapitulation";
 					case SPANISH:
-						return "Rendición";
+						return "Rendiciï¿½n";
 					case FRENCH:
 						return "Abandon";
 					default:
@@ -898,7 +917,7 @@ public class Translations {
 						case SPANISH:
 							return "Lista comido";
 						case FRENCH:
-							return "Liste mangé";
+							return "Liste mangï¿½";
 						default:
 							throw new IllegalStateException();
 					}
@@ -930,7 +949,7 @@ public class Translations {
 								case SPANISH:
 									return "Sonidos Habilitados";
 								case FRENCH:
-									return "Sons Activés";
+									return "Sons Activï¿½s";
 								default:
 									throw new IllegalStateException();
 							}
