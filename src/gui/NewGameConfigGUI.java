@@ -7,7 +7,6 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.File;
 
 import javax.swing.*;
 
@@ -243,7 +242,7 @@ public class NewGameConfigGUI extends JFrame
     	int numOfMatches=(int)matchNumber.getValue();
     	String skinDirectory=MatchSettings.getSkinFolders()[skinsDD.getSelectedIndex()];
 
-    	new MatchManager(diff,GameMode.standard,skinDirectory, gtime,players,numOfMatches);
+    	new MatchManager(diff,GameMode.STANDARD,skinDirectory, gtime,players,numOfMatches);
     	Close();
     }
     

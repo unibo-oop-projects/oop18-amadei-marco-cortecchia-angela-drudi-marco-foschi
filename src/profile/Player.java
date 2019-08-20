@@ -1,5 +1,10 @@
 package profile;
 
+/**
+ * 
+ * @author Angela Cortecchia
+ *
+ */
 import java.util.*;
 import settings.MatchSettings.Difficulty;;
 

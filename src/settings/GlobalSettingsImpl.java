@@ -1,5 +1,9 @@
 package settings;
-
+/**
+ * 
+ * @author Angela Cortecchia
+ *
+ */
 public class GlobalSettingsImpl implements GlobalSettings {
 
 	public CurrentLanguage lang;
@@ -11,7 +15,7 @@ public class GlobalSettingsImpl implements GlobalSettings {
 	public int height;
 	public static boolean isHintEnabled = true;
 	public static boolean isAudioEnabled = true;
-	public boolean isTimeEnabled = true;
+	//public static boolean isTimeEnabled = true;
 	public boolean showHis = false;
 	
 	public static GlobalSettingsImpl globalSettings = new GlobalSettingsImpl();
@@ -51,28 +55,22 @@ public class GlobalSettingsImpl implements GlobalSettings {
 		return this.color;
 	}
 	
-	@Override
 	public boolean hintsEnabled(boolean enable) {
-		return this.isHintEnabled = enable;
+		return isHintEnabled = enable;
 	}
 
-	@Override
 	public boolean soundsEnabled(boolean enable) {
-		// TODO Auto-generated method stub
-		return false;
+		return isAudioEnabled = enable;
 	}
 
-	@Override
 	public String setPlayerName(final String username) {
 		return this.name = username;
 	}
-	
-	@Override
-	public boolean timeEnabled(boolean enable) {
-		return this.isTimeEnabled = enable;
-	}
+//	
+//	public boolean timeEnabled(boolean enable) {
+//		return isTimeEnabled = enable;
+//	}
 
-	@Override
 	public boolean showHistory(boolean enable) {
 		return this.showHis = enable;	
 	}

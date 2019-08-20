@@ -1,5 +1,11 @@
 package settings;
 
+/**
+ * 
+ * @author Angela Cortecchia
+ *
+ */
+
 import gui.TextToTranslation;
 
 public class Translations {
@@ -975,7 +981,7 @@ public class Translations {
 					case ENGLISH:
 						return "Delete Hitory";
 					case GERMAN:
-						return "Verlauf löschen";
+						return "Verlauf lï¿½schen";
 					case SPANISH:
 						return "Borrar historial";
 					case FRENCH:
@@ -991,11 +997,11 @@ public class Translations {
 					case ENGLISH:
 						return "No history found";
 					case GERMAN:
-						return "Keine Geschichte gefundenVerlauf löschen";
+						return "Keine Geschichte gefundenVerlauf lï¿½schen";
 					case SPANISH:
-						return "No se encontró historia";
+						return "No se encontrï¿½ historia";
 					case FRENCH:
-						return "Aucun historique trouvé";
+						return "Aucun historique trouvï¿½";
 					default:
 						throw new IllegalStateException();
 					}

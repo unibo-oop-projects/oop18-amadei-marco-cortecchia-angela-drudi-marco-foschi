@@ -1,5 +1,9 @@
 package gui;
-
+/**
+ * 
+ * @author Angela Cortecchia
+ *
+ */
 import java.awt.Color;
 import profile.HistoryImpl;
 import java.awt.GridBagConstraints;

@@ -2,6 +2,11 @@ package settings;
 
 public interface GameSettings {
 	
+	/**
+	 * 
+	 * @author Angela Cortecchia
+	 *
+	 */
 
 	//methods to set the game difficulty
 	enum Difficulty{

@@ -1,12 +1,16 @@
 package player;
-
-import settings.GameSettings.Difficulty;
+/**
+ * 
+ * @author Angela Cortecchia
+ *
+ */
+import settings.MatchSettings;
 
 public interface User {
 
 	String getUser();
 	
-	settings.MatchSettings.Difficulty getDifficulty();
+	MatchSettings.Difficulty getDifficulty();
 	
 	enum ColorPlayer{
 		WHITE,

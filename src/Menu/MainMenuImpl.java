@@ -1,5 +1,9 @@
 package Menu;
-
+/**
+ * 
+ * @author Angela Cortecchia
+ *
+ */
 public class MainMenuImpl implements MainMenu {
 
 	public boolean game;

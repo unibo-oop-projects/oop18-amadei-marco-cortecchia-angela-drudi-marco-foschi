@@ -1,5 +1,9 @@
 package settings;
-
+/**
+ * 
+ * @author Angela Cortecchia
+ *
+ */
 public interface GlobalSettings {
 
 	enum CurrentLanguage{
@@ -56,7 +60,7 @@ public interface GlobalSettings {
 	Colors setColor();
 	
 	
-	boolean timeEnabled(boolean enable);
+	//boolean timeEnabled(boolean enable);
 
 	boolean showHistory(boolean enable);
 

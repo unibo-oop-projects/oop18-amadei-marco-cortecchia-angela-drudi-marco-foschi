@@ -1,5 +1,11 @@
 package Menu;
 
+/**
+ * 
+ * @author Angela Cortecchia
+ *
+ */
+
 public class RulesImpl implements Rules {
 
 	

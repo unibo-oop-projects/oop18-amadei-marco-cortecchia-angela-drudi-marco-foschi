@@ -2,18 +2,21 @@ package settings;
 
 import java.io.File;
 import java.io.FileFilter;
-import java.net.URL;
-import java.util.jar.JarFile;
 
+/**
+ * 
+ * @author Angela Cortecchia
+ *
+ */
 public class MatchSettings 
 {	
 	public enum Difficulty {
-		easy,
-		normal,
-		hard
+		EASY,
+		NORMAL,
+		HARD
 	}
 	public enum GameMode {
-		standard
+		STANDARD
 	}
 	public enum GameTime {
 		disabled,
@@ -24,8 +27,8 @@ public class MatchSettings
 		max10Minutes
 	}
 	public enum PiecesSkin {
-		standard,
-		corvostudio
+		STANDARD,
+		CORVOSTUDIO
 	}
 	
 	//skin folders gia conosciute (per i JAR)
@@ -51,7 +54,7 @@ public class MatchSettings
 			if (directories!=null)
 				System.out.println("Num of dirs: "+directories.length);
 			else
-				System.out.println("PORCODIO");
+				System.out.println("oh oh something wrong occurred"); //TODO scrivi qualcosa
 
 			return DirectoriesToStrings(directories);
 		}

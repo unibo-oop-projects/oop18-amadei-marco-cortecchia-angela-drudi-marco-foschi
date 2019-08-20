@@ -1,7 +1,11 @@
 package player;
 
 import settings.MatchSettings.Difficulty;
-
+/**
+ * 
+ * @author Angela Cortecchia
+ *
+ */
 public class UserImpl implements User {
 	 
 	public String username;

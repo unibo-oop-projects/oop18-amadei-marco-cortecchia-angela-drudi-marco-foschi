@@ -1,5 +1,11 @@
 package settings;
 
+/**
+ * 
+ * @author Angela Cortecchia
+ *
+ */
+
 public class GameSettingsImpl implements GameSettings {
 
 	public Difficulty diff;
@@ -9,7 +15,6 @@ public class GameSettingsImpl implements GameSettings {
 	public GameTime time;
 	public PiecesSkin skin;
 
-	@Override
 		public GameMode setGameMode() {
 			return this.m;
 	}
