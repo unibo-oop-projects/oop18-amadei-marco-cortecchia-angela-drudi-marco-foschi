@@ -124,7 +124,7 @@ public class LogicGame implements StrategyLogicGame{
 	}
 	
 	//thanos
-	private void endGame(PlayerColor winner)
+	public void endGame(PlayerColor winner)
 	{
 		if (!gameEnded)
 		{

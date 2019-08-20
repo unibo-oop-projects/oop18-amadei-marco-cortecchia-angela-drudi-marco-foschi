@@ -1,11 +1,15 @@
 package logic;
 
+import java.io.IOException;
+
 import board.GenericBoard;
 import board.StandardBoard;
 import gui.BoardGUI;
 import logic.LogicGame;
 import logic.PlayerType;
 import player.PlayerColor;
+import profile.HistoryImpl;
+import profile.PlayerImpl;
 import settings.MatchSettings.Difficulty;
 import settings.MatchSettings.GameMode;
 import settings.MatchSettings.GameTime;
@@ -56,7 +60,11 @@ public class MatchManager {
     
     public void onGameEnded(PlayerColor winner, MatchScore score, int time)  {
     	if (score.finalScore1()>0 || score.finalScore2()>0) {
-        	//salva il nuovo record
+    		try {
+				saveMatchData(score);
+			} catch (ClassNotFoundException | IOException e) {
+				e.printStackTrace();
+			}
     	}
     	if (winner==null){
         	currentBoardGUI.printEndedMatch(" - ",0,currentMatch>=maxMatches);
@@ -92,5 +100,15 @@ public class MatchManager {
 
     		currentBoardGUI=new BoardGUI(this);
     	}
+    }
+    
+    private void saveMatchData(MatchScore score) throws ClassNotFoundException, IOException
+    {
+		HistoryImpl rank = HistoryImpl.deserialize();
+		PlayerImpl playerScore=new PlayerImpl(score);
+		playerScore.diff=difficulty;
+		rank.addMatch(playerScore);
+    	System.out.println("Sto salvando "+rank.matches.size()+" matches");
+		rank.serialize();
     }
 }

@@ -28,7 +28,6 @@ import logic.MatchScore;
 import piece.Cell;
 import piece.Piece;
 import player.PlayerColor;
-import settings.GlobalSettingsImpl;
 import settings.Translations;
 
 public class BoardGUI extends JFrame
@@ -105,7 +104,9 @@ public class BoardGUI extends JFrame
         //close button
         close.setBackground(Color.WHITE);
         close.setForeground(Color.BLACK);
-        close.addActionListener(e -> {matchManager.onGameEnded(null, new MatchScore(" - ", 0, " - ", 0), 0);});
+        close.addActionListener(e -> {
+        	matchManager.getGameLogic().endGame(matchManager.getGameLogic().getCurrentPlayerColor()==PlayerColor.WHITE?PlayerColor.BLACK:PlayerColor.WHITE);
+        });
         constraints.gridx = 2;
         constraints.gridy = maxJ/2;
         MainPanel.add(close,constraints);
