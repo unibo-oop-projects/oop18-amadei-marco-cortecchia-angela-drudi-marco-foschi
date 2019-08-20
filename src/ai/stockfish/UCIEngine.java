@@ -18,6 +18,7 @@ import ai.enums.Option;
 import ai.enums.Variant;
 import ai.exceptions.StockfishEngineException;
 import ai.exceptions.StockfishInitException;
+import settings.CrossPlatformResources;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -95,7 +96,7 @@ abstract class UCIEngine {
     }
 
     private String getPath(Variant variant, String override) {
-        StringBuilder path = new StringBuilder(override == null ? "assets/engines/stockfish_10_x64" : override + "\\stockfish_10_x64");
+        StringBuilder path = new StringBuilder(override == null ? "assets/engines/stockfish_10_x64" : "/"+override + "stockfish_10_x64");
 
         if (System.getProperty("os.name").toLowerCase().contains("win"))
             switch (variant) {
@@ -125,6 +126,11 @@ abstract class UCIEngine {
                     throw new StockfishEngineException("Illegal variant provided.");
             }
 
+        if(CrossPlatformResources.isJAR()) {
+        	System.out.println(path.toString());
+        	return CrossPlatformResources.getResourceFile(path.toString()).getPath();
+        	
+        }
         return path.toString();
     }
 }

@@ -69,8 +69,8 @@ public class AIInterface {
 		}
 		
 		StockfishClient client = new StockfishClient.Builder()
-		        .setPath(CrossPlatformResources.getResourceFile("/ai/engine/").getPath())
-		        //.setPath(getClass().getResource("/ai/engine/").getFile())
+		        //.setPath(CrossPlatformResources.getResourceFile("/ai/engine/").getPath())
+		        .setPath(getClass().getResource("/ai/engine/").getFile())
 		        //.setPath("workspace\\java-chess\\src\\ai\\engine\\")
 		        .setOption(Option.Skill_Level, aIskill) // Stockfish skill level 0-20
 		        .setVariant(Variant.DEFAULT)
@@ -82,11 +82,6 @@ public class AIInterface {
 		
 		
 
-
-
-		
-		
-		
 
 		
 		return StockfishClient.convertStringToMove(client.thinkOfAMove(query));
