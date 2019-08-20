@@ -8,7 +8,7 @@ public interface GameSettings {
 	 *
 	 */
 
-	//methods to set the game difficulty
+	
 	enum Difficulty{
 		EASY,
 		MEDIUM,
@@ -17,7 +17,6 @@ public interface GameSettings {
 	
 	Difficulty setDifficulty();
 	
-	//methods to set the game mode
 	public enum GameMode {
 		STANDARD
 	}
@@ -33,7 +32,6 @@ public interface GameSettings {
 	
 	Players setPlayers();
 	
-	//TODO THIS ENUM SHOULD BE AN ARRAY(?)
 	enum BoardColors{
 		WHITE,
 		BLACK,

@@ -78,7 +78,7 @@ class TestLogic {
 		players[0]=new PlayerType(false,"player 1");
 		players[1]=new PlayerType(false,"player 2");
 		try {
-			MatchManager mm =new MatchManager(Difficulty.normal,GameMode.standard,"standard",GameTime.disabled,players,1);
+			MatchManager mm =new MatchManager(Difficulty.NORMAL,GameMode.STANDARD,"standard",GameTime.disabled,players,1);
 			mm.getGameLogic().setChessBoard(gb);
 			
 			assertTrue(mm.getGameLogic().checkMate());
@@ -121,7 +121,7 @@ class TestLogic {
 		players[0]=new PlayerType(false,"player 1");
 		players[1]=new PlayerType(false,"player 2");
 		try {
-			MatchManager mm =new MatchManager(Difficulty.normal,GameMode.standard,"standard",GameTime.disabled,players,1);
+			MatchManager mm =new MatchManager(Difficulty.NORMAL,GameMode.STANDARD,"standard",GameTime.disabled,players,1);
 			mm.getGameLogic().setChessBoard(gb);
 			
 			BoardPosition starterPosition=new BoardPosition(0,4);

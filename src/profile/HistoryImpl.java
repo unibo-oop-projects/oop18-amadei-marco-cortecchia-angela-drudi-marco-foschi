@@ -18,11 +18,20 @@ public class HistoryImpl implements History, Serializable {
 
 	private static final long serialVersionUID = 1L;
 	public List<PlayerImpl> matches = new ArrayList<>();
-	
+
+	/**
+	 * 
+	 * @param scores
+	 * method to add a match in 'history'
+	 */
 	public void addMatch(PlayerImpl scores) {
 		matches.add(scores); 
 	}
-
+	
+	/**
+	 * 
+	 * @throws IOException
+	 */
 	public void serialize() throws IOException {
 		FileOutputStream fos = new FileOutputStream("History");
 		ObjectOutputStream oos = new ObjectOutputStream(fos);
@@ -31,6 +40,12 @@ public class HistoryImpl implements History, Serializable {
 		fos.close();
 	}
 	
+	/**
+	 * 
+	 * @return 
+	 * @throws ClassNotFoundException
+	 * @throws IOException
+	 */
 	public static HistoryImpl deserialize() throws ClassNotFoundException, IOException {
 		try
 		{
@@ -47,7 +62,12 @@ public class HistoryImpl implements History, Serializable {
 		}
 		return new HistoryImpl();
 	}
-	
+
+	/**
+	 * method to delete all the matches saved in 'history'
+	 * @throws ClassNotFoundException
+	 * @throws IOException
+	 */
 	public void deleteHistory() throws ClassNotFoundException, IOException {
 		this.matches.clear();
 		this.serialize();

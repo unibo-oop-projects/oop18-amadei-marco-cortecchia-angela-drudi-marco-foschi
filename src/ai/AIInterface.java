@@ -1,11 +1,6 @@
 package ai;
 
-import java.lang.reflect.InvocationTargetException;
 import java.net.MalformedURLException;
-
-import javax.swing.SwingUtilities;
-import javax.swing.SwingWorker;
-
 import ai.enums.Option;
 import ai.enums.Query;
 import ai.enums.QueryType;
@@ -14,7 +9,6 @@ import ai.exceptions.StockfishInitException;
 import board.BoardPosition;
 import board.GenericBoard;
 import player.PlayerColor;
-import settings.CrossPlatformResources;
 import settings.MatchSettings.Difficulty;
 
 
@@ -60,11 +54,11 @@ public class AIInterface {
 		
 		int aIskill=3;
 		switch (difficulty) {
-			case easy: 
+			case EASY: 
 				aIskill=4; break;
-			case hard:
+			case HARD:
 				aIskill=18; break;
-			case normal:
+			case NORMAL:
 				aIskill=10; break;
 		}
 		
@@ -78,11 +72,6 @@ public class AIInterface {
 		Query query = new Query.Builder(QueryType.Best_Move)
 		        .setFen(boardToString).setDepth(6)
 		        .build();
-		
-		
-		
-
-
 		
 		return StockfishClient.convertStringToMove(client.thinkOfAMove(query));
 	}
