@@ -968,6 +968,37 @@ public class Translations {
 									throw new IllegalStateException();
 							}
 
+			case "clear":
+				switch(language) {
+					case ITALIAN:
+						return "Elimina Storico";
+					case ENGLISH:
+						return "Delete Hitory";
+					case GERMAN:
+						return "Verlauf löschen";
+					case SPANISH:
+						return "Borrar historial";
+					case FRENCH:
+						return "Effacer l'historique";
+					default:
+						throw new IllegalStateException();
+					}
+
+			case "nohistory":
+				switch(language) {
+					case ITALIAN:
+						return "Nessuna partita trovata";
+					case ENGLISH:
+						return "No history found";
+					case GERMAN:
+						return "Keine Geschichte gefundenVerlauf löschen";
+					case SPANISH:
+						return "No se encontró historia";
+					case FRENCH:
+						return "Aucun historique trouvé";
+					default:
+						throw new IllegalStateException();
+					}
 		}
 	}
 }

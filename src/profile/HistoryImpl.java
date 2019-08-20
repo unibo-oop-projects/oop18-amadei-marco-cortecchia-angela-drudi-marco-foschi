@@ -7,6 +7,7 @@ import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
@@ -32,13 +33,20 @@ public class HistoryImpl implements History, Serializable {
 	}
 	
 	public static HistoryImpl deserialize() throws ClassNotFoundException, IOException {
-		FileInputStream fis = new FileInputStream("History");
-		ObjectInputStream ois = new ObjectInputStream(fis);
-		HistoryImpl history = (HistoryImpl) ois.readObject();
-		fis.close();
-		
-		ois.close();
-		return history;
+		try
+		{
+			FileInputStream fis = new FileInputStream("History2");
+			ObjectInputStream ois = new ObjectInputStream(fis);
+			HistoryImpl history = (HistoryImpl) ois.readObject();
+			fis.close();
+			ois.close();
+			return history;
+		}
+		catch(IOException e)
+		{
+			System.out.println("No file saved found!");
+		}
+		return new HistoryImpl();
 	}
 	
 	public void deleteHistory() throws ClassNotFoundException, IOException {

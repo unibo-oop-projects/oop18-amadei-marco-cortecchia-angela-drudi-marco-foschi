@@ -148,14 +148,23 @@ public class StatisticsGUI extends JFrame{
 				} catch (ClassNotFoundException | IOException e1) {
 					e1.printStackTrace();
 				}ShowHistory();});
-				//new TextToTranslationJButton(clear, "clear");
+				new TextToTranslationJButton(clear, "clear");
 				constraints.gridx = 0;
 				constraints.gridy = height;
 				clear.setBackground(Color.WHITE);
 				clear.setForeground(Color.BLACK);
 				MainPanel.add(clear,constraints);
 				height++;
-				
+			}
+			else
+			{
+				new TextToTranslationJLabel(title, "nohistory");
+				constraints.gridx = 0;
+				constraints.gridy = height;
+				title.setBackground(Color.WHITE);
+				title.setForeground(Color.BLACK);
+				MainPanel.add(title,constraints);
+				height ++;
 			}
 			
 
