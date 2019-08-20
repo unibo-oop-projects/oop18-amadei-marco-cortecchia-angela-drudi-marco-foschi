@@ -26,7 +26,6 @@ public class NewGameConfigGUI extends JFrame
 
     private JButton newGame = new JButton("New Game");
     private JButton close = new JButton("Back");
-    private JLabel up_title = new JLabel("<html><font color='yellow'>New Game</font><font color='red'></font>");
     private JComboBox<String> difficultyDD= new JComboBox<>();
     private JComboBox<String> skinsDD= new JComboBox<>();
     private JComboBox<String> timeDD= new JComboBox<>();
@@ -174,6 +173,15 @@ public class NewGameConfigGUI extends JFrame
         isPlayer2AI.setSelected(true);
         //isPlayer2AI.setForeground(Color.white);
         MainPanel.add(isPlayer2AI,constraints);
+        
+        boolean isOnMAC=System.getProperty("os.name").toLowerCase().indexOf("mac") >= 0;        
+        //disabilita AI su mac
+        if (isOnMAC){
+        	isPlayer1AI.setEnabled(false);
+        	isPlayer1AI.setSelected(false);
+        	isPlayer2AI.setEnabled(false);
+        	isPlayer2AI.setSelected(false);
+        }
         
         //matches
         constraints.gridx = 0;
