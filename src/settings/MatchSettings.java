@@ -29,19 +29,22 @@ public class MatchSettings
 	
 	public static File[] getSkinFolders()
 	{
-    	String resources_path="resources/";
+    	String resources_path="/resources/";
     	
-        ClassLoader loader = Thread.currentThread().getContextClassLoader();
+        /*ClassLoader loader = Thread.currentThread().getContextClassLoader();
         URL url = loader.getResource(resources_path);
-        String path = url.getPath();
+        String path = url.getPath();*/
        
-        
-		File[] directories = new File(path).listFiles(new FileFilter() {
+		File[] directories = CrossPlatformResources.getResourceFile(resources_path).listFiles(new FileFilter() {
 		    public boolean accept(File file) {
 		        return file.isDirectory();
 		    }
 		});
 		
+		if (directories!=null)
+			System.out.println("Num of dirs: "+directories.length);
+		else
+			System.out.println("PORCODIO");
 		
 		return directories;
 	}
