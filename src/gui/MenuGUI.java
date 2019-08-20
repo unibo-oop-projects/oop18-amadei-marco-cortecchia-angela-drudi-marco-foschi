@@ -3,11 +3,14 @@ package gui;
 import javax.swing.*;
 
 import Sound.Audio;
+import settings.CrossPlatformResources;
 
 import java.awt.Color;
+import java.awt.Frame;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.Toolkit;
 
 public class MenuGUI extends JFrame{
 
