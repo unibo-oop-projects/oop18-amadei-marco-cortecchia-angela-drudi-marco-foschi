@@ -1022,6 +1022,22 @@ public class Translations {
 					default:
 						throw new IllegalStateException();
 				}
+
+			case "continuegame":
+				switch(language) {
+					case ITALIAN:
+						return "Continua a giocare";
+					case ENGLISH:
+						return "Keep playing";
+					case GERMAN:
+						return "Weiter spielen";
+					case SPANISH:
+						return "Sigue jugando";
+					case FRENCH:
+						return "Continue à jouer";
+					default:
+						throw new IllegalStateException();
+				}
 		}
 	}
 }

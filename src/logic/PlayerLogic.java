@@ -281,7 +281,6 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 if(searchCell(board,position).getPiece().isPresent()) {
 			 //inserisco il pezzo mangiato nella mia lista di pezzi mangiati
 			 gameLogic.eat.add(searchCell(board,position).getPiece().get());
-			 gameLogic.pieceDoMove.remove(searchCell(board,position));
 			 //se voglio eliminare il pezzo
 			 searchCell(board,position).setPiece(null);						 							 
 		 }

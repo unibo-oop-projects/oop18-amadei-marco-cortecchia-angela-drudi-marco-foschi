@@ -54,7 +54,8 @@ public class Query {
 
     public static class Builder {
         private QueryType type;
-        private String fen, move;
+        @SuppressWarnings("unused")
+		private String fen, move;
         private int difficulty = -1, depth = -1;
         private long movetime = -1;
 

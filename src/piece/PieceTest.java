@@ -2,15 +2,9 @@ package piece;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import org.junit.jupiter.api.Test;
 
 import board.BoardPosition;
-import board.BoardSchema;
-import board.GenericBoard;
-import board.StandardBoard;
 import player.PlayerColor;
 
 class PieceTest {

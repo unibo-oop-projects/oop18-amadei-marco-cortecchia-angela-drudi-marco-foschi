@@ -24,8 +24,6 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.sound.midi.Patch;
-
 abstract class UCIEngine {
     final BufferedReader input;
     final BufferedWriter output;

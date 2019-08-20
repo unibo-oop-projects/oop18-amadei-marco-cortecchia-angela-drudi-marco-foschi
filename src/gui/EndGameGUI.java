@@ -22,8 +22,6 @@ public class EndGameGUI extends JFrame{
 	private JPanel mainPanel = new JPanel(new ColumnLayout());
 	private JTextArea playerName;
 	private JTextArea playerScore;
-	private JTextArea winner;
-	private JTextArea score;
 	private JButton nextOperationButton;
 	
 	/**
@@ -40,7 +38,7 @@ public class EndGameGUI extends JFrame{
 		String scoreTradotto = Translations.getTranslation("score");
 		playerScore = new JTextArea(scoreTradotto+ ": " + String.valueOf(winnerPlayerScore));
 		
-		nextOperationButton = new JButton(nextPhase? "keep playing" : "close" );
+		nextOperationButton = new JButton(nextPhase? Translations.getTranslation("continuegame") : Translations.getTranslation("close") );
 		nextOperationButton.addActionListener( evt -> {
 			Audio.playSound("/clips/button_01.wav");
 			gui.OnEndGameGUIClosed();
