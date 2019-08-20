@@ -27,6 +27,9 @@ public class MenuGUI extends JFrame{
     
     public MenuGUI(){
         super("Java Chess");//chiama costruttore di base
+
+        for (Frame f: Frame.getFrames())
+        	f.setIconImage(Toolkit.getDefaultToolkit().getImage(CrossPlatformResources.getResourceFile("/gui/icon.png").getPath()));
         
         //SETUP MAIN PANEL
         JPanel MainPanel = new JPanel(new GridBagLayout());
