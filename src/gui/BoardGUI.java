@@ -23,8 +23,6 @@ import javax.swing.border.LineBorder;
 
 import board.BoardPosition;
 import logic.MatchManager;
-//import player.PlayerColor;
-import logic.MatchScore;
 import piece.Cell;
 import piece.Piece;
 import player.PlayerColor;

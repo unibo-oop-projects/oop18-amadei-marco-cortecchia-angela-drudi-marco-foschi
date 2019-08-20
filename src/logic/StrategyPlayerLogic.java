@@ -1,6 +1,5 @@
 package logic;
 
-import java.awt.List;
 import java.util.ArrayList;
 
 import board.BoardPosition;
