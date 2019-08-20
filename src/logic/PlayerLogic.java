@@ -13,7 +13,12 @@ import piece.Piece;
 import piece.Queen;
 import piece.Rook;
 import player.PlayerColor;
-
+/**
+ * Riccardo Foschi
+ * 
+ * Classe con lo scopo di fare controlli sullo spostamento, in particolare quelli tramite logica di gioco
+ *
+ */
 public class PlayerLogic implements StrategyPlayerLogic{
 	
 	private LogicGame gameLogic=null;
@@ -23,7 +28,9 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		this.gameLogic=gameLogic;
 	}
 	
-	//controlla se i tasti premuti e mandati in input sono corretti
+	/**
+	 *  controlla se i tasti premuti e mandati in input sono corretti
+	 */
 	@Override
 	public boolean overBoard(BoardPosition myPosition,BoardPosition nextPosition) {
 		if(nextPosition.getX()>=8 || nextPosition.getY()>=8||myPosition.getX()<0||myPosition.getY()<0)
@@ -31,8 +38,10 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		return true;
 		
 	}
-
-	//controlla se il re di un certo colore � attualmente sotto scacco
+	
+	/**
+	 *	controlla se il re di un certo colore è attualmente sotto scacco 
+	 */	
 	@Override
 	public boolean chess(ArrayList<ArrayList<Cell>> boardCopy,PlayerColor myColor) {
 		BoardPosition king=isKing(boardCopy,myColor);//mi salvo la posizone del re del colore di cui voglio controllare se sono in scacco
@@ -57,7 +66,9 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		
 	}
 
-	//se muovo questo pezzo vado in scacco, quindi non posso muoverlo
+	/**
+	 * Controlla se muovo questo pezzo vado in scacco --> non posso muoverlo
+	 */
 	@Override
 	public boolean ifImoveIamInCheck(BoardPosition myPosition) {
 		//la tengo  come salvataggio	
@@ -74,7 +85,15 @@ public class PlayerLogic implements StrategyPlayerLogic{
 	}
 
 
-	//controlla se una determinata mossa libererebbe un giocatore dallo scacco
+	/**
+	 * Controlla se una determinata mossa libererebbe un giocatore dallo scacco
+	 * 
+	 * 
+	 * 
+	 * 
+	 * 
+	 * 
+	 */
 	public boolean check(BoardPosition myPosition,BoardPosition nextPosition,PlayerColor myColor) throws Exception {
 		
 		ArrayList<ArrayList<Cell>>boardCopy= gameLogic.chessBoard.copyStateByValue();
@@ -83,7 +102,9 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		return a;
 	}
 	
-	//mi ritorna la posizione del re del colore che voglio 
+	/**
+	 * Ritorna la posizione del re del colore che voglio 
+	 */
 	public BoardPosition isKing(ArrayList<ArrayList<Cell>> boardCopy,PlayerColor myPlayerColor) {
 		for(ArrayList<Cell>a:boardCopy) {
 			
@@ -96,11 +117,14 @@ public class PlayerLogic implements StrategyPlayerLogic{
 
 			}
 		}
-		return null;//se mi ritorna null vuole dire Ã¨ sbagliato perchÃ¨ impossibile che non mi trovi il re.
+		return null;//se mi ritorna null vuole dire che è sbagliato perchè impossibile che non mi trovi il re.
 		
 		
 	}
-
+	
+	/**
+	 * Controlla se sta muovendo un mio pezzo
+	 */
 	@Override
 	public boolean myTurn(Cell a) {
 		if(gameLogic.getCurrentPlayerColor()==a.getPiece().get().getOwner())
@@ -110,7 +134,9 @@ public class PlayerLogic implements StrategyPlayerLogic{
 	 
 
 	
-	 //mi ritorna se Ã¨ occupato da un mio pezzo
+	 /**
+	  * Ritorna se è occupato da un mio pezzo
+	  */
 	 private boolean isOccupiedByMe(PlayerColor side,Cell cellToCheck) {
 		 if(cellToCheck.getPiece().isPresent() && cellToCheck.getPiece().get().getOwner()==side)
 			 return true;
@@ -118,15 +144,18 @@ public class PlayerLogic implements StrategyPlayerLogic{
 					 
 	 }
 		
-	 //mi ritorna la cella di quella determinata poosizione
+	 /**
+	  * mi ritorna la cella di quella determinata posizione
+	  */
 	 public Cell searchCell(ArrayList<ArrayList<Cell>>myBoard,BoardPosition position) {
-		 return myBoard.get(position.getX()).get(position.getY());
-		
+		 return myBoard.get(position.getX()).get(position.getY());		
 	 }
 
-		/*
-		 * se la chiami ti stampa in console una versione trash a caratteri della scacchiera, molto utile per testing
-		 */
+		
+	 /**
+	  * Stampa in console una versione a caratteri della scacchiera, molto utile per testing
+	  * 
+	  */		 
 	 @SuppressWarnings("unused")
 	private void printBoard (ArrayList<ArrayList<Cell>> newChessBoard)
 	 {
@@ -146,8 +175,9 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 System.out.println(newChessBoard.toString());
 	 }
 	 
-	 //movimento
-		
+	 /**
+	  * Movimento  
+	  */
 	 public boolean move(BoardPosition myPosition, BoardPosition nextPosition, boolean checkCanMoveThere) throws Exception {
 		 ArrayList<ArrayList<Cell>> newChessBoard=gameLogic.chessBoard.getBoardState();//utilizzo una chessboard secondaria ogni volta come supporot
 		 
@@ -192,10 +222,10 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 //check -> Dopo aver fatto quella mossa, sarei ancora in scacco?
 		 if(checkCanMoveThere &&  check(myPosition,nextPosition,searchCell(newChessBoard,myPosition).getPiece().get().getOwner())) {
 			 	new WarningGUI("Dopo questa mossa, il re sarebbe in scacco!");
-			 //METTERE QUI MESSAGE BOX
+			 
 			 return false;
 		 }
-		 //controllo se non Ã¨ ccupato da un mio pezzo
+		 //controllo se non è ccupato da un mio pezzo
 
 			
 		 if(!isOccupiedByMe(selectedCell.getPiece().get().getOwner(),searchCell(newChessBoard,nextPosition))) {
@@ -242,7 +272,9 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 
 	 }
 	 
-	 //registra un pedino ad una determinata cella come mangiato
+	 /**
+	  * Registra un pedino ad una determinata cella come mangiato
+	  */
 	 void registerEatAt(ArrayList<ArrayList<Cell>> board,BoardPosition position)
 	 {
 		 //se Ã¨ presente un pezzo dell avversario lo mangio
@@ -254,7 +286,9 @@ public class PlayerLogic implements StrategyPlayerLogic{
 			 searchCell(board,position).setPiece(null);						 							 
 		 }
 	 }
-	 
+	 /**
+	  * Muove il pezzo ed aggiorna la gui
+	  */
 	 void MovePiece(ArrayList<ArrayList<Cell>> boardState,BoardPosition from, BoardPosition to, boolean updateGUI) {
 		 searchCell(boardState,to).setPiece(searchCell(boardState,from).getPiece());
 		 searchCell(boardState,to).getPiece().get().setPosition(to);

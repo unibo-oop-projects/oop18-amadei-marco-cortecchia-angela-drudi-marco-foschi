@@ -3,7 +3,13 @@ package logic;
 import java.net.MalformedURLException;
 import ai.exceptions.StockfishInitException;
 import settings.MatchSettings.GameTime;
-
+/**
+ * 
+ * Riccardo Foschi
+ * 
+ * Thread che simula un timer
+ *
+ */
 public class Time implements Runnable {
 	
 	private int maxTime;
@@ -45,47 +51,75 @@ public class Time implements Runnable {
 	}
 	
 
+	/**
+	 * Imposta se deve cambiare il round
+	 * 
+	 */
 	
 	public void setIgnoreTimer() {
 		this.ignoreChangeRounder=true;
 	}
+	
+	/**
+	 * Fa ripartire il timer 
+	 */
 	public void restart() {
 		currentTime=0;
 		thread.start();
 	}
-	//ritorna true se è in run
+	/**
+	 * Ritorna true se è in funzione il thread
+	 * 
+	 */
 	public boolean isRunning() {
 		return thread.isAlive();				
 	}
 	
-		
+	/**
+	 * Ritorna il tempo massimo preImpostato
+	 * 
+	 */
 	public int getMaxTimer() {
 		return this.maxTime;
 	}
-
+	
+	/**
+	 *  Ritorna il secondo corrente
+	 * 
+	 */	
 	public int getCurrentTime() {
 		return currentTime;
 	}
 	
+	/**
+	 * Ritorna il tempo in maniera inversa 
+	 * 
+	 */
 	public int getTimeInversed() {
 		return maxTime-getCurrentTime();
 	}
 	
+	/**
+	 * Ritorna se è attivo
+	 * 
+	 */
 	public boolean isActive()
 	{
 		return maxTime>0;
 	}
 	
+	/**
+	 *  Play threads  
+	 */
 	@Override
 	public void run() {
 		if (isActive())
 		{
 			try {
 				
-				for(int i=0;i<maxTime;i++) {
-					//mi sleepa per un secodno
-					currentTime++;
-					Thread.sleep(1000);
+				for(int i=0;i<maxTime;i++) {					
+					currentTime++;//è passato un secondo
+					Thread.sleep(1000);//mi sleepa per un secodno
 					if(this.ignoreChangeRounder)
 						break;
 					else

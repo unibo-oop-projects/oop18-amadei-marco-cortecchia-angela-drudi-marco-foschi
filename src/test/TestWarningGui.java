@@ -5,14 +5,14 @@ import gui.WarningGUI;
 public class TestWarningGui {
 	/**
 	 * Foschi Ricardo
-	 * Semplice Test
-	 * Crea un Panel con un unico Bottone "close" ed un label con scritto ciao
+	 * 
+	 * Test per veirficare il funzionamento di una piccola parte di gui
 	 * 
 	 * 
 	 */
 	public static void main(String[] args)
 	{
 		
-		new WarningGUI("ciao");
+		new WarningGUI("Test andato a buon fine");
 	}
 }

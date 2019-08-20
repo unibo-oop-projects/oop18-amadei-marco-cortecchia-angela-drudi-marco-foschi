@@ -10,6 +10,12 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 
 import settings.GlobalSettingsImpl; 
 
+/**
+ * Foschi Riccardo
+ * 
+ * Classe utilizzata per utilizzare file Audio
+ *
+ */
 public class Audio  {
 
 	
@@ -44,6 +50,12 @@ public class Audio  {
 			}
 		}
 	}
+	/**
+	 * Metodo far partire audio 
+	 * 
+	 * @param path path del file audio 
+	 * @throws Exception
+	 */
 	
 	static void playSoundFrompath(String path) throws Exception{
 
@@ -56,15 +68,19 @@ public class Audio  {
         clip.start(); 
 	}
 	
-	
-	 // Method to play the audio 
+	/**
+	 * Metodo per far partire audio
+	 */
+	 
     public void play()  
     { 
-        //start the clip 
+        
 		if (GlobalSettingsImpl.isAudioEnabled)
         clip.start(); 
     } 
-	
+	/**
+	 * Metodo per stop Audio
+	 */
     public void stop() throws UnsupportedAudioFileException,IOException, LineUnavailableException  
     { 
         

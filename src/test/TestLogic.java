@@ -21,7 +21,7 @@ import settings.MatchSettings.GameTime;
  * 
  * Foschi Riccardo
  * Vari metodi pre-fissati
- * Scopo vari test
+ * Scopo -> test
  */
 class TestLogic {
 
@@ -56,7 +56,10 @@ class TestLogic {
 			+ "----------------/"
 			+ "--------K1------";
 
-	
+	/**
+	 * test per generare board da zero
+	 * @throws Exception
+	 */
 	@Test
 	void TestCreateBoard() throws Exception {
 		new GenericBoard(BoardSchema.buildBoard(chessMateBoard));
@@ -85,17 +88,30 @@ class TestLogic {
 		}
 		
 	}
-	
+	/**
+	 * test per verificare che ci sia scacco
+	 * @throws Exception
+	 */
 	@Test
 	void TestIsChess() throws Exception {
 		assertTrue(new PlayerLogic(null).chess(BoardSchema.buildBoard(chessBoard), PlayerColor.WHITE));
 	}
-	
+	/**
+	 * 
+	 * test per verificar eche non ci sia  scacco
+	 * @throws Exception
+	 */
 	@Test
 	void TestIsNotChess() throws Exception{
 		assertFalse(new PlayerLogic(null).chess(BoardSchema.buildBoard(normalBoard), PlayerColor.WHITE));
 		assertTrue(new PlayerLogic(null).chess(BoardSchema.buildBoard(chessBoard), PlayerColor.WHITE));
 	}
+	
+	/**
+	 * 
+	 * test per veirficare che il pezzo sia realmente spostato
+	 * @throws Exception
+	 */
 	@Test
 	void TestMove() throws Exception{
 		

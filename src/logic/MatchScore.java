@@ -1,6 +1,12 @@
 package logic;
 
 import java.io.Serializable;
+/**
+ * Foschi Riccardo
+ * 
+ * Classe che ha lo scopo di tenere il punteggio finale di una partita
+ *
+ */
 
 public class MatchScore implements Serializable {
 
@@ -16,19 +22,33 @@ public class MatchScore implements Serializable {
 		this.player2=p2;
 		this.score2=score2;		
 	}
-	
+	/**
+	 * Ritorna il punteggio finale del giocatore 1
+	 * 
+	 */
 	public int finalScore1() {
 		return score1;
 	}
-	
+	/**
+	 * 
+	 * Ritorna il punteggio finale del giocatore 2
+	 * 
+	 */
 	public int finalScore2() {
 		return score2;
 	}
 	
+	/**
+	 * Ritorna il player 1
+	 * 
+	 */
 	public String player1() {
 		return player1;
 	}
-	
+	/**
+	 * Ritorna il giocatore 2
+	 * 
+	 */
 	public String player2() {
 		return player2;
 	}

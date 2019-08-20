@@ -9,12 +9,17 @@ import javax.swing.JPanel;
 
 import Sound.Audio;
 
+/**
+ * 
+ * Riccardo Foschi
+ * 
+ * Classe utilizzata per generare messaggi all'utente,principalmente errori
+ *
+ */
 public class WarningGUI extends JFrame{
 	
 	
-	/**
-	 * 
-	 */
+
 	private static final long serialVersionUID = 1L;//altirmenti da warnings a caso
 	
 	JButton close= new JButton("close");
@@ -22,7 +27,7 @@ public class WarningGUI extends JFrame{
 	JPanel panel= new JPanel();
 	
 	ActionListener ac = (e)->{
-		Audio.playSound("/clips/button_01.wav");
+		Audio.playSound("/clips/button_01.wav");//fa suono
 		this.setVisible(false);
 	};
 	public WarningGUI(String text) {
