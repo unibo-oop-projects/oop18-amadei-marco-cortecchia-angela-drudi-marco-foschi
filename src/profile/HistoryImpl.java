@@ -1,7 +1,11 @@
 package profile;
 
+import java.io.BufferedWriter;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -32,6 +36,7 @@ public class HistoryImpl implements History, Serializable {
 		ObjectInputStream ois = new ObjectInputStream(fis);
 		HistoryImpl history = (HistoryImpl) ois.readObject();
 		fis.close();
+		
 		ois.close();
 		return history;
 	}

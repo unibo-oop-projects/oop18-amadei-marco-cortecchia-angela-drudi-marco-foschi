@@ -12,6 +12,7 @@ import java.awt.Insets;
 /*
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;*/
+import java.io.FileInputStream;
 
 
 public class MenuGUI extends JFrame{
@@ -32,6 +33,8 @@ public class MenuGUI extends JFrame{
     
     public MenuGUI(){
         super("Java Chess");//chiama costruttore di base
+        
+
    
         
         //SETUP MAIN PANEL

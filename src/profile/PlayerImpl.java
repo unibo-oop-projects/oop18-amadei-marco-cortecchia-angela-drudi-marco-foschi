@@ -10,7 +10,6 @@ public class PlayerImpl implements Player, Serializable {
 
 	private static final long serialVersionUID = 1L;
 	public MatchScore scores;
-	public boolean victory;
 	public Difficulty diff;
 	
 	public PlayerImpl(MatchScore scores) {

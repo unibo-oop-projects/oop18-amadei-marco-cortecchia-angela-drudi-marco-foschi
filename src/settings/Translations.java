@@ -115,8 +115,22 @@ public class Translations {
 					return "Statistiques";
 				default:
 					throw new IllegalStateException();
-					
-					
+				}
+				
+			case "statistics_title":
+				switch(language){
+				case ITALIAN:
+					return "Statistiche";
+				case ENGLISH:
+					return "Statistics";
+				case GERMAN:
+					return "Statistiken";
+				case SPANISH:
+					return "datos estadísticos";
+				case FRENCH:
+					return "Statistiques";
+				default:
+					throw new IllegalStateException();
 				}
 					
 
