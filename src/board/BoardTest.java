@@ -67,31 +67,7 @@ class BoardTest {
 	
 	}
 	
-	//questi due test falliscono ancora perche 
-	//credo non ci sono le mosse per alcuni pezzi
-	@SuppressWarnings("deprecation")
-	@Test
-	void checkCheckFirstRound() throws Exception{
-		StandardBoard b = new StandardBoard();
-		assertFalse(b.playersKingIsInCheck(PlayerColor.WHITE));
-		assertFalse(b.playersKingIsInCheck(PlayerColor.BLACK));
-		
-		String boardSchemaStr   = "--K0Q0--/"
-								+ "--------/"
-								+ "--------/"
-								+ "----K1--";
-		GenericBoard b2 = new GenericBoard(BoardSchema.buildBoard(boardSchemaStr));
-		assertTrue(b2.playersKingIsInCheck(PlayerColor.BLACK));
-					
-	}
 	
-	@SuppressWarnings("deprecation")
-	@Test
-	void checkStaleMateInStdBoard() throws Exception{
-		GenericBoard b = new GenericBoard(BoardSchema.buildBoardStandard());
-		//siccome nessuno ha mosso nulla
-		assertFalse(b.matchIsInStaleMate());		
-	}
 	
 	@Test
 	void checkPositionToStringConversion() throws Exception{

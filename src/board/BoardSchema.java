@@ -16,24 +16,40 @@ import piece.Queen;
 import piece.Rook;
 import player.PlayerColor;
 
+/**
+ * this class is used to instantiate Array of Array (matrix) of Cell(s)
+ * it uses a custom string format
+ * 
+ * format description below in the first method
+ *
+ */
 public class BoardSchema {
 	
 	/**
-	 * LEGENDA:
-	 * [PEZZOGIOCATORE] -> ovvero che 
-	 * su ogni riga i caratteri vanno raggruppati per due
-	 * poi si legge così
+	 * LEGEND:
 	 * 
-	 * P1 = pedone per il giocatore uno... magari il bianco
-	 * Q2 = regina nero
-	 * N3 = cavallo per un terzo giocatore 
+	 * character has to be grouped in pairs except for the end of a line
+	 * which is just a '/'
 	 * 
-	 * - = vuota utilizzabile
-	 * . = vuota NON utilizzabile
-	 * / = fine riga
+	 * every other pair is divided in two kind
 	 * 
-	 * per come è lavorata la stringa
-	 * torre bianca in 00 e torre nera in 88
+	 * first kind:
+	 * piece are a letter/number 
+	 * the letter is a representation of the piece
+	 * the number is an identification for the player
+	 *  
+	 * examples: 
+	 * P1 = first's player pawn (in owr case, always the white player) 
+	 * Q2 = second's player queen (always the black)
+	 * N3 = a knight for a third player
+	 * 
+	 * second kind:
+	 * a double '-' is an empty position
+	 * a double '.' is a position where no piece can be positioned
+	 * 
+	 * IMPORTANT:
+	 * every string must represent a rectangular board
+	 * for simplicity reasons
 	 */
 	private static String stdBoard = ""
 			+ "R0N0B0Q0K0B0N0R0/"
@@ -46,10 +62,20 @@ public class BoardSchema {
 			+ "R1N1B1Q1K1B1N1R1";
 
 	
+	/**
+	 * builds a standard board with all
+	 * pieces already in their right position
+	 */
 	public static ArrayList<ArrayList<Cell>> buildBoardStandard() throws Exception {
 		return BoardSchema.buildBoard(BoardSchema.stdBoard);
 	}
 
+	/**
+	 * @param boardSchema - a representation of a board in the format described above
+	 * @return the matrix of {@link piece.Cell} the form the board
+	 * @throws Exception raised if it's found a character that cannot be converted in a cell
+	 * or if the board does not result rectangular
+	 */
 	public static ArrayList<ArrayList<Cell>> buildBoard(String boardSchema) throws Exception {
 		//qui gli metto tutte le righe
 		ArrayList<ArrayList<Cell>> wannaBeBoard = new ArrayList<>();
@@ -113,7 +139,7 @@ public class BoardSchema {
 		switch (pcReppr.charAt(1)) {
 			case '0': {pc = PlayerColor.WHITE; break;}
 			case '1': {pc = PlayerColor.BLACK; break;}
-			default : throw new Exception("uops,la stringa che rappresenta la tastiera non è stata fatta benissimo ");
+			default : throw new Exception("uops,la stringa che rappresenta la tastiera non � stata fatta benissimo ");
 		}
 		
 		switch (pcReppr.charAt(0)) {
@@ -123,7 +149,7 @@ public class BoardSchema {
 			case 'Q': return new CellImpl(true, new Queen(pc, bp), bp);  
 			case 'K': return new CellImpl(true, new King(pc, bp), bp);  
 			case 'N': return new CellImpl(true, new Knight(pc, bp), bp);  
-			default : throw new Exception("uops,la stringa che rappresenta la tastiera non è stata fatta benissimo (ed ha un pezzo che non esiste) ");
+			default : throw new Exception("uops,la stringa che rappresenta la tastiera non � stata fatta benissimo (ed ha un pezzo che non esiste) ");
 		}
 	
 	}

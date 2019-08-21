@@ -278,7 +278,7 @@ public class LogicGame implements StrategyLogicGame{
 		
 		AIInterface ai = new AIInterface();
 		boolean showThinkingFrame=!matchManager.players[0].isAi || !matchManager.players[1].isAi;
-		Move move =ai.calculateMove(chessBoard,getCurrentPlayerColor(), matchManager.difficulty, whiteCanShortCastle, whiteCanLongCastle, blackCanShortCastle, blackCanLongCastle, null,turno,showThinkingFrame);
+		Move move =ai.calculateMove(chessBoard,getCurrentPlayerColor(), matchManager.difficulty, whiteCanShortCastle, whiteCanLongCastle, blackCanShortCastle, blackCanLongCastle, null,turno, showThinkingFrame);
 		
 		logic.registerEatAt(chessBoard.getBoardState(), move.getTo());
 		logic.MovePiece(chessBoard.getBoardState(),move.getFrom(),move.getTo(),true);

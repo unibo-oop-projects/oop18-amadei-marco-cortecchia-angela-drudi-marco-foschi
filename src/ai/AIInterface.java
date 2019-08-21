@@ -25,7 +25,7 @@ public class AIInterface {
 	 * @param blackCanShortCastle - true if the black can still short castle
 	 * @param blackCanLongCastle - true if the black can still long castle
 	 * @param behindCaptureEnPassant - the BoardPosition behind a pawn that has just done its double step, null else
-	 * @param numberOfMoves - conted from 0 incremented every time a player moves
+	 * @param numberOfMoves - counting from 0 incremented every time a player moves
 	 * @param showThinkingFrame - true to show a thinking gif frame
 	 * @return a couple of BoardPosition(s) from/to
 	 * @throws StockfishInitException
@@ -42,8 +42,7 @@ public class AIInterface {
 			int numberOfMoves,
 			boolean showThinkingFrame) throws StockfishInitException, MalformedURLException, InterruptedException{
 		
-		if (showThinkingFrame)
-			openThinkingGIF();
+		if (showThinkingFrame) openThinkingGIF();
 				
 		String boardToString = board.stringifyStateForAI1v1(
 				color,
@@ -62,9 +61,7 @@ public class AIInterface {
 		}
 		
 		StockfishClient client = new StockfishClient.Builder()
-		        //.setPath(CrossPlatformResources.getResourceFile("/ai/engine/").getPath())
 		        .setPath(getClass().getResource("/ai/engine/").getFile())
-		        //.setPath("workspace\\java-chess\\src\\ai\\engine\\")
 		        .setOption(Option.Skill_Level, aIskill) // Stockfish skill level 0-20
 		        .setVariant(Variant.DEFAULT)
 		        .build();

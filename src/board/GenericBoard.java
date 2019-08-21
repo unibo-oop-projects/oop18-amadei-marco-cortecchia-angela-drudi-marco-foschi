@@ -18,6 +18,10 @@ import piece.Rook;
 import player.PlayerColor;
 
 
+/**
+ * the class the represents the chess board
+ * with some utilities
+ */
 @SuppressWarnings("deprecation")
 public class GenericBoard implements Board{
 	
@@ -26,12 +30,6 @@ public class GenericBoard implements Board{
 	private ArrayList<ArrayList<Cell>> boardState;
 	int movesDone = 0;
 
-	//colonne = lettere
-	//righe = numm
-	// i bianche partono da a1
-	//con 1 .get(num) prendo la riga a quell indice
-	//costruttore per la classica 8x8
-
 	public GenericBoard( ArrayList<ArrayList<Cell>> board ) {
 		this.boardState = board;
 		this.setColumnsAndRows();
@@ -39,7 +37,7 @@ public class GenericBoard implements Board{
 	
 	
 	/**
-	 * ritorna un pezzo alla posizione chiesta
+	 * @returns the piece (if present) at the given position
 	 */
 	public Optional<Piece> getPieceAt(BoardPosition bp) {
 		ArrayList<Cell> row = this.boardState.get(bp.getX());
@@ -48,8 +46,7 @@ public class GenericBoard implements Board{
 	}
 	
 	/**
-	 * ritorna il colore del pezzo 
-	 * che sta nella poszione passata
+	 * @returns the piece's color (if present) at the given position
 	 */
 	public Optional<PlayerColor> getPieceColorAtPosition(BoardPosition bp) {
 		Optional<Piece> op = this.getPieceAt(bp);
@@ -57,6 +54,11 @@ public class GenericBoard implements Board{
 		else return Optional.of(op.get().getOwner());
 	}
 	
+	/**
+	 * @param p a piece object
+	 * @param pc the piece's color
+	 * @return a representation of the piece as describen in the FEN standard 
+	 */
 	private static String pieceToString(Piece p, PlayerColor pc) {
 		String pieceString = p.toString();
 		if(pc.getNum() == PlayerColor.WHITE.getNum())
@@ -65,6 +67,18 @@ public class GenericBoard implements Board{
 		return pieceString;
 	}
 	
+	/**
+	 * converts a board state in a string coherent with 
+	 * the FEN standard 
+	 * @param toMove - who has to move
+	 * @param whiteCanShortCastle
+	 * @param whiteCanLongCastle
+	 * @param blackCanShortCastle
+	 * @param blackCanLongCastle
+	 * @param behindCaptureEnPassant
+	 * @param numMoves
+	 * @return
+	 */
 	public String stringifyStateForAI1v1(
 			PlayerColor toMove, 
 			boolean whiteCanShortCastle,
@@ -133,7 +147,7 @@ public class GenericBoard implements Board{
 	}
 	
 	/**
-	 * controlla semplicemente che il re di un colore si tranquillo e non sotto scacco
+	 * feature moved in {@link logic.LogicGame}
 	 */
 	@Deprecated
 	public boolean playersKingIsInCheck(PlayerColor kingColor) {
@@ -167,6 +181,9 @@ public class GenericBoard implements Board{
 		return quadratiMinacciati.contains(kingPosition);
 	}
 	
+	/**
+	 * feature moved in {@link logic.LogicGame#checkMate}
+	 */
 	@Deprecated
 	public boolean playersKingIsInCheckMate(PlayerColor kingColor) {
 		if (!playersKingIsInCheck(kingColor)) return false;
@@ -196,11 +213,15 @@ public class GenericBoard implements Board{
 		return quadratiMinacciati.containsAll(king.getPossibleMoves(this));
 	}
 	
-	@Deprecated
+	/**
+	 * checks if the match can go on
+	 */
 	public boolean matchIsInStaleMate() {
-		boolean minPiece = checkPlayersHasMinimumPieces(); // qualcuno puo ancora dare scacco
-		if(!minPiece)return true;
+		// se qualcuno puo ancora dare scacco
+		boolean minPiece = checkPlayersHasMinimumPieces(); 
+		if(minPiece == false)return true;
 		
+		// e se i pezzi (in particolare il re) possono muoversi
 		for(Piece pezzo : getListOfPieces()) {
 			if( ! pezzo.getPossibleMoves(this).isEmpty())
 				return true;
@@ -210,10 +231,7 @@ public class GenericBoard implements Board{
 	}
 	
 	/**
-	 * sposta un pezzo da una posizione ad un altra
-	 * se nella origine non c'è nulla -> Eccezione
-	 * 
-	 * se nella destinazione  c'è qualcosa -> viene sovrascritta (come catturare un pezzo)
+	 * feature moved in {@link logic.LogicGame#DoMove}
 	 */
 	@Deprecated
 	public void movePiece(BoardPosition from, BoardPosition to) throws Exception {
@@ -228,8 +246,24 @@ public class GenericBoard implements Board{
 		
 	}
 	
+	
 	/**
-	 * ritorna un intera colonna
+	 * converts the ArrayList of ArrayList of Cell in a bi-dimensional array
+	 */
+	public Cell[][] getCellMatrix(){
+		int sizeX=boardState.size();
+		int sizeY=boardState.get(0).size();
+		Cell ret[][]=new Cell[sizeX][sizeY];
+		for(int i=0; i<sizeX; i++) {
+			for(int j=0; j<sizeY; j++) {
+				ret[i][j]=boardState.get(i).get(j);
+			}
+		}
+		return ret;
+	}
+	
+	/**
+	 * @returns a whore column
 	 */
 	public ArrayList<Cell> getColumn(int col) {
 		ArrayList<Cell> colonna = new ArrayList<>();
@@ -240,19 +274,16 @@ public class GenericBoard implements Board{
 	}
 	
 	/**
-	 * ritorna un intera riga
-	 * @return 
+	 * @return a whole row
 	 */
 	public ArrayList<Cell> getRow(int row) {
 		return this.boardState.get(row);
 	}
 	
-		
 	
-	//#############
-	// private 
-	//#############
-	
+	/**
+	 * @return returns the player's king
+	 */
 	private Optional<King> findKing(PlayerColor kingColor) {
 		for(Piece pezzo : getListOfPieces()) {
 			if(	pezzo instanceof King && pezzo.getOwner() == kingColor)
@@ -261,11 +292,9 @@ public class GenericBoard implements Board{
 		return Optional.empty();
 	}
 	
+	
 	/**
-	 * ritorva vero se un giocatore ha abbastanza pezzi
-	 * per dare scacco matto a tutti gli altri
-	 * 
-	 * altrimenti (se tutti i giocatori non hanno sufficienti pezzi ) ritorna false
+	 * @return if (at least) a player has enough piece to checkmate
 	 */
 	private boolean checkPlayersHasMinimumPieces() {
 		Map<PlayerColor, ArrayList<Piece>> piecesSplitted = splitListOfPieces();
@@ -279,15 +308,23 @@ public class GenericBoard implements Board{
 		return false;
 	}
 	
-	// una volta che la scacchiera mi è passata (sapendo che è rettangolare) prendo b e h
+
+	/**
+	 * instantiates parameter as a shortcut for board's dimensions
+	 */
 	private void setColumnsAndRows() {
 		this.numRows = this.boardState.size();
 		this.numColumns = this.boardState.get(0).size();
 	}
 	
-	//controlla che un giocaore abbia ancora abbastanza pezzi per dare scacco matto
+
+	/**
+	 * just a giant method the checks if a player's set of piece
+	 * is enough to check mate
+	 * @param the piece list
+	 */
 	private boolean playersHasMinimumPiecesSet(ArrayList<Piece> playerPieceList) {
-		// se c'è uno di questo set nei pezzi del user allora si puo andare avanti
+		// se c'� uno di questo set nei pezzi del user allora si puo andare avanti
 		ArrayList<Piece> minPieceList1 = new ArrayList<Piece>() {
 			private static final long serialVersionUID = 1L;
 		{
@@ -348,7 +385,11 @@ public class GenericBoard implements Board{
 		return false;
 	}
 	
-	//scorre tutta la scacchiera e se c'è un pezzo lo mette nella lista da tornare
+	
+	
+	/**
+	 * @return the whole set of pieces on the board 
+	 */
 	private ArrayList<Piece> getListOfPieces(){
 		ArrayList<Piece> pieceList = new ArrayList<Piece>();
 		for(ArrayList<Cell> r : this.boardState) {
@@ -360,18 +401,7 @@ public class GenericBoard implements Board{
 		}
 		return pieceList;
 	}
-	//ritorna scacchiera come array bidimensionale di celle
-	public Cell[][] getCellMatrix(){
-		int sizeX=boardState.size();
-		int sizeY=boardState.get(0).size();
-		Cell ret[][]=new Cell[sizeX][sizeY];
-		for(int i=0; i<sizeX; i++) {
-			for(int j=0; j<sizeY; j++) {
-				ret[i][j]=boardState.get(i).get(j);
-			}
-		}
-		return ret;
-	}
+
 
 	
 	// divide i pezzi sulla scacchiera per colore
@@ -392,7 +422,11 @@ public class GenericBoard implements Board{
 	}
 
 	
-	
+	/**
+	 * converts the board state in the format
+	 * described in {@link board.BoardSchema}
+	 * @return the formatted string
+	 */
 	private String getStringification4v4() {
 		String stringification = "";
 		for(ArrayList<Cell> r : this.boardState) {
@@ -413,16 +447,20 @@ public class GenericBoard implements Board{
 		return stringification;
 	}
 	
+	
+	/**
+	 * builds a copy of the state of the board
+	 * the copy isn't done referencing the many objects but copying their values
+	 * @return
+	 * @throws Exception - the same exceptions raised by {@link board.BoardSchema#buildBoard}
+	 */
 	public ArrayList<ArrayList<Cell>> copyStateByValue() throws Exception {
 		ArrayList<ArrayList<Cell>> copiedBoard = BoardSchema.buildBoard(this.getStringification4v4());
-		for (int i=0; i<copiedBoard.size(); i++)
-		{
-			for (int j=0; j< copiedBoard.get(i).size(); j++)
-			{
+		for (int i=0; i<copiedBoard.size(); i++) {
+			for (int j=0; j< copiedBoard.get(i).size(); j++) {
 				Cell oldCell=this.boardState.get(i).get(j);
 				Cell newCell=copiedBoard.get(i).get(j);
-				if (oldCell.getPiece().isPresent() && oldCell.getPiece().get() instanceof King  && !((King)oldCell.getPiece().get()).getIsFirst())
-				{
+				if (oldCell.getPiece().isPresent() && oldCell.getPiece().get() instanceof King  && !((King)oldCell.getPiece().get()).getIsFirst()) {
 					((King)newCell.getPiece().get()).markIsFirst();
 				}
 			}
@@ -432,9 +470,10 @@ public class GenericBoard implements Board{
 	
 	
 
-	//#############
-	// getter, nessuno setta un nulla senza il mio permesso
-	//#############
+	/**
+	 * various getters and setters
+	 * @return
+	 */
 	public Integer getNumColumns() {
 		return numColumns;
 	}

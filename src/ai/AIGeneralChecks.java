@@ -69,7 +69,7 @@ class AIGeneralChecks {
 		        .build();
 		
 		Move move = StockfishClient.convertStringToMove(client.thinkOfAMove(query));
-		System.out.println(move.toString());
+		System.out.println(move);
 		
 	}
 

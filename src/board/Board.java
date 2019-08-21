@@ -6,6 +6,11 @@ import java.util.Optional;
 import piece.Piece;
 import player.PlayerColor;
 
+/**
+ * left just for compatibility,
+ * used as generalizaion for 'pre-built' board
+ * then i started using {@link board.BoardSchema}  
+ */
 @Deprecated
 public interface Board {
 	
