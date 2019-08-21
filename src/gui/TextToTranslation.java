@@ -49,9 +49,10 @@ public abstract class TextToTranslation
 	}
 
     /**
-     * Not to use.
+     * Get translation from its translationID.
+     * @return Updated translation for this text component.
      */
-	public String getColoredtext()
+	public String getTranslation()
 	{
 		return (String) Translations.getTranslation(translation_method);
 	}

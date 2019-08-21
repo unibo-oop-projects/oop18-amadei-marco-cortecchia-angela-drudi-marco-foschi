@@ -53,23 +53,33 @@ public class MatchManager {
 	}
 
     /**
-     * description.
-     * @param parameter description.
-     * @return description.
+     * @return Current active GUI for the board..
      */
 	public BoardGUI getCurrentBoardGUI(){
 		return currentBoardGUI;
 	}
-	
+
+    /**
+     * @return Current active chess board.
+     */
 	public GenericBoard getBoard(){
 		return gameLogic.getChessBoard();
 	}
-	
+
+    /**
+     * @return Current active game logic.
+     */
 	public LogicGame getGameLogic()	{
 		return gameLogic;
 	}
 
-    
+
+    /**
+     * To call when a game ends.
+     * @param winner Color of the winner.
+     * @param score Scores of the players.
+     * @param time Time from the start of the match.
+     */
     public void onGameEnded(PlayerColor winner, MatchScore score, int time)  {
     	if (score.finalScore1()>0 || score.finalScore2()>0) {
     		try {
@@ -89,17 +99,21 @@ public class MatchManager {
     	}
     	//apri la gui che mostra i risultati
     }
-    
+
+    /**
+     * @return A string representation of the current match number over all matches to do.
+     */
     public String getMatchNumberInfo(){
     	return "#"+currentMatch+"/"+maxMatches;
     }
-    
-    //chiamami quando vuoi passare alla prossima partita
+
+    /**
+     * Start next match (or back to menu if this was last match).
+     */
     public void NextMatch() {
     	currentMatch++;
     	if (currentMatch>maxMatches){
-    		System.out.println("Era l'ultima partita!");
-    		//era l'ultima partita
+    		//era l'ultima partita, non far partire nessun match.
     	}
     	else{
     		gameLogic=new LogicGame(players.length,this);
@@ -113,7 +127,11 @@ public class MatchManager {
     		currentBoardGUI=new BoardGUI(this);
     	}
     }
-    
+
+    /**
+     * Save a new score.
+     * @param score The score to save.
+     */
     private void saveMatchData(MatchScore score) throws ClassNotFoundException, IOException
     {
 		HistoryImpl rank = HistoryImpl.deserialize();

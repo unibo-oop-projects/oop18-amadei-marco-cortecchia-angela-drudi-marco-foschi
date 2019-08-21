@@ -21,6 +21,6 @@ public class TextTotranslationJCheckBox extends TextToTranslation {
 	@Override
 	public void updateTranslation() 
 	{
-		checkbox.setText(getColoredtext());
+		checkbox.setText(getTranslation());
 	}
 }

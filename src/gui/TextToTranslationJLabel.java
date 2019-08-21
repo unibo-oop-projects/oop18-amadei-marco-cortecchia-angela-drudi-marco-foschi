@@ -21,7 +21,7 @@ public class TextToTranslationJLabel extends TextToTranslation {
 	@Override
 	public void updateTranslation() 
 	{
-		label.setText(getColoredtext());
+		label.setText(getTranslation());
 	}
 
 }

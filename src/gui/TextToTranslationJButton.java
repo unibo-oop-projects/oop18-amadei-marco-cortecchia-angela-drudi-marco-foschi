@@ -19,7 +19,7 @@ public class TextToTranslationJButton extends TextToTranslation {
 
 	@Override
 	public void updateTranslation() {
-		button.setText(getColoredtext());
+		button.setText(getTranslation());
 	}
 
 }

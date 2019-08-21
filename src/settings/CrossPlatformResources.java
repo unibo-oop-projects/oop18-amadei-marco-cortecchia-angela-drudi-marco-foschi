@@ -15,7 +15,12 @@ import java.io.OutputStream;
 import java.net.URL;
 
 public class CrossPlatformResources {
-	
+
+    /**
+     * Translate a path to a resource into a path for the current OS platform..
+     * @param resource The path for the resource into the project.
+     * @return A File representation of the searched resource.
+     */
 	public static File getResourceFile(String resource){
 		 File file = null;
 		    Class<? extends CrossPlatformResources> dirClass=new CrossPlatformResources().getClass();
@@ -47,7 +52,10 @@ public class CrossPlatformResources {
 			//System.out.println("Carico da: "+file.getPath());
 		return file;
 	}
-	
+
+    /**
+     * @return True if game has started from a compiled JAR, false otherwise.
+     */
 	public static boolean isJAR(){
 		/*String protocol = new CrossPlatformResources().getClass().getResource("").getProtocol();
 		return Objects.equals(protocol, "jar");*/
