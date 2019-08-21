@@ -1,5 +1,12 @@
 package gui;
 
+/**
+ * 
+ * @author Marco Amadei
+ * 
+ * GUI per il menu principale
+ *
+ */
 import javax.swing.*;
 
 import Sound.Audio;
@@ -95,7 +102,10 @@ public class MenuGUI extends JFrame{
         setVisible(true);
     }
     
-	
+
+    /**
+     * Open a settings modifier dialog.
+     */
 	private void OpenSettingsGUI(){
 		Audio.playSound("/clips/button_01.wav");
 		
@@ -107,13 +117,19 @@ public class MenuGUI extends JFrame{
 			openedSettings=new SettingsGUI();
 		}
 	}
-    
+
+    /**
+     * Open a create game dialog.
+     */
     private void CreateNewGame(){
 		Audio.playSound("/clips/button_01.wav");
     	new NewGameConfigGUI();
     }
 
-    
+
+    /**
+     * open a statistics dialog.
+     */
     private void WatchStatistics()
     {
 		Audio.playSound("/clips/button_01.wav");

@@ -1,5 +1,12 @@
 package logic;
 
+/**
+ * 
+ * @author Marco Amadei
+ * 
+ * Classe che gestisce cosa succede all'inizio ed al termine di una partita e ne tiene informazioni relative alle impostazioni di partita
+ *
+ */
 import java.io.IOException;
 
 import board.GenericBoard;
@@ -44,7 +51,12 @@ public class MatchManager {
 
 		NextMatch();//inizia con la prima partita
 	}
-	
+
+    /**
+     * description.
+     * @param parameter description.
+     * @return description.
+     */
 	public BoardGUI getCurrentBoardGUI(){
 		return currentBoardGUI;
 	}

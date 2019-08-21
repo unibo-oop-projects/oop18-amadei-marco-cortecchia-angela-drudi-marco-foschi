@@ -1,5 +1,12 @@
 package gui;
 
+/**
+ * 
+ * @author Marco Amadei
+ * 
+ * GUI per la creazione di una nuova partita
+ *
+ */
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
@@ -230,6 +237,9 @@ public class NewGameConfigGUI extends JFrame
         setVisible(true);
     }
 
+    /**
+     * Start a new game from the given settings.
+     */
     private void StartNewGame() throws Exception
     {
 		Audio.playSound("/clips/button_01.wav");
@@ -245,12 +255,18 @@ public class NewGameConfigGUI extends JFrame
     	new MatchManager(diff,GameMode.STANDARD,skinDirectory, gtime,players,numOfMatches);
     	Close();
     }
-    
+
+    /**
+     * Close this panel and play a back sound.
+     */
     private void Back()
     {
 		Audio.playSound("/clips/button_01.wav");
     	Close();
     }
+    /**
+     * Close this panel.
+     */
     private void Close()
     {
     	setVisible(false); //you can't see me!

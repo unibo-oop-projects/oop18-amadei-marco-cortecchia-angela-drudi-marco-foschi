@@ -1,4 +1,11 @@
 package gui;
+/**
+ * 
+ * @author Marco Amadei
+ * 
+ * Classe per mantenere aggiornata una traduzione in caso di cambio di lingua (per i JButton)
+ *
+ */
 import javax.swing.JButton;
 
 

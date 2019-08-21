@@ -1,5 +1,12 @@
 package gui;
 
+/**
+ * 
+ * @author Marco Amadei
+ * 
+ * GUI del menu delle impostazioni
+ *
+ */
 import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -103,28 +110,46 @@ public class SettingsGUI extends JFrame
         pack();
         setVisible(true);
     }
-    
+
+    /**
+     * Update all translations on screen to the selected language.
+     * @param newLanguage Selected language.
+     */
 	private void OnLanguageChanged(String newLanguage)	{
 		
     	Translations.setlanguage(Translations.Language.valueOf(newLanguage));
     }
-	
+
+    /**
+     * Enable on game possible moves visualization.
+     * @param _enabled True to enable hints.
+     */
 	private void EnableHints(boolean _enabled)	{
 		
 		settings.GlobalSettingsImpl.isHintEnabled = _enabled;
 	}
-	
+
+    /**
+     * Enable game sounds.
+     * @param _enabled true to enable sounds.
+     */
 	private void EnableSounds(boolean _enabled)	{
 		
 		settings.GlobalSettingsImpl.isAudioEnabled = _enabled;
 	}
-    
+
+    /**
+     * Keep the current settings.
+     */
     private void SaveAndClose()	{
 
 		Audio.playSound("/clips/button_01.wav");
     	setVisible(false); //you can't see me!
     }
-    
+
+    /**
+     * Show this settings panel.
+     */
     public void OpenSettings()	{
     	
     	setVisible(true);

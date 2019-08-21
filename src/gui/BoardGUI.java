@@ -1,5 +1,12 @@
 package gui;
 
+/**
+ * 
+ * @author Marco Amadei
+ * 
+ * GUI per la scacchiera
+ *
+ */
 import java.awt.Color;
 import java.util.List;
 import java.awt.Dimension;
@@ -50,6 +57,9 @@ public class BoardGUI extends JFrame
     int maxI=8;
     int maxJ=8;
     
+    /**
+     * @param matchManager instance of a MatchManager to connect with.
+     */
     public BoardGUI(MatchManager matchManager){
         super("Java Chess");//chiama costruttore di base
         
@@ -134,14 +144,28 @@ public class BoardGUI extends JFrame
         pack();
         setVisible(true);
         
+        this.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent windowEvent) {
+                close();
+            }
+        });
+        
         UpdateGUI();
     }
-    
+
+    /**
+     * Update the on screen remaining time to do a move.
+     * @param rtime Remaining time to display.
+     */
     public void updateRemainingTime(int rtime)
     {
         time.setText("<html><center><font color='white'>"+Translations.getTranslation("remainingtime")+"<br>"+rtime+"</font></center>");
     }
-    
+
+    /**
+     * Update the Board GUI according to current configuration.
+     */
     public void UpdateGUI()
     {
     	String currentColor=matchManager.getGameLogic().getCurrentPlayerColor()==PlayerColor.BLACK?"<font color='black'>"+Translations.getTranslation("black")+"</font>":"<font color='white'>"+Translations.getTranslation("white")+"</font>";
@@ -165,13 +189,20 @@ public class BoardGUI extends JFrame
         updateEatList();
     }
     
+
+    /**
+     * Close the current match.
+     */
     private void close()
     {
     	setVisible(false);
     	Thread.currentThread().interrupt();
     }
     
-    
+
+    /**
+     * Set all cells color to standard color
+     */
     private void resetAllCellsColors()
     {
     	for (int i=0; i<maxI; i++)
@@ -182,6 +213,12 @@ public class BoardGUI extends JFrame
         	}
     	}
     }
+    
+    /**
+     * Set a cell to its standard color.
+     * @param x X of the cell.
+     * @param y Y of the cell.
+     */
     private void setCellColor(int x, int y)
     {
     	if (((x*8+y)+(x%2))%2==0)
@@ -195,7 +232,11 @@ public class BoardGUI extends JFrame
 			celle[x][y].setForeground(Color.WHITE);
     	}
     }
-    
+
+    /**
+     * Find a pressed button's position.
+     * @param c Pressed button.
+     */
     private BoardPosition findButton(Object c) {
         for (int x = 0; x < celle.length; x++) {
             for (int y = 0; y < celle[0].length; y++) {
@@ -206,12 +247,19 @@ public class BoardGUI extends JFrame
         }
 		return null;
     }
-    
+
+    /**
+     * Open an Help GUI.
+     */
     private void openHelp()
     {
     	new HelpGUI();
     }
-    
+
+    /**
+     * Called whenever a cell is pressed.
+     * @param bPosition BoardPosition of the pressed cell.
+     */
     private void onCellPressed(BoardPosition bPosition)
     {
     	if (!matchManager.getGameLogic().isPlayerTurn())
@@ -292,12 +340,22 @@ public class BoardGUI extends JFrame
     		UpdateGUI();
     	}
     }
-    
+
+    /**
+     * Set a sprite on a cell.
+     * @param assign a piece sprite to a chessboard cell
+     * @param spriteName The name of the sprite (Loaded from the current skin pack)
+     */
     private void setSprite(JButton button, String spriteName)
     {
     	button.setIcon(getSprite(spriteName));
     }
-    
+
+    /**
+     * Get a piece sprite from it's name.
+     * @param spritename Name of the sprite to load from the current skin pack.
+     * @return Selected sprite.
+     */
     private ImageIcon getSprite(String spritename)
     {
     	if (spritename==null) return null;
@@ -311,7 +369,12 @@ public class BoardGUI extends JFrame
 		}
         return image;
     }
-    
+
+    /**
+     * Get the path to a sprite on the current selected sprite pack.
+     * @param spriteName The sprite to search.
+     * @return The path of the sprite.
+     */
     private String getCurrentSpritePackPath(String spriteName)
     {
     	if (spriteName!=null)
@@ -321,19 +384,31 @@ public class BoardGUI extends JFrame
     	}
 		return null;
     }
-    
-    //apro una  gui di scala dove mostro i risultati e se � ora di andare alla prossima partita (chiamando matchmanager.startNextMatch())
+
+    /**
+     * Open a End game GUI.
+     * @param winner name of the winner.
+     * @param score score of the winner.
+     * @param wasLastMatch If false player will be able to open another match after this.
+     */
     public void printEndedMatch(String winner, int score, boolean wasLastmatch)
     {
 		//System.out.println("ha vinto "+winner);
     	new EndGameGUI(winner, score, !wasLastmatch,this).setVisible(true);;
     }
+    /**
+     * What to so when game ends.
+     */
     public void OnEndGameGUIClosed()
     {
+    	//matchManager.getGameLogic().gameEnded=true;
     	matchManager.NextMatch();
     	close();
     }
-    
+
+    /**
+     * Update on screen eat list.
+     */
     public void updateEatList(){
     	String eatListText=matchManager.getGameLogic().eat.size()>0? "<html><font color='yellow'>"+Translations.getTranslation("eatlist")+"</font>":"";
     	for (Piece p: matchManager.getGameLogic().eat)

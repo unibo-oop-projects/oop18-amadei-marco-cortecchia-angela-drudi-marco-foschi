@@ -1,5 +1,12 @@
 package settings;
 
+/**
+ * 
+ * @author Marco Amadei
+ * 
+ * Classe per accedere alle risorse indipendentemente dalla piattaforma su cui ci si trova
+ *
+ */
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
