@@ -116,6 +116,7 @@ public class MatchManager {
     		//era l'ultima partita, non far partire nessun match.
     	}
     	else{
+    		currentBoardGUI=new BoardGUI(this);
     		gameLogic=new LogicGame(players.length,this);
     		try {
 				gameLogic.setChessBoard(new StandardBoard());
@@ -124,7 +125,6 @@ public class MatchManager {
 				e.printStackTrace();
 			}
 
-    		currentBoardGUI=new BoardGUI(this);
     	}
     }
 

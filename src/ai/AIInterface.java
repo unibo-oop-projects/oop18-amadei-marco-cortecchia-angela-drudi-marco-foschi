@@ -28,8 +28,6 @@ public class AIInterface {
 	 * @param numberOfMoves - conted from 0 incremented every time a player moves
 	 * @return a couple of BoardPosition(s) from/to
 	 * @throws StockfishInitException
-	 * @throws MalformedURLException
-	 * @throws InterruptedException
 	 */
 	public Move calculateMove(
 			GenericBoard board, 
@@ -42,10 +40,8 @@ public class AIInterface {
 			BoardPosition behindCaptureEnPassant,
 			int numberOfMoves) throws StockfishInitException, MalformedURLException, InterruptedException{
 		
-
-		AIThinkingFrame aitf = new AIThinkingFrame();
-		aitf.showDelayAndDestroyARandomGifThread(3).start();
-		
+		openThinkingGIF();
+				
 		String boardToString = board.stringifyStateForAI1v1(
 				color,
 				whiteCanShortCastle, whiteCanLongCastle, 
@@ -74,5 +70,19 @@ public class AIInterface {
 		        .build();
 		
 		return StockfishClient.convertStringToMove(client.thinkOfAMove(query));
+	}
+	
+	/**
+	 * Open a thinking gif GUI
+	 */
+	public void openThinkingGIF()
+	{
+		AIThinkingFrame aitf = new AIThinkingFrame();
+		aitf.setVisible(true);
+		try {
+			aitf.showDelayAndDestroyARandomGifThread(3).start();
+		} catch (MalformedURLException | InterruptedException e) {
+			e.printStackTrace();
+		}
 	}
 }

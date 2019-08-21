@@ -291,6 +291,8 @@ public class LogicGame implements StrategyLogicGame{
 		pieceDoMove.clear();
 		updateListDoMove();
 
+		Thread.sleep(1000);
+
 		startTurn();
 	}
 	

@@ -151,7 +151,7 @@ public class BoardGUI extends JFrame
             }
         });
         
-        UpdateGUI();
+        //UpdateGUI();
     }
 
     /**
@@ -391,10 +391,10 @@ public class BoardGUI extends JFrame
      * @param score score of the winner.
      * @param wasLastMatch If false player will be able to open another match after this.
      */
-    public void printEndedMatch(String winner, int score, boolean wasLastmatch)
+    public void printEndedMatch(String winner, int score, boolean wasLastMatch)
     {
 		//System.out.println("ha vinto "+winner);
-    	new EndGameGUI(winner, score, !wasLastmatch,this).setVisible(true);;
+    	new EndGameGUI(winner, score, !wasLastMatch,this).setVisible(true);;
     }
     /**
      * What to so when game ends.
