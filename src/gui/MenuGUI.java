@@ -86,7 +86,7 @@ public class MenuGUI extends JFrame{
         MainPanel.add(settings,constraints);
 
         //Settings window button
-        closeAll.addActionListener(e -> {System.exit(0);});
+        closeAll.addActionListener(e -> {closeGame();});
         closeAll.setBackground(Color.WHITE);
         closeAll.setForeground(Color.BLACK);
         new TextToTranslationJButton(closeAll,"close");
@@ -100,6 +100,13 @@ public class MenuGUI extends JFrame{
         setSize(800, 600);
         pack();
         setVisible(true);
+
+        this.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent windowEvent) {
+                closeGame();
+            }
+        });
     }
     
 
@@ -134,5 +141,13 @@ public class MenuGUI extends JFrame{
     {
 		Audio.playSound("/clips/button_01.wav");
 		new StatisticsGUI().setVisible(true);
+    }
+
+    /**
+     * Close the process
+     */
+    private void closeGame()
+    {
+    	System.exit(0);
     }
 }
