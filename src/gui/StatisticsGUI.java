@@ -105,7 +105,6 @@ public class StatisticsGUI extends JFrame{
 						+ "\n\tDate of the game: " + hist.matches.get(height).getDate());
 				MainPanel.add(history_element,constraints);
 				title.setForeground(Color.white);
-				System.out.println("Height: "+height);
 			}
 			
 			if (height>0){
