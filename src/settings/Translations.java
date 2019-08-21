@@ -1034,7 +1034,7 @@ public class Translations {
 					case SPANISH:
 						return "Sigue jugando";
 					case FRENCH:
-						return "Continue à jouer";
+						return "Continue Ã  jouer";
 					default:
 						throw new IllegalStateException();
 				}
@@ -1045,11 +1045,11 @@ public class Translations {
 						case ENGLISH:
 							return "You cannot create a match with 2 AIs!";
 						case GERMAN:
-							return "Sie können keine Übereinstimmung mit 2 AIs erstellen!";
+							return "Sie kÃ¶nnen keine Ãœbereinstimmung mit 2 AIs erstellen!";
 						case SPANISH:
-							return "¡No puedes crear una partida con 2 IA!";
+							return "Â¡No puedes crear una partida con 2 IA!";
 						case FRENCH:
-							return "Vous ne pouvez pas créer une correspondance avec 2 IA!r";
+							return "Vous ne pouvez pas crÃ©er une correspondance avec 2 IA!r";
 						default:
 							throw new IllegalStateException();
 					}
@@ -1057,15 +1057,15 @@ public class Translations {
 				case "cantmovethere":
 					switch(language) {
 						case ITALIAN:
-							return "Questo pezzo non puo' muoversi li!";
+							return "Questo pezzo non puo' muoversi lÃ¬!";
 						case ENGLISH:
 							return "This piece cannot move there!";
 						case GERMAN:
-							return "Dieses Stück kann sich dort nicht bewegen!";
+							return "Dieses StÃ¼ck kann sich dort nicht bewegen!";
 						case SPANISH:
-							return "¡Esta pieza no puede moverse allí!";
+							return "Â¡Esta pieza no puede moverse allÃ¬!";
 						case FRENCH:
-							return "Cette pièce ne peut pas bouger là!";
+							return "Cette piÃ©ce ne peut pas bouger lÃ !";
 						default:
 							throw new IllegalStateException();
 					}
@@ -1077,11 +1077,11 @@ public class Translations {
 						case ENGLISH:
 							return "After this move, the king would be in chess!";
 						case GERMAN:
-							return "Nach diesem Zug wäre der König in Schach!";
+							return "Nach diesem Zug wÃ¤re der KÃ¶nig in Schach!";
 						case SPANISH:
-							return "¡Después de este movimiento, el rey estaría bajo control!";
+							return "Â¡DespuÃ©s de este movimiento, el rey estarÃ¬a bajo control!";
 						case FRENCH:
-							return "Après ce déménagement, le roi serait en échec!";
+							return "AprÃ©s ce mouvement, le roi serait en Ã©chec!";
 						default:
 							throw new IllegalStateException();
 					}
