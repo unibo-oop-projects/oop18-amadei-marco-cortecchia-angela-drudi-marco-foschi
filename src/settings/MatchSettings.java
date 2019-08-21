@@ -31,19 +31,19 @@ public class MatchSettings
 		CORVOSTUDIO
 	}
 	
-	//skin folders gia conosciute (per i JAR)
+	//Lista di skin folders gia conosciute (per i .JAR)
 	private static String[] knownJARSkinFolders=new String[] {"standard","golden"};
-	
+
+    /**
+     * Get paths to all installed folders that contains a skin pack..
+     * @return Path of the installed skin packs.
+     */
 	public static String[] getSkinFolders()	{
 		if (CrossPlatformResources.isJAR())	{
 			return knownJARSkinFolders;
 		}
 		else{
 	    	String resources_path="/resources/";
-	    	
-	        /*ClassLoader loader = Thread.currentThread().getContextClassLoader();
-	        URL url = loader.getResource(resources_path);
-	        String path = url.getPath();*/
 	       
 			File[] directories = CrossPlatformResources.getResourceFile(resources_path).listFiles(new FileFilter() {
 			    public boolean accept(File file) {
@@ -51,14 +51,15 @@ public class MatchSettings
 			    }
 			});
 			
-			if (directories!=null)
-				System.out.println("Num of dirs: "+directories.length);
-			else
-				System.out.println("oh oh something wrong occurred"); //TODO scrivi qualcosa
 
 			return DirectoriesToStrings(directories);
 		}
 	}
+    /**
+     * Translate an array of Files into an array of string of the Paths to those files.
+     * @param files Files to translate into string paths.
+     * @return A string array of all paths.
+     */
 	public static String[] DirectoriesToStrings(File[] files)
 	{
 		String[] ret=new String[files.length];

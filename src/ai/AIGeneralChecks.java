@@ -5,17 +5,13 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.net.MalformedURLException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.Test;
 
-import Sound.Audio;
 import ai.StockfishClient;
 import ai.enums.*;
 import ai.exceptions.StockfishInitException;
-import gui.EndGameGUI;
 
 class AIGeneralChecks {
 

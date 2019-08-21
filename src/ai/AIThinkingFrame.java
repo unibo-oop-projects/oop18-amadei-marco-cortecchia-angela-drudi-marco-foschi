@@ -1,14 +1,10 @@
 package ai;
 
-import java.awt.GridBagLayout;
-import java.awt.GridLayout;
-import java.awt.LayoutManager;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
-import javax.swing.BoxLayout;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
@@ -26,7 +22,7 @@ public class AIThinkingFrame extends JFrame {
 	private static final long serialVersionUID = 1L;
 	
 	private JPanel mainPanel = new JPanel(new ColumnLayout());
-	private JTextArea testo = new JTextArea("AI Thinking");
+	//private JTextArea testo = new JTextArea("AI Thinking");
 	private JLabel gifComponent = null;
 	
 	private enum GIF {
