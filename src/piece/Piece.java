@@ -37,13 +37,13 @@ public interface Piece{
 	 * Returns a icon of the piece
 	 * @return a String
 	 */
-	public String getIcon();
+	public abstract String getIcon();
 	
 	/**
 	 * Returns a value of the piece
 	 * @return a int value
 	 */
-	public int getScore();
+	public abstract int getScore();
 	
-	public String toString();
+	public abstract String toString();
 }
