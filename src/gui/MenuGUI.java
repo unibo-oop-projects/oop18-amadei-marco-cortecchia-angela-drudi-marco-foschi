@@ -44,7 +44,7 @@ public class MenuGUI extends JFrame{
         //SETUP MAIN PANEL
         JPanel MainPanel = new JPanel(new GridBagLayout());
         MainPanel.setBorder(BorderFactory.createTitledBorder(
-                BorderFactory.createEtchedBorder(), "<html><font color='white'>Main Menù"));
+                BorderFactory.createEtchedBorder(), "<html><font color='white'>Menu"));
         GridBagConstraints constraints = new GridBagConstraints();
         MainPanel.setOpaque(true);
         MainPanel.setBackground(Color.GRAY);

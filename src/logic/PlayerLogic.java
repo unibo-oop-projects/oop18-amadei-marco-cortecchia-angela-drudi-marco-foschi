@@ -13,6 +13,7 @@ import piece.Piece;
 import piece.Queen;
 import piece.Rook;
 import player.PlayerColor;
+import settings.Translations;
 /**
  * Riccardo Foschi
  * 
@@ -183,7 +184,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 		 
 		 //controllo se sono accettabili i valori presi
 		 if(checkCanMoveThere && !overBoard(myPosition,nextPosition)) {
-			 new WarningGUI("Questo pezzo non pu� muoversi li!");
+			 new WarningGUI(Translations.getTranslation("cantmovethere"));
 			 return false;
 		 }
 		 
@@ -214,7 +215,7 @@ public class PlayerLogic implements StrategyPlayerLogic{
 				 }
 			 }
 			 if(!isInsideList) {
-				 new WarningGUI("Questo pezzo non pu� muoversi li!");
+				 new WarningGUI(Translations.getTranslation("cantmovethere"));
 				 return false;
 			 }
 		 }

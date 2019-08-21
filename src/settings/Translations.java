@@ -1038,6 +1038,53 @@ public class Translations {
 					default:
 						throw new IllegalStateException();
 				}
+				case "no2ai":
+					switch(language) {
+						case ITALIAN:
+							return "Non puoi creare una partita con 2 IA!";
+						case ENGLISH:
+							return "You cannot create a match with 2 AIs!";
+						case GERMAN:
+							return "Sie können keine Übereinstimmung mit 2 AIs erstellen!";
+						case SPANISH:
+							return "¡No puedes crear una partida con 2 IA!";
+						case FRENCH:
+							return "Vous ne pouvez pas créer une correspondance avec 2 IA!r";
+						default:
+							throw new IllegalStateException();
+					}
+
+				case "cantmovethere":
+					switch(language) {
+						case ITALIAN:
+							return "Questo pezzo non puo' muoversi li!";
+						case ENGLISH:
+							return "This piece cannot move there!";
+						case GERMAN:
+							return "Dieses Stück kann sich dort nicht bewegen!";
+						case SPANISH:
+							return "¡Esta pieza no puede moverse allí!";
+						case FRENCH:
+							return "Cette pièce ne peut pas bouger là!";
+						default:
+							throw new IllegalStateException();
+					}
+
+				case "stillinchess":
+					switch(language) {
+						case ITALIAN:
+							return "Dopo questa mossa, il re sarebbe in scacco!";
+						case ENGLISH:
+							return "After this move, the king would be in chess!";
+						case GERMAN:
+							return "Nach diesem Zug wäre der König in Schach!";
+						case SPANISH:
+							return "¡Después de este movimiento, el rey estaría bajo control!";
+						case FRENCH:
+							return "Après ce déménagement, le roi serait en échec!";
+						default:
+							throw new IllegalStateException();
+					}
 		}
 	}
 }

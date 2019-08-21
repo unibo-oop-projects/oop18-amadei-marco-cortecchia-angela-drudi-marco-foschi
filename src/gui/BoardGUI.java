@@ -195,6 +195,7 @@ public class BoardGUI extends JFrame
      */
     private void close()
     {
+    	matchManager.getGameLogic().gameEnded=true;
     	setVisible(false);
     	Thread.currentThread().interrupt();
     }
@@ -328,7 +329,7 @@ public class BoardGUI extends JFrame
         		}
         		if (!isPossibleMove)
         		{
-   				 	new WarningGUI("Questo pezzo non pu� muoversi li!");
+   				 	new WarningGUI(Translations.getTranslation("cantmovethere"));
             		lastSelectedCell=null;
         			return;
         		}
@@ -400,8 +401,7 @@ public class BoardGUI extends JFrame
      * What to so when game ends.
      */
     public void OnEndGameGUIClosed()
-    {
-    	//matchManager.getGameLogic().gameEnded=true;
+    { 
     	matchManager.NextMatch();
     	close();
     }

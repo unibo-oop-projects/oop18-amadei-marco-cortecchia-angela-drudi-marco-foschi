@@ -26,6 +26,7 @@ public class AIInterface {
 	 * @param blackCanLongCastle - true if the black can still long castle
 	 * @param behindCaptureEnPassant - the BoardPosition behind a pawn that has just done its double step, null else
 	 * @param numberOfMoves - conted from 0 incremented every time a player moves
+	 * @param showThinkingFrame - true to show a thinking gif frame
 	 * @return a couple of BoardPosition(s) from/to
 	 * @throws StockfishInitException
 	 */
@@ -38,9 +39,11 @@ public class AIInterface {
 			boolean blackCanShortCastle,
 			boolean blackCanLongCastle,
 			BoardPosition behindCaptureEnPassant,
-			int numberOfMoves) throws StockfishInitException, MalformedURLException, InterruptedException{
+			int numberOfMoves,
+			boolean showThinkingFrame) throws StockfishInitException, MalformedURLException, InterruptedException{
 		
-		openThinkingGIF();
+		if (showThinkingFrame)
+			openThinkingGIF();
 				
 		String boardToString = board.stringifyStateForAI1v1(
 				color,

@@ -243,8 +243,14 @@ public class NewGameConfigGUI extends JFrame
     private void StartNewGame() throws Exception
     {
 		Audio.playSound("/clips/button_01.wav");
-		
+				
     	PlayerType players[]=new PlayerType[] {new PlayerType(isPlayer1AI.isSelected(),playerName1.getText()),new PlayerType(isPlayer2AI.isSelected(),playerName2.getText())};
+
+		if (players[0].isAi && players[1].isAi)
+		{
+			new WarningGUI(Translations.getTranslation("no2ai"));
+			return;
+		}
     	
     	Difficulty diff=Difficulty.values()[difficultyDD.getSelectedIndex()];
     	GameTime gtime=GameTime.values()[timeDD.getSelectedIndex()];

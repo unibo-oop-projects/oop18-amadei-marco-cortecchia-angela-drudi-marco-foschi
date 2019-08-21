@@ -244,6 +244,9 @@ public class LogicGame implements StrategyLogicGame{
 	 */
 	public void startTurn() throws MalformedURLException, StockfishInitException, InterruptedException
 	{	
+		if (gameEnded)
+			return;
+		
 		if(checkMate()) {
 			endGame(win());
 			return;
@@ -274,7 +277,8 @@ public class LogicGame implements StrategyLogicGame{
 		boolean whiteCanLongCastle=blackKingPosition!=null? ((King)chessBoard.getPieceAt(whiteKingPosition).get()).canLongCastle(chessBoard):false;
 		
 		AIInterface ai = new AIInterface();
-		Move move =ai.calculateMove(chessBoard,getCurrentPlayerColor(), matchManager.difficulty, whiteCanShortCastle, whiteCanLongCastle, blackCanShortCastle, blackCanLongCastle, null,turno);
+		boolean showThinkingFrame=!matchManager.players[0].isAi || !matchManager.players[1].isAi;
+		Move move =ai.calculateMove(chessBoard,getCurrentPlayerColor(), matchManager.difficulty, whiteCanShortCastle, whiteCanLongCastle, blackCanShortCastle, blackCanLongCastle, null,turno,showThinkingFrame);
 		
 		logic.registerEatAt(chessBoard.getBoardState(), move.getTo());
 		logic.MovePiece(chessBoard.getBoardState(),move.getFrom(),move.getTo(),true);
