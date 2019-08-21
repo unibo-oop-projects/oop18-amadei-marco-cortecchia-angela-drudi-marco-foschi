@@ -244,7 +244,6 @@ public class NewGameConfigGUI extends JFrame
     {
 		Audio.playSound("/clips/button_01.wav");
 		
-    	System.out.println("New game started!");
     	PlayerType players[]=new PlayerType[] {new PlayerType(isPlayer1AI.isSelected(),playerName1.getText()),new PlayerType(isPlayer2AI.isSelected(),playerName2.getText())};
     	
     	Difficulty diff=Difficulty.values()[difficultyDD.getSelectedIndex()];

@@ -433,7 +433,7 @@ public class GenericBoard implements Board{
 	
 
 	//#############
-	// getter, nessuno setta un cazzo senza il mio permesso
+	// getter, nessuno setta un nulla senza il mio permesso
 	//#############
 	public Integer getNumColumns() {
 		return numColumns;
