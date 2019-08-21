@@ -90,7 +90,7 @@ public class NewGameConfigGUI extends JFrame
         MainPanel.add(label3,constraints);
         //new TextToTranslationJLabel(label3,"skinpack");
         //SETUP SKINS SCROLL DOWN
-        String[] folders=MatchSettings.getSkinFolders();
+        String[] folders=SkinPackFinder.getSkinFolders();
         for (int i=0; i<folders.length; i++) 
         	skinsDD.addItem(folders[i]);
         ActionListener al3 = new ActionListener(){
@@ -255,7 +255,7 @@ public class NewGameConfigGUI extends JFrame
     	Difficulty diff=Difficulty.values()[difficultyDD.getSelectedIndex()];
     	GameTime gtime=GameTime.values()[timeDD.getSelectedIndex()];
     	int numOfMatches=(int)matchNumber.getValue();
-    	String skinDirectory=MatchSettings.getSkinFolders()[skinsDD.getSelectedIndex()];
+    	String skinDirectory=SkinPackFinder.getSkinFolders()[skinsDD.getSelectedIndex()];
 
     	new MatchManager(diff,GameMode.STANDARD,skinDirectory, gtime,players,numOfMatches);
     	Close();
