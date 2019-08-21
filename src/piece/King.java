@@ -68,6 +68,11 @@ public class King extends AbstractPiece{
 		this.isFirst = false;
 	}
 	
+	/**
+	 * Check that there are the conditions to do long castle
+	 * @param board
+	 * @return true if is possible, otherwise false
+	 */
 	public boolean canLongCastle(GenericBoard board) {
 
 		if(!new BoardPosition(this.position.getX(), this.position.getY()+3).isValidClassicBoardPositions())
@@ -93,6 +98,11 @@ public class King extends AbstractPiece{
 		return false;
 	}
 	
+	/**
+	 * Check that there are the conditions to do short castle
+	 * @param board
+	 * @return true if is possible, otherwise false
+	 */
 	public boolean canShortCastle(GenericBoard board) {
 
 		if(!new BoardPosition(this.position.getX(), this.position.getY()-4).isValidClassicBoardPositions())
