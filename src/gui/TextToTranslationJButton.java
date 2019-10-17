@@ -17,7 +17,7 @@ public class TextToTranslationJButton extends TextToTranslation {
 		setTranslation(translation_id);
 	}
 
-	@Override
+	@Override 
 	public void updateTranslation() {
 		button.setText(getTranslation());
 	}
