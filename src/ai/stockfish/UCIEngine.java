@@ -24,6 +24,13 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * this class is part of <a href="https://github.com/Niflheim/Stockfish-Java"> a GitHub project </a>
+ * it has just been adapted to work better in our software
+ * 
+ * me and Amadei included an automatic management of executable's path 
+ */
 abstract class UCIEngine {
     final BufferedReader input;
     final BufferedWriter output;
@@ -125,7 +132,6 @@ abstract class UCIEngine {
             }
 
         if(CrossPlatformResources.isJAR()) {
-        	System.out.println(path.toString());
         	return CrossPlatformResources.getResourceFile(path.toString()).getPath();
         	
         }

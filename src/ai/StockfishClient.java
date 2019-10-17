@@ -31,6 +31,13 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 
+/**
+ * this class is part of <a href="https://github.com/Niflheim/Stockfish-Java"> a GitHub project </a>
+ * it has just been adapted to work better in our software
+ * 
+ * i just added the possibility to run the "decision" in a sync way
+ * because for our purpose the async was not necessary
+ */
 public class StockfishClient {
     private ExecutorService executor, callback;
     private Queue<Stockfish> engines;
