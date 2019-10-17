@@ -12,7 +12,7 @@ public class TextToTranslationJLabel extends TextToTranslation {
 	
 	private JLabel label;
 
-	public TextToTranslationJLabel(@SuppressWarnings("exports") JLabel label, String translation_id)
+	public TextToTranslationJLabel(JLabel label, String translation_id)
 	{
 		this.label=label;
 		setTranslation(translation_id);

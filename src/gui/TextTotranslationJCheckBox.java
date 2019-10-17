@@ -12,7 +12,7 @@ public class TextTotranslationJCheckBox extends TextToTranslation {
 
 	private JCheckBox checkbox;
 
-	public TextTotranslationJCheckBox(@SuppressWarnings("exports") JCheckBox checkbox, String translation_id)
+	public TextTotranslationJCheckBox(JCheckBox checkbox, String translation_id)
 	{
 		this.checkbox=checkbox;
 		setTranslation(translation_id);
