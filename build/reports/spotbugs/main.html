@@ -1,0 +1,2449 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <title>SpotBugs Report</title>
+        <style type="text/css">
+		.tablerow0 {
+			background: #EEEEEE;
+		}
+
+		.tablerow1 {
+			background: white;
+		}
+
+		.detailrow0 {
+			background: #EEEEEE;
+		}
+
+		.detailrow1 {
+			background: white;
+		}
+
+		.tableheader {
+			background: #b9b9fe;
+			font-size: larger;
+		}
+
+		.tablerow0:hover, .tablerow1:hover {
+			background: #aaffaa;
+		}
+
+		.priority-1 {
+		    color: red;
+		    font-weight: bold;
+		}
+		.priority-2 {
+		    color: orange;
+		    font-weight: bold;
+		}
+		.priority-3 {
+		    color: green;
+		    font-weight: bold;
+		}
+		.priority-4 {
+		    color: blue;
+		    font-weight: bold;
+		}
+		</style>
+        <script type="text/javascript">
+			function toggleRow(elid) {
+				if (document.getElementById) {
+					element = document.getElementById(elid);
+					if (element) {
+						if (element.style.display == 'none') {
+							element.style.display = 'block';
+							//window.status = 'Toggle on!';
+						} else {
+							element.style.display = 'none';
+							//window.status = 'Toggle off!';
+						}
+					}
+				}
+			}
+		</script>
+    </head>
+    <body>
+        <h1>
+            <a href="https://spotbugs.github.io/">SpotBugs</a>
+             Report
+        </h1>
+        <h2>Project Information</h2>
+        <p>Project: 
+		</p>
+        <p>SpotBugs version: 3.1.10</p>
+        <p>Code analyzed:</p>
+        <ul>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/profile/PlayerImpl.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/profile/HistoryImpl.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/profile/Player.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/profile/History.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/Sound/Audio.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/MatchSettings$GameTime.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/CrossPlatformResources.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GameSettings$BoardColors.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GlobalSettings$Difficulty.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GlobalSettings$CurrentLanguage.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GlobalSettingsImpl.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GameSettings$GameMode.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/MatchSettings$Difficulty.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/Translations.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/MatchSettings$GameMode.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GameSettings$PiecesSkin.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GlobalSettings$PieceSet.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/Translations$Language.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GlobalSettings$Mode.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/Translations$1.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/MatchSettings$PiecesSkin.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GlobalSettings.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GameSettings.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/MatchSettings.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GlobalSettings$Colors.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GameSettingsImpl.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GameSettings$GameTime.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GameSettings$Difficulty.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/settings/GameSettings$Players.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/Menu/MainMenu.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/Menu/MainMenuImpl.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/AIInterface.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/stockfish/UCIEngine.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/stockfish/Stockfish.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/stockfish/UCIEngine$1.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/Move.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/ColumnLayout.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/AIThinkingFrame.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/StockfishClient$Builder.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/StockfishClient$1.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/exceptions/StockfishEngineException.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/exceptions/StockfishPoolException.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/exceptions/StockfishInitException.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/AIThinkingFrame$1.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/AIThinkingFrame$GIF.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/AIGeneralChecks.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/enums/QueryType.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/enums/Option.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/enums/Variant.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/enums/Query.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/enums/Query$Builder.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/AIInterface$1.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/ai/StockfishClient.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/logic/LogicGame.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/logic/Time$1.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/logic/PlayerLogic.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/logic/Time.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/logic/PlayerType.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/logic/StrategyLogicGame.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/logic/MatchScore.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/logic/StrategyPlayerLogic.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/logic/MatchManager.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/test/TestHistoryImpl.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/test/TestHelpGUI.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/test/TestLogic.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/test/TestWarningGui.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/board/GenericBoard$2.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/board/GenericBoard$3.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/board/StandardBoard.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/board/BoardPosition.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/board/BoardTest.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/board/BoardSchema.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/board/GenericBoard$4.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/board/GenericBoard$5.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/board/GenericBoard.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/board/GenericBoard$1.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/board/GenericBoard$6.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/board/Board.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/player/User$ColorPlayer.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/player/PlayerColor.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/player/User.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/player/UserImpl.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/EndGameGUI.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/TextToTranslation.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/BoardGUI.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/SettingsGUI$1.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/NewGameConfigGUI$3.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/TextToTranslationJButton.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/TextTotranslationJCheckBox.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/MenuGUI$1.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/NewGameConfigGUI$1.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/NewGameConfigGUI.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/WarningGUI.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/TextToTranslationJLabel.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/SkinPackFinder.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/MenuGUI.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/SkinPackFinder$1.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/BoardGUI$1.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/SettingsGUI.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/NewGameConfigGUI$2.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/StatisticsGUI.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/gui/HelpGUI.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/piece/CellTest.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/piece/Rook.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/piece/PieceTest.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/piece/AbstractPiece.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/piece/CellImpl.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/piece/Cell.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/piece/Piece.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/piece/Bishop.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/piece/Knight.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/piece/Queen.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/piece/King.class</li>
+            <li>/datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/build/classes/java/main/piece/Pawn.class</li>
+        </ul>
+        <p>
+            <br />
+            <br />
+        </p>
+        <h2>Metrics</h2>
+        <p>3914 lines of code analyzed,
+	in 114 classes, 
+	in 14 packages.</p>
+        <table width="500" cellpadding="5" cellspacing="2">
+            <tr class="tableheader">
+                <th align="left">Metric</th>
+                <th align="right">Total</th>
+                <th align="right">Density*</th>
+            </tr>
+            <tr class="tablerow0">
+                <td>High Priority Warnings</td>
+                <td align="right">7</td>
+                <td align="right">1.79</td>
+            </tr>
+            <tr class="tablerow1">
+                <td>Medium Priority Warnings</td>
+                <td align="right">38</td>
+                <td align="right">9.71</td>
+            </tr>
+            <tr class="tablerow1">
+                <td>Low Priority Warnings</td>
+                <td align="right">36</td>
+                <td align="right">9.20</td>
+            </tr>
+            <tr class="$totalClass">
+                <td>
+                    <b>Total Warnings</b>
+                </td>
+                <td align="right">
+                    <b>81</b>
+                </td>
+                <td align="right">
+                    <b>20.69</b>
+                </td>
+            </tr>
+        </table>
+        <p>
+            <i>(* Defects per Thousand lines of non-commenting source statements)</i>
+        </p>
+        <p>
+            <br />
+            <br />
+        </p>
+        <h2>Contents</h2>
+        <ul>
+            <li>
+                <a href="#Warnings_BAD_PRACTICE">Bad practice Warnings</a>
+            </li>
+            <li>
+                <a href="#Warnings_CORRECTNESS">Correctness Warnings</a>
+            </li>
+            <li>
+                <a href="#Warnings_EXPERIMENTAL">Experimental Warnings</a>
+            </li>
+            <li>
+                <a href="#Warnings_I18N">Internationalization Warnings</a>
+            </li>
+            <li>
+                <a href="#Warnings_MALICIOUS_CODE">Malicious code vulnerability Warnings</a>
+            </li>
+            <li>
+                <a href="#Warnings_PERFORMANCE">Performance Warnings</a>
+            </li>
+            <li>
+                <a href="#Warnings_STYLE">Dodgy code Warnings</a>
+            </li>
+            <li>
+                <a href="#Details">Details</a>
+            </li>
+        </ul>
+        <h1>Summary</h1>
+        <table width="500" cellpadding="5" cellspacing="2">
+            <tr class="tableheader">
+                <th align="left">Warning Type</th>
+                <th align="right">Number</th>
+            </tr>
+            <tr class="tablerow0">
+                <td>
+                    <a href="#Warnings_BAD_PRACTICE">Bad practice Warnings</a>
+                </td>
+                <td align="right">41</td>
+            </tr>
+            <tr class="tablerow1">
+                <td>
+                    <a href="#Warnings_CORRECTNESS">Correctness Warnings</a>
+                </td>
+                <td align="right">2</td>
+            </tr>
+            <tr class="tablerow0">
+                <td>
+                    <a href="#Warnings_EXPERIMENTAL">Experimental Warnings</a>
+                </td>
+                <td align="right">1</td>
+            </tr>
+            <tr class="tablerow1">
+                <td>
+                    <a href="#Warnings_I18N">Internationalization Warnings</a>
+                </td>
+                <td align="right">6</td>
+            </tr>
+            <tr class="tablerow0">
+                <td>
+                    <a href="#Warnings_MALICIOUS_CODE">Malicious code vulnerability Warnings</a>
+                </td>
+                <td align="right">9</td>
+            </tr>
+            <tr class="tablerow1">
+                <td>
+                    <a href="#Warnings_PERFORMANCE">Performance Warnings</a>
+                </td>
+                <td align="right">3</td>
+            </tr>
+            <tr class="tablerow0">
+                <td>
+                    <a href="#Warnings_STYLE">Dodgy code Warnings</a>
+                </td>
+                <td align="right">19</td>
+            </tr>
+            <tr class="tablerow1">
+                <td>
+                    <b>Total</b>
+                </td>
+                <td align="right">
+                    <b>81</b>
+                </td>
+            </tr>
+        </table>
+        <h1>Warnings</h1>
+        <p>Click on a warning row to see full context information.</p>
+        <h2>
+            <a name="Warnings_BAD_PRACTICE">Bad practice Warnings</a>
+        </h2>
+        <table class="warningtable" width="100%" cellspacing="0">
+            <tr class="tableheader">
+                <th align="left">Code</th>
+                <th align="left">Warning</th>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N66172');">
+                <td>
+                    <span class="priority-1">DE</span>
+                </td>
+                <td>ai.AIThinkingFrame$1.run() might ignore java.lang.Exception</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N66172" style="display: none;">
+                        <a href="#DE_MIGHT_IGNORE">Bug type DE_MIGHT_IGNORE (click for details)</a>
+                        <br />
+                        In class ai.AIThinkingFrame$1
+                        <br />
+                        In method ai.AIThinkingFrame$1.run()
+                        <br />
+                        Exception class java.lang.Exception
+                        <br />
+                        At AIThinkingFrame.java:[line 61]
+                        <br />
+                        At AIThinkingFrame.java:[line 61]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N69163');">
+                <td>
+                    <span class="priority-2">ES</span>
+                </td>
+                <td>Comparison of String objects using == or != in profile.PlayerImpl.getLoserScore() </td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N69163" style="display: none;">
+                        <a href="#ES_COMPARING_STRINGS_WITH_EQ">Bug type ES_COMPARING_STRINGS_WITH_EQ (click for details)</a>
+                        <br />
+                        In class profile.PlayerImpl
+                        <br />
+                        In method profile.PlayerImpl.getLoserScore()
+                        <br />
+                        Actual type String
+                        <br />
+                        Return value of logic.MatchScore.player1() of type String
+                        <br />
+                        Return value of profile.PlayerImpl.getWinner() of type String
+                        <br />
+                        At PlayerImpl.java:[line 76]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N69267');">
+                <td>
+                    <span class="priority-2">ES</span>
+                </td>
+                <td>Comparison of String objects using == or != in profile.PlayerImpl.getWinnerScore() </td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N69267" style="display: none;">
+                        <a href="#ES_COMPARING_STRINGS_WITH_EQ">Bug type ES_COMPARING_STRINGS_WITH_EQ (click for details)</a>
+                        <br />
+                        In class profile.PlayerImpl
+                        <br />
+                        In method profile.PlayerImpl.getWinnerScore()
+                        <br />
+                        Actual type String
+                        <br />
+                        Return value of logic.MatchScore.player1() of type String
+                        <br />
+                        Return value of profile.PlayerImpl.getWinner() of type String
+                        <br />
+                        At PlayerImpl.java:[line 65]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N69427');">
+                <td>
+                    <span class="priority-3">ISC</span>
+                </td>
+                <td>settings.CrossPlatformResources.getResourceFile(String) needlessly instantiates a class that only supplies static methods</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N69427" style="display: none;">
+                        <a href="#ISC_INSTANTIATE_STATIC_CLASS">Bug type ISC_INSTANTIATE_STATIC_CLASS (click for details)</a>
+                        <br />
+                        In class settings.CrossPlatformResources
+                        <br />
+                        In method settings.CrossPlatformResources.getResourceFile(String)
+                        <br />
+                        At CrossPlatformResources.java:[line 26]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N66449');">
+                <td>
+                    <span class="priority-2">ME</span>
+                </td>
+                <td>ai.enums.Option.setValue(long) unconditionally sets the field value</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N66449" style="display: none;">
+                        <a href="#ME_ENUM_FIELD_SETTER">Bug type ME_ENUM_FIELD_SETTER (click for details)</a>
+                        <br />
+                        In class ai.enums.Option
+                        <br />
+                        In method ai.enums.Option.setValue(long)
+                        <br />
+                        Field ai.enums.Option.value
+                        <br />
+                        At Option.java:[line 39]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N66940');">
+                <td>
+                    <span class="priority-2">Nm</span>
+                </td>
+                <td>The method name gui.BoardGUI.OnEndGameGUIClosed() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N66940" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.BoardGUI
+                        <br />
+                        In method gui.BoardGUI.OnEndGameGUIClosed()
+                        <br />
+                        At BoardGUI.java:[lines 405-407]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N66996');">
+                <td>
+                    <span class="priority-2">Nm</span>
+                </td>
+                <td>The method name gui.BoardGUI.UpdateGUI() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N66996" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.BoardGUI
+                        <br />
+                        In method gui.BoardGUI.UpdateGUI()
+                        <br />
+                        At BoardGUI.java:[lines 171-190]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N67180');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name gui.MenuGUI.CreateNewGame() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N67180" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.MenuGUI
+                        <br />
+                        In method gui.MenuGUI.CreateNewGame()
+                        <br />
+                        At MenuGUI.java:[lines 132-134]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N67236');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name gui.MenuGUI.OpenSettingsGUI() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N67236" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.MenuGUI
+                        <br />
+                        In method gui.MenuGUI.OpenSettingsGUI()
+                        <br />
+                        At MenuGUI.java:[lines 117-126]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N67292');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name gui.MenuGUI.WatchStatistics() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N67292" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.MenuGUI
+                        <br />
+                        In method gui.MenuGUI.WatchStatistics()
+                        <br />
+                        At MenuGUI.java:[lines 142-144]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N67404');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name gui.NewGameConfigGUI.Back() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N67404" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.NewGameConfigGUI
+                        <br />
+                        In method gui.NewGameConfigGUI.Back()
+                        <br />
+                        At NewGameConfigGUI.java:[lines 269-271]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N67460');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name gui.NewGameConfigGUI.Close() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N67460" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.NewGameConfigGUI
+                        <br />
+                        In method gui.NewGameConfigGUI.Close()
+                        <br />
+                        At NewGameConfigGUI.java:[lines 277-278]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N67516');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name gui.NewGameConfigGUI.StartNewGame() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N67516" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.NewGameConfigGUI
+                        <br />
+                        In method gui.NewGameConfigGUI.StartNewGame()
+                        <br />
+                        At NewGameConfigGUI.java:[lines 245-262]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N67572');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name gui.SettingsGUI.EnableHints(boolean) doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N67572" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.SettingsGUI
+                        <br />
+                        In method gui.SettingsGUI.EnableHints(boolean)
+                        <br />
+                        At SettingsGUI.java:[lines 129-130]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N67628');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name gui.SettingsGUI.EnableSounds(boolean) doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N67628" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.SettingsGUI
+                        <br />
+                        In method gui.SettingsGUI.EnableSounds(boolean)
+                        <br />
+                        At SettingsGUI.java:[lines 138-139]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N67684');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name gui.SettingsGUI.OnLanguageChanged(String) doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N67684" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.SettingsGUI
+                        <br />
+                        In method gui.SettingsGUI.OnLanguageChanged(String)
+                        <br />
+                        At SettingsGUI.java:[lines 120-121]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N67740');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name gui.SettingsGUI.OpenSettings() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N67740" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.SettingsGUI
+                        <br />
+                        In method gui.SettingsGUI.OpenSettings()
+                        <br />
+                        At SettingsGUI.java:[lines 155-156]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N67796');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name gui.SettingsGUI.SaveAndClose() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N67796" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.SettingsGUI
+                        <br />
+                        In method gui.SettingsGUI.SaveAndClose()
+                        <br />
+                        At SettingsGUI.java:[lines 146-148]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N68066');">
+                <td>
+                    <span class="priority-2">Nm</span>
+                </td>
+                <td>The method name gui.SkinPackFinder.DirectoriesToStrings(File[]) doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N68066" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.SkinPackFinder
+                        <br />
+                        In method gui.SkinPackFinder.DirectoriesToStrings(File[])
+                        <br />
+                        At SkinPackFinder.java:[lines 53-56]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N68199');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The field name gui.StatisticsGUI.MainPanel doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N68199" style="display: none;">
+                        <a href="#NM_FIELD_NAMING_CONVENTION">Bug type NM_FIELD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.StatisticsGUI
+                        <br />
+                        Field gui.StatisticsGUI.MainPanel
+                        <br />
+                        In StatisticsGUI.java
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N68249');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name gui.StatisticsGUI.ShowHistory() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N68249" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class gui.StatisticsGUI
+                        <br />
+                        In method gui.StatisticsGUI.ShowHistory()
+                        <br />
+                        At StatisticsGUI.java:[lines 78-151]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N68360');">
+                <td>
+                    <span class="priority-2">Nm</span>
+                </td>
+                <td>The method name logic.LogicGame.AiDoMove() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N68360" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class logic.LogicGame
+                        <br />
+                        In method logic.LogicGame.AiDoMove()
+                        <br />
+                        At LogicGame.java:[lines 272-301]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N68416');">
+                <td>
+                    <span class="priority-2">Nm</span>
+                </td>
+                <td>The method name logic.LogicGame.DoMove(BoardPosition, BoardPosition, boolean) doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N68416" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class logic.LogicGame
+                        <br />
+                        In method logic.LogicGame.DoMove(BoardPosition, BoardPosition, boolean)
+                        <br />
+                        At LogicGame.java:[lines 308-330]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N68472');">
+                <td>
+                    <span class="priority-2">Nm</span>
+                </td>
+                <td>The method name logic.LogicGame.OnRemainingTimeUpdated(int) doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N68472" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class logic.LogicGame
+                        <br />
+                        In method logic.LogicGame.OnRemainingTimeUpdated(int)
+                        <br />
+                        At LogicGame.java:[lines 90-91]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N68528');">
+                <td>
+                    <span class="priority-2">Nm</span>
+                </td>
+                <td>The method name logic.LogicGame.StartGame() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N68528" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class logic.LogicGame
+                        <br />
+                        In method logic.LogicGame.StartGame()
+                        <br />
+                        At LogicGame.java:[lines 210-215]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N68584');">
+                <td>
+                    <span class="priority-2">Nm</span>
+                </td>
+                <td>The method name logic.MatchManager.NextMatch() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N68584" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class logic.MatchManager
+                        <br />
+                        In method logic.MatchManager.NextMatch()
+                        <br />
+                        At MatchManager.java:[lines 114-129]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N68791');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name logic.PlayerLogic.MovePiece(ArrayList, BoardPosition, BoardPosition, boolean) doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N68791" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class logic.PlayerLogic
+                        <br />
+                        In method logic.PlayerLogic.MovePiece(ArrayList, BoardPosition, BoardPosition, boolean)
+                        <br />
+                        At PlayerLogic.java:[lines 293-307]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N70741');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name test.TestLogic.TestChessMate() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N70741" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class test.TestLogic
+                        <br />
+                        In method test.TestLogic.TestChessMate()
+                        <br />
+                        At TestLogic.java:[lines 75-90]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N70797');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name test.TestLogic.TestCreateBoard() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N70797" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class test.TestLogic
+                        <br />
+                        In method test.TestLogic.TestCreateBoard()
+                        <br />
+                        At TestLogic.java:[lines 65-68]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N70853');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name test.TestLogic.TestIsChess() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N70853" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class test.TestLogic
+                        <br />
+                        In method test.TestLogic.TestIsChess()
+                        <br />
+                        At TestLogic.java:[lines 97-98]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N70909');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name test.TestLogic.TestIsNotChess() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N70909" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class test.TestLogic
+                        <br />
+                        In method test.TestLogic.TestIsNotChess()
+                        <br />
+                        At TestLogic.java:[lines 106-108]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N70965');">
+                <td>
+                    <span class="priority-3">Nm</span>
+                </td>
+                <td>The method name test.TestLogic.TestMove() doesn't start with a lower case letter</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N70965" style="display: none;">
+                        <a href="#NM_METHOD_NAMING_CONVENTION">Bug type NM_METHOD_NAMING_CONVENTION (click for details)</a>
+                        <br />
+                        In class test.TestLogic
+                        <br />
+                        In method test.TestLogic.TestMove()
+                        <br />
+                        At TestLogic.java:[lines 118-140]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N69025');">
+                <td>
+                    <span class="priority-3">OS</span>
+                </td>
+                <td>profile.HistoryImpl.deserialize() may fail to close stream on exception</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N69025" style="display: none;">
+                        <a href="#OS_OPEN_STREAM_EXCEPTION_PATH">Bug type OS_OPEN_STREAM_EXCEPTION_PATH (click for details)</a>
+                        <br />
+                        In class profile.HistoryImpl
+                        <br />
+                        In method profile.HistoryImpl.deserialize()
+                        <br />
+                        Need to close java.io.InputStream 
+                        <br />
+                        At HistoryImpl.java:[line 53]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N69094');">
+                <td>
+                    <span class="priority-3">OS</span>
+                </td>
+                <td>profile.HistoryImpl.serialize() may fail to close stream on exception</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N69094" style="display: none;">
+                        <a href="#OS_OPEN_STREAM_EXCEPTION_PATH">Bug type OS_OPEN_STREAM_EXCEPTION_PATH (click for details)</a>
+                        <br />
+                        In class profile.HistoryImpl
+                        <br />
+                        In method profile.HistoryImpl.serialize()
+                        <br />
+                        Need to close java.io.OutputStream 
+                        <br />
+                        At HistoryImpl.java:[line 37]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N69671');">
+                <td>
+                    <span class="priority-2">OS</span>
+                </td>
+                <td>settings.CrossPlatformResources.getResourceFile(String) may fail to close stream</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N69671" style="display: none;">
+                        <a href="#OS_OPEN_STREAM">Bug type OS_OPEN_STREAM (click for details)</a>
+                        <br />
+                        In class settings.CrossPlatformResources
+                        <br />
+                        In method settings.CrossPlatformResources.getResourceFile(String)
+                        <br />
+                        Need to close java.io.InputStream 
+                        <br />
+                        At CrossPlatformResources.java:[line 30]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N69740');">
+                <td>
+                    <span class="priority-3">OS</span>
+                </td>
+                <td>settings.CrossPlatformResources.getResourceFile(String) may fail to close stream on exception</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N69740" style="display: none;">
+                        <a href="#OS_OPEN_STREAM_EXCEPTION_PATH">Bug type OS_OPEN_STREAM_EXCEPTION_PATH (click for details)</a>
+                        <br />
+                        In class settings.CrossPlatformResources
+                        <br />
+                        In method settings.CrossPlatformResources.getResourceFile(String)
+                        <br />
+                        Need to close java.io.OutputStream 
+                        <br />
+                        At CrossPlatformResources.java:[line 32]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N66311');">
+                <td>
+                    <span class="priority-3">RV</span>
+                </td>
+                <td>Exceptional return value of java.util.concurrent.ExecutorService.submit(Runnable) ignored in ai.StockfishClient.lambda$submit$1(Query, Consumer)</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N66311" style="display: none;">
+                        <a href="#RV_RETURN_VALUE_IGNORED_BAD_PRACTICE">Bug type RV_RETURN_VALUE_IGNORED_BAD_PRACTICE (click for details)</a>
+                        <br />
+                        In class ai.StockfishClient
+                        <br />
+                        In method ai.StockfishClient.lambda$submit$1(Query, Consumer)
+                        <br />
+                        Called method java.util.concurrent.ExecutorService.submit(Runnable)
+                        <br />
+                        At StockfishClient.java:[line 83]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N66380');">
+                <td>
+                    <span class="priority-3">RV</span>
+                </td>
+                <td>Exceptional return value of java.util.concurrent.ExecutorService.submit(Runnable) ignored in ai.StockfishClient.submit(Query, Consumer)</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N66380" style="display: none;">
+                        <a href="#RV_RETURN_VALUE_IGNORED_BAD_PRACTICE">Bug type RV_RETURN_VALUE_IGNORED_BAD_PRACTICE (click for details)</a>
+                        <br />
+                        In class ai.StockfishClient
+                        <br />
+                        In method ai.StockfishClient.submit(Query, Consumer)
+                        <br />
+                        Called method java.util.concurrent.ExecutorService.submit(Runnable)
+                        <br />
+                        At StockfishClient.java:[line 71]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N67052');">
+                <td>
+                    <span class="priority-3">Se</span>
+                </td>
+                <td>Class gui.BoardGUI defines non-transient non-serializable instance field lastSelectedCell</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N67052" style="display: none;">
+                        <a href="#SE_BAD_FIELD">Bug type SE_BAD_FIELD (click for details)</a>
+                        <br />
+                        In class gui.BoardGUI
+                        <br />
+                        Field gui.BoardGUI.lastSelectedCell
+                        <br />
+                        Actual type board.BoardPosition
+                        <br />
+                        In BoardGUI.java
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N67116');">
+                <td>
+                    <span class="priority-3">Se</span>
+                </td>
+                <td>Class gui.BoardGUI defines non-transient non-serializable instance field matchManager</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N67116" style="display: none;">
+                        <a href="#SE_BAD_FIELD">Bug type SE_BAD_FIELD (click for details)</a>
+                        <br />
+                        In class gui.BoardGUI
+                        <br />
+                        Field gui.BoardGUI.matchManager
+                        <br />
+                        Actual type logic.MatchManager
+                        <br />
+                        In BoardGUI.java
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N66116');">
+                <td>
+                    <span class="priority-3">UI</span>
+                </td>
+                <td>Usage of GetResource in ai.AIInterface.calculateMove(GenericBoard, PlayerColor, MatchSettings$Difficulty, boolean, boolean, boolean, boolean, BoardPosition, int, boolean) may be unsafe if class is extended</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N66116" style="display: none;">
+                        <a href="#UI_INHERITANCE_UNSAFE_GETRESOURCE">Bug type UI_INHERITANCE_UNSAFE_GETRESOURCE (click for details)</a>
+                        <br />
+                        In class ai.AIInterface
+                        <br />
+                        In method ai.AIInterface.calculateMove(GenericBoard, PlayerColor, MatchSettings$Difficulty, boolean, boolean, boolean, boolean, BoardPosition, int, boolean)
+                        <br />
+                        At AIInterface.java:[line 64]
+                    </p>
+                </td>
+            </tr>
+        </table>
+        <h2>
+            <a name="Warnings_CORRECTNESS">Correctness Warnings</a>
+        </h2>
+        <table class="warningtable" width="100%" cellspacing="0">
+            <tr class="tableheader">
+                <th align="left">Code</th>
+                <th align="left">Warning</th>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N68847');">
+                <td>
+                    <span class="priority-2">EC</span>
+                </td>
+                <td>Call to equals(null) in new piece.CellImpl(boolean, Piece, BoardPosition)</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N68847" style="display: none;">
+                        <a href="#EC_NULL_ARG">Bug type EC_NULL_ARG (click for details)</a>
+                        <br />
+                        In class piece.CellImpl
+                        <br />
+                        In method new piece.CellImpl(boolean, Piece, BoardPosition)
+                        <br />
+                        At CellImpl.java:[line 14]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N66520');">
+                <td>
+                    <span class="priority-2">UwF</span>
+                </td>
+                <td>Unwritten field: ai.enums.Query.move</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N66520" style="display: none;">
+                        <a href="#UWF_UNWRITTEN_FIELD">Bug type UWF_UNWRITTEN_FIELD (click for details)</a>
+                        <br />
+                        In class ai.enums.Query
+                        <br />
+                        Field ai.enums.Query.move
+                        <br />
+                        At Query.java:[line 40]
+                    </p>
+                </td>
+            </tr>
+        </table>
+        <h2>
+            <a name="Warnings_EXPERIMENTAL">Experimental Warnings</a>
+        </h2>
+        <table class="warningtable" width="100%" cellspacing="0">
+            <tr class="tableheader">
+                <th align="left">Code</th>
+                <th align="left">Warning</th>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N69483');">
+                <td>
+                    <span class="priority-2">OBL</span>
+                </td>
+                <td>settings.CrossPlatformResources.getResourceFile(String) may fail to clean up java.io.InputStream</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N69483" style="display: none;">
+                        <a href="#OBL_UNSATISFIED_OBLIGATION">Bug type OBL_UNSATISFIED_OBLIGATION (click for details)</a>
+                        <br />
+                        In class settings.CrossPlatformResources
+                        <br />
+                        In method settings.CrossPlatformResources.getResourceFile(String)
+                        <br />
+                        Reference type java.io.InputStream
+                        <br />
+                        1 instances of obligation remaining
+                        <br />
+                        Obligation to clean up resource created at CrossPlatformResources.java:[line 30] is not discharged
+                        <br />
+                        Path continues at CrossPlatformResources.java:[line 31]
+                        <br />
+                        Path continues at CrossPlatformResources.java:[line 32]
+                        <br />
+                        Path continues at CrossPlatformResources.java:[line 34]
+                        <br />
+                        Path continues at CrossPlatformResources.java:[line 36]
+                        <br />
+                        Path continues at CrossPlatformResources.java:[line 39]
+                        <br />
+                        Path continues at CrossPlatformResources.java:[line 40]
+                        <br />
+                        Path continues at CrossPlatformResources.java:[line 43]
+                        <br />
+                        Path continues at CrossPlatformResources.java:[line 48]
+                        <br />
+                        Path continues at CrossPlatformResources.java:[line 53]
+                        <br />
+                        Remaining obligations: {InputStream x 1}
+                    </p>
+                </td>
+            </tr>
+        </table>
+        <h2>
+            <a name="Warnings_I18N">Internationalization Warnings</a>
+        </h2>
+        <table class="warningtable" width="100%" cellspacing="0">
+            <tr class="tableheader">
+                <th align="left">Code</th>
+                <th align="left">Warning</th>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N66628');">
+                <td>
+                    <span class="priority-3">Dm</span>
+                </td>
+                <td>Use of non-localized String.toUpperCase() or String.toLowerCase() in ai.stockfish.UCIEngine.getPath(Variant, String)</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N66628" style="display: none;">
+                        <a href="#DM_CONVERT_CASE">Bug type DM_CONVERT_CASE (click for details)</a>
+                        <br />
+                        In class ai.stockfish.UCIEngine
+                        <br />
+                        In method ai.stockfish.UCIEngine.getPath(Variant, String)
+                        <br />
+                        At UCIEngine.java:[line 106]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N66684');">
+                <td>
+                    <span class="priority-1">Dm</span>
+                </td>
+                <td>Found reliance on default encoding in new ai.stockfish.UCIEngine(String, Variant, Option[]): new java.io.InputStreamReader(InputStream)</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N66684" style="display: none;">
+                        <a href="#DM_DEFAULT_ENCODING">Bug type DM_DEFAULT_ENCODING (click for details)</a>
+                        <br />
+                        In class ai.stockfish.UCIEngine
+                        <br />
+                        In method new ai.stockfish.UCIEngine(String, Variant, Option[])
+                        <br />
+                        Called method new java.io.InputStreamReader(InputStream)
+                        <br />
+                        At UCIEngine.java:[line 42]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N66756');">
+                <td>
+                    <span class="priority-1">Dm</span>
+                </td>
+                <td>Found reliance on default encoding in new ai.stockfish.UCIEngine(String, Variant, Option[]): new java.io.OutputStreamWriter(OutputStream)</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N66756" style="display: none;">
+                        <a href="#DM_DEFAULT_ENCODING">Bug type DM_DEFAULT_ENCODING (click for details)</a>
+                        <br />
+                        In class ai.stockfish.UCIEngine
+                        <br />
+                        In method new ai.stockfish.UCIEngine(String, Variant, Option[])
+                        <br />
+                        Called method new java.io.OutputStreamWriter(OutputStream)
+                        <br />
+                        At UCIEngine.java:[line 43]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N66828');">
+                <td>
+                    <span class="priority-3">Dm</span>
+                </td>
+                <td>Use of non-localized String.toUpperCase() or String.toLowerCase() in board.GenericBoard.getStringification4v4()</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N66828" style="display: none;">
+                        <a href="#DM_CONVERT_CASE">Bug type DM_CONVERT_CASE (click for details)</a>
+                        <br />
+                        In class board.GenericBoard
+                        <br />
+                        In method board.GenericBoard.getStringification4v4()
+                        <br />
+                        At GenericBoard.java:[line 439]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N66884');">
+                <td>
+                    <span class="priority-3">Dm</span>
+                </td>
+                <td>Use of non-localized String.toUpperCase() or String.toLowerCase() in board.GenericBoard.pieceToString(Piece, PlayerColor)</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N66884" style="display: none;">
+                        <a href="#DM_CONVERT_CASE">Bug type DM_CONVERT_CASE (click for details)</a>
+                        <br />
+                        In class board.GenericBoard
+                        <br />
+                        In method board.GenericBoard.pieceToString(Piece, PlayerColor)
+                        <br />
+                        At GenericBoard.java:[line 65]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N67348');">
+                <td>
+                    <span class="priority-3">Dm</span>
+                </td>
+                <td>Use of non-localized String.toUpperCase() or String.toLowerCase() in new gui.NewGameConfigGUI()</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N67348" style="display: none;">
+                        <a href="#DM_CONVERT_CASE">Bug type DM_CONVERT_CASE (click for details)</a>
+                        <br />
+                        In class gui.NewGameConfigGUI
+                        <br />
+                        In method new gui.NewGameConfigGUI()
+                        <br />
+                        At NewGameConfigGUI.java:[line 183]
+                    </p>
+                </td>
+            </tr>
+        </table>
+        <h2>
+            <a name="Warnings_MALICIOUS_CODE">Malicious code vulnerability Warnings</a>
+        </h2>
+        <table class="warningtable" width="100%" cellspacing="0">
+            <tr class="tableheader">
+                <th align="left">Code</th>
+                <th align="left">Warning</th>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N68640');">
+                <td>
+                    <span class="priority-2">EI</span>
+                </td>
+                <td>logic.MatchScore.getDate() may expose internal representation by returning MatchScore.date</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N68640" style="display: none;">
+                        <a href="#EI_EXPOSE_REP">Bug type EI_EXPOSE_REP (click for details)</a>
+                        <br />
+                        In class logic.MatchScore
+                        <br />
+                        In method logic.MatchScore.getDate()
+                        <br />
+                        Field logic.MatchScore.date
+                        <br />
+                        At MatchScore.java:[line 60]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N68712');">
+                <td>
+                    <span class="priority-2">EI2</span>
+                </td>
+                <td>new logic.MatchScore(String, int, String, int, Date) may expose internal representation by storing an externally mutable object into MatchScore.date</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N68712" style="display: none;">
+                        <a href="#EI_EXPOSE_REP2">Bug type EI_EXPOSE_REP2 (click for details)</a>
+                        <br />
+                        In class logic.MatchScore
+                        <br />
+                        In method new logic.MatchScore(String, int, String, int, Date)
+                        <br />
+                        Field logic.MatchScore.date
+                        <br />
+                        Local variable named date
+                        <br />
+                        At MatchScore.java:[line 26]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N67994');">
+                <td>
+                    <span class="priority-2">MS</span>
+                </td>
+                <td>Public static gui.SkinPackFinder.getSkinFolders() may expose internal representation by returning SkinPackFinder.knownJARSkinFolders</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N67994" style="display: none;">
+                        <a href="#MS_EXPOSE_REP">Bug type MS_EXPOSE_REP (click for details)</a>
+                        <br />
+                        In class gui.SkinPackFinder
+                        <br />
+                        In method gui.SkinPackFinder.getSkinFolders()
+                        <br />
+                        Field gui.SkinPackFinder.knownJARSkinFolders
+                        <br />
+                        At SkinPackFinder.java:[line 29]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N68305');">
+                <td>
+                    <span class="priority-1">MS</span>
+                </td>
+                <td>gui.TextToTranslation.buttonTotranslate isn't final but should be</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N68305" style="display: none;">
+                        <a href="#MS_SHOULD_BE_FINAL">Bug type MS_SHOULD_BE_FINAL (click for details)</a>
+                        <br />
+                        In class gui.TextToTranslation
+                        <br />
+                        Field gui.TextToTranslation.buttonTotranslate
+                        <br />
+                        At TextToTranslation.java:[line 17]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N68903');">
+                <td>
+                    <span class="priority-2">MS</span>
+                </td>
+                <td>player.UserImpl.difficulty isn't final and can't be protected from malicious code </td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N68903" style="display: none;">
+                        <a href="#MS_CANNOT_BE_FINAL">Bug type MS_CANNOT_BE_FINAL (click for details)</a>
+                        <br />
+                        In class player.UserImpl
+                        <br />
+                        Field player.UserImpl.difficulty
+                        <br />
+                        In UserImpl.java
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N69809');">
+                <td>
+                    <span class="priority-2">MS</span>
+                </td>
+                <td>settings.GlobalSettingsImpl.isAudioEnabled isn't final and can't be protected from malicious code </td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N69809" style="display: none;">
+                        <a href="#MS_CANNOT_BE_FINAL">Bug type MS_CANNOT_BE_FINAL (click for details)</a>
+                        <br />
+                        In class settings.GlobalSettingsImpl
+                        <br />
+                        Field settings.GlobalSettingsImpl.isAudioEnabled
+                        <br />
+                        At GlobalSettingsImpl.java:[line 17]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N69864');">
+                <td>
+                    <span class="priority-2">MS</span>
+                </td>
+                <td>settings.GlobalSettingsImpl.isHintEnabled isn't final and can't be protected from malicious code </td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N69864" style="display: none;">
+                        <a href="#MS_CANNOT_BE_FINAL">Bug type MS_CANNOT_BE_FINAL (click for details)</a>
+                        <br />
+                        In class settings.GlobalSettingsImpl
+                        <br />
+                        Field settings.GlobalSettingsImpl.isHintEnabled
+                        <br />
+                        At GlobalSettingsImpl.java:[line 16]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N69919');">
+                <td>
+                    <span class="priority-3">MS</span>
+                </td>
+                <td>settings.GlobalSettingsImpl.globalSettings isn't final but should be</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N69919" style="display: none;">
+                        <a href="#MS_SHOULD_BE_FINAL">Bug type MS_SHOULD_BE_FINAL (click for details)</a>
+                        <br />
+                        In class settings.GlobalSettingsImpl
+                        <br />
+                        Field settings.GlobalSettingsImpl.globalSettings
+                        <br />
+                        At GlobalSettingsImpl.java:[line 21]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N70540');">
+                <td>
+                    <span class="priority-2">MS</span>
+                </td>
+                <td>settings.Translations.language should be package protected</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N70540" style="display: none;">
+                        <a href="#MS_PKGPROTECT">Bug type MS_PKGPROTECT (click for details)</a>
+                        <br />
+                        In class settings.Translations
+                        <br />
+                        Field settings.Translations.language
+                        <br />
+                        At Translations.java:[line 22]
+                    </p>
+                </td>
+            </tr>
+        </table>
+        <h2>
+            <a name="Warnings_PERFORMANCE">Performance Warnings</a>
+        </h2>
+        <table class="warningtable" width="100%" cellspacing="0">
+            <tr class="tableheader">
+                <th align="left">Code</th>
+                <th align="left">Warning</th>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N69371');">
+                <td>
+                    <span class="priority-2">Dm</span>
+                </td>
+                <td>settings.CrossPlatformResources.getResourceFile(String) allocates an object, only to get the class object</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N69371" style="display: none;">
+                        <a href="#DM_NEW_FOR_GETCLASS">Bug type DM_NEW_FOR_GETCLASS (click for details)</a>
+                        <br />
+                        In class settings.CrossPlatformResources
+                        <br />
+                        In method settings.CrossPlatformResources.getResourceFile(String)
+                        <br />
+                        At CrossPlatformResources.java:[line 26]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N66574');">
+                <td>
+                    <span class="priority-2">UrF</span>
+                </td>
+                <td>Unread field: ai.enums.Query$Builder.move</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N66574" style="display: none;">
+                        <a href="#URF_UNREAD_FIELD">Bug type URF_UNREAD_FIELD (click for details)</a>
+                        <br />
+                        In class ai.enums.Query$Builder
+                        <br />
+                        Field ai.enums.Query$Builder.move
+                        <br />
+                        At Query.java:[line 72]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N66062');">
+                <td>
+                    <span class="priority-2">UrF</span>
+                </td>
+                <td>Unread field: Sound.Audio.path</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N66062" style="display: none;">
+                        <a href="#URF_UNREAD_FIELD">Bug type URF_UNREAD_FIELD (click for details)</a>
+                        <br />
+                        In class Sound.Audio
+                        <br />
+                        Field Sound.Audio.path
+                        <br />
+                        At Audio.java:[line 31]
+                    </p>
+                </td>
+            </tr>
+        </table>
+        <h2>
+            <a name="Warnings_STYLE">Dodgy code Warnings</a>
+        </h2>
+        <table class="warningtable" width="100%" cellspacing="0">
+            <tr class="tableheader">
+                <th align="left">Code</th>
+                <th align="left">Warning</th>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N68122');">
+                <td>
+                    <span class="priority-2">NP</span>
+                </td>
+                <td>Possible null pointer dereference in gui.SkinPackFinder.getSkinFolders() due to return value of called method</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N68122" style="display: none;">
+                        <a href="#NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE">Bug type NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE (click for details)</a>
+                        <br />
+                        In class gui.SkinPackFinder
+                        <br />
+                        In method gui.SkinPackFinder.getSkinFolders()
+                        <br />
+                        Value loaded from directories
+                        <br />
+                        Method invoked at SkinPackFinder.java:[line 41]
+                        <br />
+                        Known null at SkinPackFinder.java:[line 34]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N66254');">
+                <td>
+                    <span class="priority-2">REC</span>
+                </td>
+                <td>Exception is caught when Exception is not thrown in ai.AIThinkingFrame$1.run()</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N66254" style="display: none;">
+                        <a href="#REC_CATCH_EXCEPTION">Bug type REC_CATCH_EXCEPTION (click for details)</a>
+                        <br />
+                        In class ai.AIThinkingFrame$1
+                        <br />
+                        In method ai.AIThinkingFrame$1.run()
+                        <br />
+                        At AIThinkingFrame.java:[line 61]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N70595');">
+                <td>
+                    <span class="priority-2">RV</span>
+                </td>
+                <td>Return value of Object.toString() ignored, but method has no side effect</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N70595" style="display: none;">
+                        <a href="#RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT">Bug type RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT (click for details)</a>
+                        <br />
+                        In class test.TestHistoryImpl
+                        <br />
+                        In method test.TestHistoryImpl.test2()
+                        <br />
+                        Called method Object.toString()
+                        <br />
+                        At TestHistoryImpl.java:[line 39]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N70668');">
+                <td>
+                    <span class="priority-2">RV</span>
+                </td>
+                <td>Return value of Object.toString() ignored, but method has no side effect</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N70668" style="display: none;">
+                        <a href="#RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT">Bug type RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT (click for details)</a>
+                        <br />
+                        In class test.TestHistoryImpl
+                        <br />
+                        In method test.TestHistoryImpl.test3()
+                        <br />
+                        Called method Object.toString()
+                        <br />
+                        At TestHistoryImpl.java:[line 50]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N71021');">
+                <td>
+                    <span class="priority-2">RV</span>
+                </td>
+                <td>Return value of new board.GenericBoard(ArrayList) ignored, but method has no side effect</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N71021" style="display: none;">
+                        <a href="#RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT">Bug type RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT (click for details)</a>
+                        <br />
+                        In class test.TestLogic
+                        <br />
+                        In method test.TestLogic.TestCreateBoard()
+                        <br />
+                        Called method new board.GenericBoard(ArrayList)
+                        <br />
+                        At TestLogic.java:[line 65]
+                        <br />
+                        Another occurrence at TestLogic.java:[line 66]
+                        <br />
+                        Another occurrence at TestLogic.java:[line 67]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N67852');">
+                <td>
+                    <span class="priority-3">ST</span>
+                </td>
+                <td>Write to static field settings.GlobalSettingsImpl.isHintEnabled from instance method gui.SettingsGUI.EnableHints(boolean)</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N67852" style="display: none;">
+                        <a href="#ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD">Bug type ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD (click for details)</a>
+                        <br />
+                        In class gui.SettingsGUI
+                        <br />
+                        In method gui.SettingsGUI.EnableHints(boolean)
+                        <br />
+                        Field settings.GlobalSettingsImpl.isHintEnabled
+                        <br />
+                        At SettingsGUI.java:[line 129]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N67923');">
+                <td>
+                    <span class="priority-3">ST</span>
+                </td>
+                <td>Write to static field settings.GlobalSettingsImpl.isAudioEnabled from instance method gui.SettingsGUI.EnableSounds(boolean)</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N67923" style="display: none;">
+                        <a href="#ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD">Bug type ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD (click for details)</a>
+                        <br />
+                        In class gui.SettingsGUI
+                        <br />
+                        In method gui.SettingsGUI.EnableSounds(boolean)
+                        <br />
+                        Field settings.GlobalSettingsImpl.isAudioEnabled
+                        <br />
+                        At SettingsGUI.java:[line 138]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N68954');">
+                <td>
+                    <span class="priority-1">ST</span>
+                </td>
+                <td>Write to static field player.UserImpl.difficulty from instance method new player.UserImpl(String, MatchSettings$Difficulty, User$ColorPlayer)</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N68954" style="display: none;">
+                        <a href="#ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD">Bug type ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD (click for details)</a>
+                        <br />
+                        In class player.UserImpl
+                        <br />
+                        In method new player.UserImpl(String, MatchSettings$Difficulty, User$ColorPlayer)
+                        <br />
+                        Field player.UserImpl.difficulty
+                        <br />
+                        At UserImpl.java:[line 23]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N69974');">
+                <td>
+                    <span class="priority-1">ST</span>
+                </td>
+                <td>Write to static field settings.GlobalSettingsImpl.isHintEnabled from instance method settings.GlobalSettingsImpl.hintsEnabled(boolean)</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N69974" style="display: none;">
+                        <a href="#ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD">Bug type ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD (click for details)</a>
+                        <br />
+                        In class settings.GlobalSettingsImpl
+                        <br />
+                        In method settings.GlobalSettingsImpl.hintsEnabled(boolean)
+                        <br />
+                        Field settings.GlobalSettingsImpl.isHintEnabled
+                        <br />
+                        At GlobalSettingsImpl.java:[line 62]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N70045');">
+                <td>
+                    <span class="priority-1">ST</span>
+                </td>
+                <td>Write to static field settings.GlobalSettingsImpl.isAudioEnabled from instance method settings.GlobalSettingsImpl.soundsEnabled(boolean)</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N70045" style="display: none;">
+                        <a href="#ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD">Bug type ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD (click for details)</a>
+                        <br />
+                        In class settings.GlobalSettingsImpl
+                        <br />
+                        In method settings.GlobalSettingsImpl.soundsEnabled(boolean)
+                        <br />
+                        Field settings.GlobalSettingsImpl.isAudioEnabled
+                        <br />
+                        At GlobalSettingsImpl.java:[line 71]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N66008');">
+                <td>
+                    <span class="priority-2">UrF</span>
+                </td>
+                <td>Unread public/protected field: Menu.MainMenuImpl.game</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N66008" style="display: none;">
+                        <a href="#URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD">Bug type URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD (click for details)</a>
+                        <br />
+                        In class Menu.MainMenuImpl
+                        <br />
+                        Field Menu.MainMenuImpl.game
+                        <br />
+                        At MainMenuImpl.java:[line 19]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N70116');">
+                <td>
+                    <span class="priority-2">UrF</span>
+                </td>
+                <td>Unread public/protected field: settings.GlobalSettingsImpl.name</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N70116" style="display: none;">
+                        <a href="#URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD">Bug type URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD (click for details)</a>
+                        <br />
+                        In class settings.GlobalSettingsImpl
+                        <br />
+                        Field settings.GlobalSettingsImpl.name
+                        <br />
+                        At GlobalSettingsImpl.java:[line 80]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N70170');">
+                <td>
+                    <span class="priority-2">UrF</span>
+                </td>
+                <td>Unread public/protected field: settings.GlobalSettingsImpl.showHis</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N70170" style="display: none;">
+                        <a href="#URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD">Bug type URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD (click for details)</a>
+                        <br />
+                        In class settings.GlobalSettingsImpl
+                        <br />
+                        Field settings.GlobalSettingsImpl.showHis
+                        <br />
+                        At GlobalSettingsImpl.java:[line 19]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N70224');">
+                <td>
+                    <span class="priority-3">UrF</span>
+                </td>
+                <td>Unread public/protected field: settings.GlobalSettingsImpl.globalSettings</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N70224" style="display: none;">
+                        <a href="#URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD">Bug type URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD (click for details)</a>
+                        <br />
+                        In class settings.GlobalSettingsImpl
+                        <br />
+                        Field settings.GlobalSettingsImpl.globalSettings
+                        <br />
+                        At GlobalSettingsImpl.java:[line 21]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N70278');">
+                <td>
+                    <span class="priority-2">UuF</span>
+                </td>
+                <td>Unused public or protected field: settings.GlobalSettingsImpl.height</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N70278" style="display: none;">
+                        <a href="#UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD">Bug type UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD (click for details)</a>
+                        <br />
+                        In class settings.GlobalSettingsImpl
+                        <br />
+                        Field settings.GlobalSettingsImpl.height
+                        <br />
+                        In GlobalSettingsImpl.java
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N70328');">
+                <td>
+                    <span class="priority-2">UuF</span>
+                </td>
+                <td>Unused public or protected field: settings.GlobalSettingsImpl.width</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N70328" style="display: none;">
+                        <a href="#UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD">Bug type UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD (click for details)</a>
+                        <br />
+                        In class settings.GlobalSettingsImpl
+                        <br />
+                        Field settings.GlobalSettingsImpl.width
+                        <br />
+                        In GlobalSettingsImpl.java
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N70378');">
+                <td>
+                    <span class="priority-2">UwF</span>
+                </td>
+                <td>Unwritten public or protected field: settings.GlobalSettingsImpl.color</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N70378" style="display: none;">
+                        <a href="#UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD">Bug type UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD (click for details)</a>
+                        <br />
+                        In class settings.GlobalSettingsImpl
+                        <br />
+                        Field settings.GlobalSettingsImpl.color
+                        <br />
+                        At GlobalSettingsImpl.java:[line 52]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow0" onclick="toggleRow('N70432');">
+                <td>
+                    <span class="priority-2">UwF</span>
+                </td>
+                <td>Unwritten public or protected field: settings.GlobalSettingsImpl.diff</td>
+            </tr>
+            <tr class="detailrow0">
+                <td />
+                <td>
+                    <p id="N70432" style="display: none;">
+                        <a href="#UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD">Bug type UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD (click for details)</a>
+                        <br />
+                        In class settings.GlobalSettingsImpl
+                        <br />
+                        Field settings.GlobalSettingsImpl.diff
+                        <br />
+                        At GlobalSettingsImpl.java:[line 44]
+                    </p>
+                </td>
+            </tr>
+            <tr class="tablerow1" onclick="toggleRow('N70486');">
+                <td>
+                    <span class="priority-2">UwF</span>
+                </td>
+                <td>Unwritten public or protected field: settings.GlobalSettingsImpl.lang</td>
+            </tr>
+            <tr class="detailrow1">
+                <td />
+                <td>
+                    <p id="N70486" style="display: none;">
+                        <a href="#UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD">Bug type UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD (click for details)</a>
+                        <br />
+                        In class settings.GlobalSettingsImpl
+                        <br />
+                        Field settings.GlobalSettingsImpl.lang
+                        <br />
+                        At GlobalSettingsImpl.java:[line 28]
+                    </p>
+                </td>
+            </tr>
+        </table>
+        <h1>
+            <a name="Details">Details</a>
+        </h1>
+        <h2>
+            <a name="DE_MIGHT_IGNORE">DE_MIGHT_IGNORE: Method might ignore exception</a>
+        </h2>
+          <p> This method might ignore an exception.&nbsp; In general, exceptions
+  should be handled or reported in some way, or they should be thrown
+  out of the method.</p>
+
+    
+        <h2>
+            <a name="DM_CONVERT_CASE">DM_CONVERT_CASE: Consider using Locale parameterized version of invoked method</a>
+        </h2>
+          <p> A String is being converted to upper or lowercase, using the platform's default encoding. This may
+      result in improper conversions when used with international characters. Use the </p>
+      <ul>
+    <li>String.toUpperCase( Locale l )</li>
+    <li>String.toLowerCase( Locale l )</li>
+    </ul>
+      <p>versions instead.</p>
+
+    
+        <h2>
+            <a name="DM_NEW_FOR_GETCLASS">DM_NEW_FOR_GETCLASS: Method allocates an object, only to get the class object</a>
+        </h2>
+          <p>This method allocates an object just to call getClass() on it, in order to
+  retrieve the Class object for it. It is simpler to just access the .class property of the class.</p>
+
+    
+        <h2>
+            <a name="DM_DEFAULT_ENCODING">DM_DEFAULT_ENCODING: Reliance on default encoding</a>
+        </h2>
+        <p> Found a call to a method which will perform a byte to String (or String to byte) conversion, and will assume that the default platform encoding is suitable. This will cause the application behaviour to vary between platforms. Use an alternative API and specify a charset name or Charset object explicitly.  </p>
+
+      
+        <h2>
+            <a name="EC_NULL_ARG">EC_NULL_ARG: Call to equals(null)</a>
+        </h2>
+        <p> This method calls equals(Object), passing a null value as
+the argument. According to the contract of the equals() method,
+this call should always return <code>false</code>.</p>
+
+    
+        <h2>
+            <a name="EI_EXPOSE_REP">EI_EXPOSE_REP: May expose internal representation by returning reference to mutable object</a>
+        </h2>
+          <p> Returning a reference to a mutable object value stored in one of the object's fields
+  exposes the internal representation of the object.&nbsp;
+   If instances
+   are accessed by untrusted code, and unchecked changes to
+   the mutable object would compromise security or other
+   important properties, you will need to do something different.
+  Returning a new copy of the object is better approach in many situations.</p>
+
+    
+        <h2>
+            <a name="EI_EXPOSE_REP2">EI_EXPOSE_REP2: May expose internal representation by incorporating reference to mutable object</a>
+        </h2>
+          <p> This code stores a reference to an externally mutable object into the
+  internal representation of the object.&nbsp;
+   If instances
+   are accessed by untrusted code, and unchecked changes to
+   the mutable object would compromise security or other
+   important properties, you will need to do something different.
+  Storing a copy of the object is better approach in many situations.</p>
+
+    
+        <h2>
+            <a name="ES_COMPARING_STRINGS_WITH_EQ">ES_COMPARING_STRINGS_WITH_EQ: Comparison of String objects using == or !=</a>
+        </h2>
+          <p>This code compares <code>java.lang.String</code> objects for reference
+equality using the == or != operators.
+Unless both strings are either constants in a source file, or have been
+interned using the <code>String.intern()</code> method, the same string
+value may be represented by two different String objects. Consider
+using the <code>equals(Object)</code> method instead.</p>
+
+    
+        <h2>
+            <a name="ISC_INSTANTIATE_STATIC_CLASS">ISC_INSTANTIATE_STATIC_CLASS: Needless instantiation of class that only supplies static methods</a>
+        </h2>
+        <p> This class allocates an object that is based on a class that only supplies static methods. This object
+does not need to be created, just access the static methods directly using the class name as a qualifier.</p>
+
+        
+        <h2>
+            <a name="ME_ENUM_FIELD_SETTER">ME_ENUM_FIELD_SETTER: Public enum method unconditionally sets its field</a>
+        </h2>
+          <p>This public method declared in public enum unconditionally sets enum field, thus this field can be changed by malicious code
+  or by accident from another package. Though mutable enum fields may be used for lazy initialization, it's a bad practice to expose them to the outer world.
+  Consider removing this method or declaring it package-private.</p>
+
+    
+        <h2>
+            <a name="MS_CANNOT_BE_FINAL">MS_CANNOT_BE_FINAL: Field isn't final and can't be protected from malicious code</a>
+        </h2>
+          <p>
+ A mutable static field could be changed by malicious code or
+        by accident from another package.
+   Unfortunately, the way the field is used doesn't allow
+   any easy fix to this problem.</p>
+
+    
+        <h2>
+            <a name="MS_SHOULD_BE_FINAL">MS_SHOULD_BE_FINAL: Field isn't final but should be</a>
+        </h2>
+           <p>
+This static field public but not final, and
+could be changed by malicious code or
+        by accident from another package.
+        The field could be made final to avoid
+        this vulnerability.</p>
+
+    
+        <h2>
+            <a name="MS_PKGPROTECT">MS_PKGPROTECT: Field should be package protected</a>
+        </h2>
+          <p> A mutable static field could be changed by malicious code or
+   by accident.
+   The field could be made package protected to avoid
+   this vulnerability.</p>
+
+    
+        <h2>
+            <a name="MS_EXPOSE_REP">MS_EXPOSE_REP: Public static method may expose internal representation by returning array</a>
+        </h2>
+          <p> A public static method returns a reference to
+   an array that is part of the static state of the class.
+   Any code that calls this method can freely modify
+   the underlying array.
+   One fix is to return a copy of the array.</p>
+
+    
+        <h2>
+            <a name="NM_FIELD_NAMING_CONVENTION">NM_FIELD_NAMING_CONVENTION: Field names should start with a lower case letter</a>
+        </h2>
+          <p>
+Names of fields that are not final should be in mixed case with a lowercase first letter and the first letters of subsequent words capitalized.
+</p>
+
+    
+        <h2>
+            <a name="NM_METHOD_NAMING_CONVENTION">NM_METHOD_NAMING_CONVENTION: Method names should start with a lower case letter</a>
+        </h2>
+          <p>
+Methods should be verbs, in mixed case with the first letter lowercase, with the first letter of each internal word capitalized.
+</p>
+
+    
+        <h2>
+            <a name="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE">NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE: Possible null pointer dereference due to return value of called method</a>
+        </h2>
+              
+<p> The return value from a method is dereferenced without a null check,
+and the return value of that method is one that should generally be checked
+for null.  This may lead to a <code>NullPointerException</code> when the code is executed.
+</p>
+      
+   
+        <h2>
+            <a name="OBL_UNSATISFIED_OBLIGATION">OBL_UNSATISFIED_OBLIGATION: Method may fail to clean up stream or resource</a>
+        </h2>
+                  
+          <p>
+          This method may fail to clean up (close, dispose of) a stream,
+          database object, or other
+          resource requiring an explicit cleanup operation.
+          </p>
+
+          <p>
+          In general, if a method opens a stream or other resource,
+          the method should use a try/finally block to ensure that
+          the stream or resource is cleaned up before the method
+          returns.
+          </p>
+
+          <p>
+          This bug pattern is essentially the same as the
+          OS_OPEN_STREAM and ODR_OPEN_DATABASE_RESOURCE
+          bug patterns, but is based on a different
+          (and hopefully better) static analysis technique.
+          We are interested is getting feedback about the
+          usefulness of this bug pattern.
+          For sending feedback, check:
+          </p>
+          <ul>
+            <li><a href="https://github.com/spotbugs/spotbugs/blob/master/CONTRIBUTING.md">contributing guideline</a></li>
+            <li><a href="https://github.com/spotbugs/discuss/issues?q=">malinglist</a></li>
+          </ul>
+
+          <p>
+          In particular,
+          the false-positive suppression heuristics for this
+          bug pattern have not been extensively tuned, so
+          reports about false positives are helpful to us.
+          </p>
+
+          <p>
+          See Weimer and Necula, <i>Finding and Preventing Run-Time Error Handling Mistakes</i>, for
+          a description of the analysis technique.
+          </p>
+          
+      
+        <h2>
+            <a name="OS_OPEN_STREAM">OS_OPEN_STREAM: Method may fail to close stream</a>
+        </h2>
+        <p> The method creates an IO stream object, does not assign it to any
+fields, pass it to other methods that might close it,
+or return it, and does not appear to close
+the stream on all paths out of the method.&nbsp; This may result in
+a file descriptor leak.&nbsp; It is generally a good
+idea to use a <code>finally</code> block to ensure that streams are
+closed.</p>
+
+    
+        <h2>
+            <a name="OS_OPEN_STREAM_EXCEPTION_PATH">OS_OPEN_STREAM_EXCEPTION_PATH: Method may fail to close stream on exception</a>
+        </h2>
+        <p> The method creates an IO stream object, does not assign it to any
+fields, pass it to other methods, or return it, and does not appear to close
+it on all possible exception paths out of the method.&nbsp;
+This may result in a file descriptor leak.&nbsp; It is generally a good
+idea to use a <code>finally</code> block to ensure that streams are
+closed.</p>
+
+    
+        <h2>
+            <a name="REC_CATCH_EXCEPTION">REC_CATCH_EXCEPTION: Exception is caught when Exception is not thrown</a>
+        </h2>
+          
+  <p>
+  This method uses a try-catch block that catches Exception objects, but Exception is not
+  thrown within the try block, and RuntimeException is not explicitly caught.  It is a common bug pattern to
+  say try { ... } catch (Exception e) { something } as a shorthand for catching a number of types of exception
+  each of whose catch blocks is identical, but this construct also accidentally catches RuntimeException as well,
+  masking potential bugs.
+  </p>
+  <p>A better approach is to either explicitly catch the specific exceptions that are thrown,
+  or to explicitly catch RuntimeException exception, rethrow it, and then catch all non-Runtime Exceptions, as shown below:</p>
+<pre><code>try {
+    ...
+} catch (RuntimeException e) {
+    throw e;
+} catch (Exception e) {
+    ... deal with all non-runtime exceptions ...
+}
+</code></pre>
+  
+     
+        <h2>
+            <a name="RV_RETURN_VALUE_IGNORED_BAD_PRACTICE">RV_RETURN_VALUE_IGNORED_BAD_PRACTICE: Method ignores exceptional return value</a>
+        </h2>
+           <p> This method returns a value that is not checked. The return value should be checked
+since it can indicate an unusual or unexpected function execution. For
+example, the <code>File.delete()</code> method returns false
+if the file could not be successfully deleted (rather than
+throwing an Exception).
+If you don't check the result, you won't notice if the method invocation
+signals unexpected behavior by returning an atypical return value.
+</p>
+
+    
+        <h2>
+            <a name="RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT">RV_RETURN_VALUE_IGNORED_NO_SIDE_EFFECT: Return value of method without side effect is ignored</a>
+        </h2>
+        <p>This code calls a method and ignores the return value. However our analysis shows that
+the method (including its implementations in subclasses if any) does not produce any effect
+other than return value. Thus this call can be removed.
+</p>
+<p>We are trying to reduce the false positives as much as possible, but in some cases this warning might be wrong.
+Common false-positive cases include:</p>
+<p>- The method is designed to be overridden and produce a side effect in other projects which are out of the scope of the analysis.</p>
+<p>- The method is called to trigger the class loading which may have a side effect.</p>
+<p>- The method is called just to get some exception.</p>
+<p>If you feel that our assumption is incorrect, you can use a @CheckReturnValue annotation
+to instruct SpotBugs that ignoring the return value of this method is acceptable.
+</p>
+
+    
+        <h2>
+            <a name="SE_BAD_FIELD">SE_BAD_FIELD: Non-transient non-serializable instance field in serializable class</a>
+        </h2>
+        <p> This Serializable class defines a non-primitive instance field which is neither transient,
+Serializable, or <code>java.lang.Object</code>, and does not appear to implement
+the <code>Externalizable</code> interface or the
+<code>readObject()</code> and <code>writeObject()</code> methods.&nbsp;
+Objects of this class will not be deserialized correctly if a non-Serializable
+object is stored in this field.</p>
+
+    
+        <h2>
+            <a name="ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD">ST_WRITE_TO_STATIC_FROM_INSTANCE_METHOD: Write to static field from instance method</a>
+        </h2>
+          <p> This instance method writes to a static field. This is tricky to get
+correct if multiple instances are being manipulated,
+and generally bad practice.
+</p>
+
+    
+        <h2>
+            <a name="UI_INHERITANCE_UNSAFE_GETRESOURCE">UI_INHERITANCE_UNSAFE_GETRESOURCE: Usage of GetResource may be unsafe if class is extended</a>
+        </h2>
+        <p>Calling <code>this.getClass().getResource(...)</code> could give
+results other than expected if this class is extended by a class in
+another package.</p>
+
+    
+        <h2>
+            <a name="URF_UNREAD_FIELD">URF_UNREAD_FIELD: Unread field</a>
+        </h2>
+          <p> This field is never read.&nbsp; Consider removing it from the class.</p>
+
+    
+        <h2>
+            <a name="URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD">URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD: Unread public/protected field</a>
+        </h2>
+          <p> This field is never read.&nbsp;
+The field is public or protected, so perhaps
+    it is intended to be used with classes not seen as part of the analysis. If not,
+consider removing it from the class.</p>
+
+    
+        <h2>
+            <a name="UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD">UUF_UNUSED_PUBLIC_OR_PROTECTED_FIELD: Unused public or protected field</a>
+        </h2>
+          <p> This field is never used.&nbsp;
+The field is public or protected, so perhaps
+    it is intended to be used with classes not seen as part of the analysis. If not,
+consider removing it from the class.</p>
+
+    
+        <h2>
+            <a name="UWF_UNWRITTEN_FIELD">UWF_UNWRITTEN_FIELD: Unwritten field</a>
+        </h2>
+          <p> This field is never written.&nbsp; All reads of it will return the default
+value. Check for errors (should it have been initialized?), or remove it if it is useless.</p>
+
+    
+        <h2>
+            <a name="UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD">UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD: Unwritten public or protected field</a>
+        </h2>
+          <p> No writes were seen to this public/protected field.&nbsp; All reads of it will return the default
+value. Check for errors (should it have been initialized?), or remove it if it is useless.</p>
+
+    
+    </body>
+</html>

@@ -1,0 +1,432 @@
+Found a 69 line (520 tokens) duplication in the following files: 
+Starting at line 21 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Rook.java
+Starting at line 18 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+
+	}
+
+	@Override
+	public List<BoardPosition> getPossibleMoves(GenericBoard board) {
+		List<BoardPosition> possibleMoves = new ArrayList<>();
+		
+		int y = position.getY();
+		y++;
+		while(new BoardPosition(position.getX(), y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(position.getX(), y)).isPresent())
+				possibleMoves.add(new BoardPosition(position.getX(), y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(position.getX(), y)).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(position.getX(), y));
+					break;
+				}
+			}
+			y++;	
+		}
+		
+		y = position.getY();
+		y--;
+		while(new BoardPosition(position.getX(), y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(position.getX(), y)).isPresent())
+				possibleMoves.add(new BoardPosition(position.getX(), y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(position.getX(), y)).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(position.getX(), y));
+					break;
+				}
+			}
+			y--;
+		}
+		
+		int x = position.getX();
+		x++;
+		while(new BoardPosition(x, position.getY()).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, position.getY())).isPresent())
+				possibleMoves.add(new BoardPosition(x, position.getY()));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, position.getY())).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, position.getY()));
+					break;
+				}
+			}
+			x++;
+		}
+		
+		x = position.getX();
+		x--;
+		while(new BoardPosition(x, position.getY()).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, position.getY())).isPresent())
+				possibleMoves.add(new BoardPosition(x, position.getY()));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, position.getY())).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, position.getY()));
+					break;
+				}
+			}
+			x--;
+		}
+=====================================================================
+Found a 81 line (459 tokens) duplication in the following files: 
+Starting at line 89 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 24 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Bishop.java
+
+		y = position.getY();
+		x++;
+		y++;
+		while(new BoardPosition(x, y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, y)).isPresent())
+				possibleMoves.add(new BoardPosition(x, y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, y));
+					break;
+				}
+			}
+			x++;
+			y++;	
+		}
+		
+		x = position.getX();
+		y = position.getY();
+		x++;
+		y--;
+		while(new BoardPosition(x, y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, y)).isPresent())
+				possibleMoves.add(new BoardPosition(x, y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, y));
+					break;
+				}
+			}
+			x++;
+			y--;	
+		}
+		
+		x = position.getX();
+		y = position.getY();
+		x--;
+		y++;
+		while(new BoardPosition(x, y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, y)).isPresent())
+				possibleMoves.add(new BoardPosition(x, y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, y));
+					break;
+				}
+			}
+			x--;
+			y++;	
+		}
+		
+		x = position.getX();
+		y = position.getY();
+		x--;
+		y--;
+		while(new BoardPosition(x, y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, y)).isPresent())
+				possibleMoves.add(new BoardPosition(x, y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, y));
+					break;
+				}
+			}
+			x--;
+			y--;	
+		}
+		
+		return possibleMoves;
+	}
+
+	@Override
+	public String getIcon() {
+		return "Queen.png";
+=====================================================================
+Found a 12 line (112 tokens) duplication in the following files: 
+Starting at line 29 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Rook.java
+Starting at line 45 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Rook.java
+Starting at line 26 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 42 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+
+		while(new BoardPosition(position.getX(), y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(position.getX(), y)).isPresent())
+				possibleMoves.add(new BoardPosition(position.getX(), y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(position.getX(), y)).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(position.getX(), y));
+					break;
+				}
+			}
+			y++;	
+=====================================================================
+Found a 12 line (112 tokens) duplication in the following files: 
+Starting at line 61 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Rook.java
+Starting at line 77 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Rook.java
+Starting at line 58 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 74 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+
+		while(new BoardPosition(x, position.getY()).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, position.getY())).isPresent())
+				possibleMoves.add(new BoardPosition(x, position.getY()));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, position.getY())).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, position.getY()));
+					break;
+				}
+			}
+			x++;
+=====================================================================
+Found a 13 line (94 tokens) duplication in the following files: 
+Starting at line 91 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 129 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 26 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Bishop.java
+Starting at line 64 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Bishop.java
+
+		y++;
+		while(new BoardPosition(x, y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, y)).isPresent())
+				possibleMoves.add(new BoardPosition(x, y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, y));
+					break;
+				}
+			}
+			x++;
+=====================================================================
+Found a 13 line (94 tokens) duplication in the following files: 
+Starting at line 92 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 111 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 27 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Bishop.java
+Starting at line 46 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Bishop.java
+
+		while(new BoardPosition(x, y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, y)).isPresent())
+				possibleMoves.add(new BoardPosition(x, y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, y));
+					break;
+				}
+			}
+			x++;
+			y++;	
+=====================================================================
+Found a 13 line (94 tokens) duplication in the following files: 
+Starting at line 110 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 148 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 45 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Bishop.java
+Starting at line 83 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Bishop.java
+
+		y--;
+		while(new BoardPosition(x, y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, y)).isPresent())
+				possibleMoves.add(new BoardPosition(x, y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, y));
+					break;
+				}
+			}
+			x++;
+=====================================================================
+Found a 13 line (94 tokens) duplication in the following files: 
+Starting at line 130 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 149 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 65 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Bishop.java
+Starting at line 84 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Bishop.java
+
+		while(new BoardPosition(x, y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, y)).isPresent())
+				possibleMoves.add(new BoardPosition(x, y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, y));
+					break;
+				}
+			}
+			x--;
+			y++;	
+=====================================================================
+Found a 12 line (92 tokens) duplication in the following files: 
+Starting at line 92 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 149 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 27 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Bishop.java
+Starting at line 84 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Bishop.java
+
+		while(new BoardPosition(x, y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, y)).isPresent())
+				possibleMoves.add(new BoardPosition(x, y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, y));
+					break;
+				}
+			}
+			x++;
+=====================================================================
+Found a 12 line (92 tokens) duplication in the following files: 
+Starting at line 111 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 130 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Queen.java
+Starting at line 46 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Bishop.java
+Starting at line 65 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Bishop.java
+
+		while(new BoardPosition(x, y).isValidClassicBoardPositions()) {
+			if(!board.getPieceColorAtPosition(new BoardPosition(x, y)).isPresent())
+				possibleMoves.add(new BoardPosition(x, y));
+			else {
+				if(board.getPieceColorAtPosition(new BoardPosition(x, y)).get().equals(owner))
+					break;
+				else {
+					possibleMoves.add(new BoardPosition(x, y));
+					break;
+				}
+			}
+			x++;
+=====================================================================
+Found a 13 line (86 tokens) duplication in the following files: 
+Starting at line 32 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/StatisticsGUI.java
+Starting at line 78 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/StatisticsGUI.java
+
+		super("java chess"); //chiama costruttore di base
+		
+		//MAIN PANEL SETUP
+		MainPanel = new JPanel(new GridBagLayout());
+		MainPanel.setBorder(BorderFactory.createTitledBorder(
+				BorderFactory.createEtchedBorder(),"<html><font color='white'>"+Translations.getTranslation("Statistics")));
+		GridBagConstraints constraints = new GridBagConstraints();
+		MainPanel.setOpaque(true);
+		MainPanel.setBackground(Color.GRAY);
+		MainPanel.setForeground(Color.BLACK);
+		
+		constraints.anchor = GridBagConstraints.CENTER;
+		constraints.insets = new Insets(10, 10, 10, 10);
+=====================================================================
+Found a 8 line (72 tokens) duplication in the following files: 
+Starting at line 75 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/test/TestLogic.java
+Starting at line 118 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/test/TestLogic.java
+
+		GenericBoard gb =  new GenericBoard(BoardSchema.buildBoard(chessMateBoard));
+		
+		PlayerType [] players = new PlayerType[2];
+		players[0]=new PlayerType(false,"player 1");
+		players[1]=new PlayerType(false,"player 2");
+		try {
+			MatchManager mm =new MatchManager(Difficulty.NORMAL,GameMode.STANDARD,"standard",GameTime.disabled,players,1);
+			mm.getGameLogic().setChessBoard(gb);
+=====================================================================
+Found a 7 line (72 tokens) duplication in the following files: 
+Starting at line 84 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/King.java
+Starting at line 114 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/King.java
+
+			rook = board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()+3));
+			
+			if(rook.isPresent()) {
+				if(rook.get() instanceof Rook) {
+					if(((Rook) rook.get()).getIsFirst()){
+						if(this.isFirst) {
+							if(!board.getPieceAt(new BoardPosition(this.position.getX(), this.position.getY()+1)).isPresent() && 
+=====================================================================
+Found a 4 line (65 tokens) duplication in the following files: 
+Starting at line 31 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/Knight.java
+Starting at line 34 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/piece/King.java
+
+		possibleMoves.add(new BoardPosition(position.getX()+1, position.getY()+2));
+		possibleMoves = possibleMoves.stream().filter(x -> x.isValidClassicBoardPositions())
+							  .filter(x -> !board.getPieceColorAtPosition(x).isPresent() || !board.getPieceColorAtPosition(x).get().equals(this.owner))
+							  .collect(Collectors.toList());
+=====================================================================
+Found a 12 line (62 tokens) duplication in the following files: 
+Starting at line 51 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/NewGameConfigGUI.java
+Starting at line 41 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/SettingsGUI.java
+
+                BorderFactory.createEtchedBorder(), "<html><font color='white'>"+Translations.getTranslation("newgame")));
+        GridBagConstraints constraints = new GridBagConstraints();
+        MainPanel.setOpaque(true);
+        MainPanel.setBackground(Color.GRAY);
+        MainPanel.setForeground(Color.BLACK);
+
+        constraints.anchor = GridBagConstraints.CENTER;
+        constraints.insets = new Insets(10, 10, 10, 10);
+
+        //DIFFICULTY
+        constraints.gridx = 0;
+        constraints.gridy = 1;
+=====================================================================
+Found a 11 line (57 tokens) duplication in the following files: 
+Starting at line 51 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/NewGameConfigGUI.java
+Starting at line 47 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/MenuGUI.java
+Starting at line 41 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/SettingsGUI.java
+
+                BorderFactory.createEtchedBorder(), "<html><font color='white'>"+Translations.getTranslation("newgame")));
+        GridBagConstraints constraints = new GridBagConstraints();
+        MainPanel.setOpaque(true);
+        MainPanel.setBackground(Color.GRAY);
+        MainPanel.setForeground(Color.BLACK);
+
+        constraints.anchor = GridBagConstraints.CENTER;
+        constraints.insets = new Insets(10, 10, 10, 10);
+
+        //DIFFICULTY
+        constraints.gridx = 0;
+=====================================================================
+Found a 8 line (54 tokens) duplication in the following files: 
+Starting at line 51 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/NewGameConfigGUI.java
+Starting at line 37 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/StatisticsGUI.java
+Starting at line 83 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/StatisticsGUI.java
+
+                BorderFactory.createEtchedBorder(), "<html><font color='white'>"+Translations.getTranslation("newgame")));
+        GridBagConstraints constraints = new GridBagConstraints();
+        MainPanel.setOpaque(true);
+        MainPanel.setBackground(Color.GRAY);
+        MainPanel.setForeground(Color.BLACK);
+
+        constraints.anchor = GridBagConstraints.CENTER;
+        constraints.insets = new Insets(10, 10, 10, 10);
+=====================================================================
+Found a 8 line (53 tokens) duplication in the following files: 
+Starting at line 51 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/NewGameConfigGUI.java
+Starting at line 47 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/MenuGUI.java
+Starting at line 71 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/BoardGUI.java
+Starting at line 37 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/StatisticsGUI.java
+Starting at line 83 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/StatisticsGUI.java
+Starting at line 41 of /datadisk/danysk/Downloads/progetti/oop18-amadei-marco-cortecchia-angela-drudi-marco-foschi/src/gui/SettingsGUI.java
+
+                BorderFactory.createEtchedBorder(), "<html><font color='white'>"+Translations.getTranslation("newgame")));
+        GridBagConstraints constraints = new GridBagConstraints();
+        MainPanel.setOpaque(true);
+        MainPanel.setBackground(Color.GRAY);
+        MainPanel.setForeground(Color.BLACK);
+
+        constraints.anchor = GridBagConstraints.CENTER;
+        constraints.insets = new Insets(10, 10, 10, 10);
